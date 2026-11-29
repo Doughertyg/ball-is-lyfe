@@ -322,7 +322,7 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
   )
 
   return (
-    <div className={`rounded-card border border-line bg-surface-muted p-5 sm:p-6 w-full ${className ?? ''}`}>
+    <div className={`rounded-lg border border-panel-border bg-panel p-5 w-full ${className ?? ''}`}>
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Create Operation</PageHeader>
         <DetailsText className="py-1 px-0">
@@ -409,7 +409,7 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
         <DetailsText className="mt-1 mb-0 mx-0">If a constant value is set above, no Stat metric or operation will be attached for term 2.</DetailsText>
         <div className="flex justify-center overflow-auto mt-5 gap-2">
           <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
-          <ButtonTW variant="primary" isLoading={false} label="Create Operation" onClick={createOperation} />
+          <ButtonTW variant="outline" isLoading={false} label="Create Operation" onClick={createOperation} />
         </div>
       </div>
     </div>

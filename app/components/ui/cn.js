@@ -25,14 +25,13 @@ const twMerge = extendTailwindMerge({
     classGroups: {
       shadow: [{
         shadow: [
-          'card', 'card-hover', 'popover', 'modal', 'brand',
+          'card', 'card-hover', 'popover', 'modal',
           'glow-default', 'glow-active', 'glow-confirmed', 'glow-inactive', 'glow-draft', 'glow-cancelled',
         ],
       }],
       z: [{ z: ['dropdown', 'modal', 'popover'] }],
       'max-w': [{ 'max-w': ['card', 'page'] }],
-      rounded: [{ rounded: ['pill', 'card', 'hero'] }],
-      'font-family': [{ font: ['display'] }],
+      rounded: [{ rounded: ['pill'] }],
       duration: [{ duration: ['expand', 'fade'] }],
     },
   },

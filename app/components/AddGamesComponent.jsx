@@ -101,7 +101,7 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
   }
 
   return (
-    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Add game</PageHeader>
         <Divider />
@@ -154,7 +154,7 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
         </div>
         <div className="flex justify-center overflow-auto mt-3 gap-2">
           <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={onCancel} />
-          <ButtonTW variant="primary" isLoading={isSubmitting} label="Add Game" onClick={addGamesToSeason} />
+          <ButtonTW variant="outline" isLoading={isSubmitting} label="Add Game" onClick={addGamesToSeason} />
         </div>
       </div>
     </div>

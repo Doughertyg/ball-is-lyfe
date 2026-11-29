@@ -69,7 +69,7 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   return (
-    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Create Simple Stat</PageHeader>
         <DetailsText className="py-1 px-0">
@@ -108,7 +108,7 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
         <DetailsText className="overflow-hidden pt-1 pb-0 px-0">This stat will be calculated <div className="inline-block font-semibold">per game</div> if the option above is selected. Otherwise the stat will simply show totals.</DetailsText>
         <div className="flex justify-center overflow-auto mt-5 gap-2">
           <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
-          <ButtonTW variant="primary" isLoading={false} label="Create Simple Stat" onClick={onSubmit} />
+          <ButtonTW variant="outline" isLoading={false} label="Create Simple Stat" onClick={onSubmit} />
         </div>
       </div>
     </div>

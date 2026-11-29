@@ -23,7 +23,7 @@ import { BodyText, DetailsText } from './Text.jsx';
 export const DropdownMenu = ({ children, className, onClose }) => (
   <div className="relative z-dropdown">
     {onClose && <div className="fixed top-0 left-0 w-screen h-screen" onClick={onClose} />}
-    <div className={cn('absolute w-full mt-2 z-popover rounded-2xl border border-line bg-surface shadow-popover p-2', className)}>
+    <div className={cn('absolute w-full z-popover rounded-md bg-surface shadow-popover p-2.5', className)}>
       {children}
     </div>
   </div>
@@ -35,8 +35,8 @@ export const DropdownMenu = ({ children, className, onClose }) => (
  */
 export const DropdownItem = ({ children, className, isSelected, onClick, showDivider }) => (
   <div className="cursor-pointer" onClick={onClick}>
-    {showDivider && <Divider className="my-1" />}
-    <div className={cn('flex items-center justify-between overflow-auto rounded-xl px-2 py-1.5 transition-colors hover:bg-brand-soft', className)}>
+    {showDivider && <Divider className="my-2.5" />}
+    <div className={cn('flex items-center justify-between overflow-auto', className)}>
       {children}
       {isSelected != null && <Icon icon={isSelected ? 'checkFilled' : 'circle'} />}
     </div>

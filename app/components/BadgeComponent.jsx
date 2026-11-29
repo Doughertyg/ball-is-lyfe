@@ -10,19 +10,38 @@ const STATUS_ICON_CLASS_MAP = {
 
 const DEFAULT_STATUS_ICON_CLASSES = 'bg-status-inactive shadow-glow-default';
 
-// Soft tinted chip per status, plus the solid color for the pulsing dot.
 const getColors = (status) => {
   switch(status) {
     case 'info':
-      return { chip: 'bg-amber-50 text-amber-700 ring-amber-200', solid: 'bg-amber-500 text-white', dot: 'bg-amber-500' };
+      return {
+        bg: 'bg-yellow-500',
+        border: 'border-yellow-500',
+        text: 'text-yellow-500'
+      };
     case 'warning':
-      return { chip: 'bg-red-50 text-red-700 ring-red-200', solid: 'bg-red-500 text-white', dot: 'bg-red-500' };
+      return {
+        bg: 'bg-red-500',
+        border: 'border-red-500',
+        text: 'text-red-500'
+      };
     case 'active':
-      return { chip: 'bg-emerald-50 text-emerald-700 ring-emerald-200', solid: 'bg-emerald-500 text-white', dot: 'bg-emerald-500' };
+      return {
+        bg: 'bg-green-500',
+        border: 'border-green-500',
+        text: 'text-green-500'
+      };
     case 'confirmed':
-      return { chip: 'bg-blue-50 text-blue-700 ring-blue-200', solid: 'bg-blue-500 text-white', dot: 'bg-blue-500' };
-    default:
-      return { chip: 'bg-slate-100 text-slate-600 ring-slate-200', solid: 'bg-slate-500 text-white', dot: 'bg-slate-400' };
+      return {
+        bg: 'bg-blue-500',
+        border: 'border-blue-500',
+        text: 'text-blue-500'
+      };
+    default: 
+      return {
+        bg: 'bg-gray-400',
+        border: 'border-gray-400',
+        text: 'text-gray-400'
+      };
   }
 }
 
@@ -33,19 +52,14 @@ export const BadgeTW = ({
   border = false
 }) => {
   const colors = getColors(status);
-  const style = variant === 'primary'
-    ? `${colors.solid} shadow-sm`
-    : `${colors.chip} ${border ? 'ring-1 ring-inset' : ''}`;
+  const flatStyle = `${border ? 'border-2 border-solid' : 'border-none'} ${colors.border} ${colors.text}`;
+  const primaryStyle = `shadow-md ${colors.bg} text-white`;
+  const style = variant === 'flat' ? flatStyle : variant === 'primary' ? primaryStyle : '';
 
   return (
-    <div className={`chip ${style}`}>
-      {variant !== 'primary' && (
-        <span className="relative inline-flex h-2 w-2">
-          <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${colors.dot} opacity-60`} />
-          <span className={`relative inline-flex h-2 w-2 rounded-full ${colors.dot}`} />
-        </span>
-      )}
+    <div className={`${style} inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium max-h-6 px-2.5 py-1 text-xs text-foreground`}>
       {label}
+      {variant !== 'primary' && <span className={`animate-ping h-3 w-3 inline-flex rounded-full ${colors.bg} opacity-75`} />}
     </div>
   )
 }
@@ -65,10 +79,12 @@ export const BadgeTW = ({
 const BadgeComponent = ({ label, status, color }) => {
   return (
     <div
-      className={`chip h-fit w-fit border border-line text-slate-600 ${color == null ? 'bg-surface' : ''}`}
+      className={`rounded-pill border border-line text-muted h-fit pt-0.5 pr-1 pb-px pl-3 w-fit ${color == null ? 'bg-surface-muted' : ''}`}
       style={color != null ? { backgroundColor: color } : undefined}>
-      {status && <span className={`rounded-full h-2 w-2 ${STATUS_ICON_CLASS_MAP[status] ?? DEFAULT_STATUS_ICON_CLASSES}`} />}
-      {label ?? "Status"}
+      <div className="flex justify-center overflow-auto items-center h-full">
+        {label ?? "Status"}
+        {status && <div className={`rounded-full h-1.5 w-1.5 m-2 ml-3 ${STATUS_ICON_CLASS_MAP[status] ?? DEFAULT_STATUS_ICON_CLASSES}`} />}
+      </div>
     </div>
   )
 }

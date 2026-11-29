@@ -213,7 +213,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
   }
 
   return (
-    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">{isEditing ? 'Edit Team' : 'Create team'}</PageHeader>
         <Divider />
@@ -246,7 +246,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
         {mutationError && <BannerComponent title={mutationError} type="error" />}
         <div className="flex justify-center overflow-auto mt-3 gap-2">
           <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
-          <ButtonTW variant="primary" isLoading={false} label={isEditing ? 'Save' : "Create Team"} onClick={isEditing ? onEditTeam : onCreateTeam} />
+          <ButtonTW variant="outline" isLoading={false} label={isEditing ? 'Save' : "Create Team"} onClick={isEditing ? onEditTeam : onCreateTeam} />
         </div>
       </div>
     </div>

@@ -32,7 +32,7 @@ const DropdownSelector = ({
   
   return (
     <div className="flex justify-center overflow-visible flex-col grow">
-      <div className="bg-white rounded-xl border border-line h-auto w-full max-w-card leading-5 px-4 py-3 text-sm text-ink shadow-sm cursor-pointer transition-colors hover:border-slate-300" onClick={() => setResultsOpen(true)}>
+      <div className="bg-surface rounded-lg border border-line h-auto w-full max-w-card leading-5 p-3 cursor-pointer" onClick={() => setResultsOpen(true)}>
         {value != null ? value : <DetailsText>Select...</DetailsText>}
       </div>
       {options?.length > 0 && resultsOpen && (

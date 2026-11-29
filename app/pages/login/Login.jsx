@@ -113,11 +113,9 @@ function Login({ oldLoginPageFlag = true }) {
   const generalErrors = Object.entries(errors ?? {}).filter(([key]) => !FIELD_ERROR_KEYS.includes(key));
 
   return (
-    <div className="relative w-full min-h-full box-border flex items-center justify-center overflow-hidden px-4 py-12">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
-      <div className="relative w-full max-w-[420px] flex flex-col items-stretch box-border rounded-hero border border-line bg-white p-8 shadow-card">
-        <h1 className="mb-1 text-center font-display text-3xl font-extrabold tracking-tight text-ink">Welcome back</h1>
-        <p className="mb-6 text-center text-sm text-muted">Sign in to manage your leagues, seasons and stats.</p>
+    <div className="w-full min-h-[80vh] box-border flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-[380px] flex flex-col items-stretch box-border rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.08)]">
+        <h1 className="mb-5 text-center text-2xl font-semibold text-slate-900">Welcome back</h1>
         {isLoginLoading ? (
           <div className="flex justify-center">
             <LoadingSpinnerSpin />
@@ -137,13 +135,13 @@ function Login({ oldLoginPageFlag = true }) {
             </div>
             {showLegacyLogin && (
               <>
-                <div className="my-5 flex items-center text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
-                  <span className="mr-3 flex-1 border-t border-line" />
+                <div className="my-4 flex items-center text-xs uppercase text-gray-500">
+                  <span className="mr-3 flex-1 border-t border-black/10" />
                   or
-                  <span className="ml-3 flex-1 border-t border-line" />
+                  <span className="ml-3 flex-1 border-t border-black/10" />
                 </div>
                 <div className="mb-4">
-                  <div className="eyebrow mb-1.5">Email</div>
+                  <div className="mb-1.5 text-base font-semibold">Email</div>
                   <InputField
                     type="email"
                     errors={errors.email}
@@ -156,7 +154,7 @@ function Login({ oldLoginPageFlag = true }) {
                   />
                 </div>
                 <div className="mb-4">
-                  <div className="eyebrow mb-1.5">Password</div>
+                  <div className="mb-1.5 text-base font-semibold">Password</div>
                   <InputField
                     type="password"
                     errors={errors.password}
@@ -173,10 +171,10 @@ function Login({ oldLoginPageFlag = true }) {
                   aria-label="Login"
                   disabled={isLoginLoading}
                   onClick={submitForm}
-                  className={`mt-2 w-full rounded-xl px-5 py-3 text-xs font-bold uppercase tracking-wider shadow-sm transition-all duration-200 ${
+                  className={`mt-2 w-full rounded-xl px-5 py-2.5 font-semibold shadow-sm transition-all duration-200 ${
                     isLoginLoading
                       ? 'cursor-default bg-slate-200 text-slate-500'
-                      : 'bg-brand text-white shadow-brand hover:bg-brand-hover active:translate-y-px'
+                      : 'bg-slate-900 text-white hover:bg-slate-700 hover:shadow-md active:bg-slate-800'
                   }`}
                 >
                   Login
@@ -186,14 +184,14 @@ function Login({ oldLoginPageFlag = true }) {
           </>
         )}
         {generalErrors.length > 0 && (
-          <div className="mt-4 w-full rounded-2xl border border-red-200 bg-red-50 p-4 box-border text-sm">
+          <div className="mt-4 w-full rounded-md border border-red-500 bg-red-500/10 p-5 box-border">
             <ul className="list-disc text-left text-red-600">
               {generalErrors.map(([key, error]) => (<li key={key}>{error}</li>))}
             </ul>
           </div>
         )}
-        <div className="mt-6 w-full text-center text-sm text-muted">
-          Don't have an account? <Link to="/register" className="font-semibold text-brand hover:underline">Create one</Link>
+        <div className="mt-5 w-full text-center text-sm text-gray-500">
+          Don't have an account? <Link to="/register" className="font-semibold text-teal-600 hover:underline">Create one</Link>
         </div>
       </div>
     </div>

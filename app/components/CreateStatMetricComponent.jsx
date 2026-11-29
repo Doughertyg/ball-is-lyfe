@@ -64,7 +64,7 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
   });
 
   return (
-    <div className={`rounded-card border border-line bg-surface-muted p-5 sm:p-6 w-full ${className ?? ''}`}>
+    <div className={`rounded-lg border border-panel-border bg-panel p-5 w-full ${className ?? ''}`}>
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
       <PageHeader className="m-0">Create Stat Metric</PageHeader>
       <DetailsText className="overflow-hidden py-1 px-0">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</DetailsText>
@@ -78,7 +78,7 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
       <InputField errors={value === "" ? 'Value cannot be blank.' : null} loading={isSubmitting} name="value" onChange={(input) => setValue(input)} placeholder="Stat Metric value..." type="number" width="100%" value={value} />
       <div className="flex justify-center overflow-auto mt-5 gap-2">
         <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
-        <ButtonTW variant="primary" isLoading={false} label="Create Metric" onClick={createStatMetric} />
+        <ButtonTW variant="outline" isLoading={false} label="Create Metric" onClick={createStatMetric} />
       </div>
       </div>
     </div>

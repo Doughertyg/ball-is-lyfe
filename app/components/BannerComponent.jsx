@@ -3,16 +3,14 @@ import { cn, DetailsText } from './ui/index.js';
 
 const BANNER_TYPES = {
   INFO: 'info',
-  WARNING: 'warning',
   ERROR: 'error'
 }
 
 // Colors per banner type come from the design tokens. `color` /
 // `backgroundColor` props still accept any CSS color as an override.
 const BANNER_TYPE_CLASSES = {
-  [BANNER_TYPES.ERROR]: 'text-red-700 bg-danger-subtle border-red-200',
-  [BANNER_TYPES.INFO]: 'text-slate-600 bg-surface-muted border-line',
-  [BANNER_TYPES.WARNING]: 'text-amber-800 bg-amber-50 border-amber-200',
+  [BANNER_TYPES.ERROR]: 'text-danger bg-danger-subtle',
+  [BANNER_TYPES.INFO]: 'text-muted bg-surface-muted',
 };
 
 const MARGIN_TOP_CLASSES = { '0': 'mt-0', '8px': 'mt-2', '10px': 'mt-2.5' };
@@ -21,7 +19,7 @@ const MARGIN_BOTTOM_CLASSES = { '0': 'mb-0', '8px': 'mb-2' };
 /**
  * Component that displays a banner message
  *   type prop should be used to set the styling of the banner
- *   types supported: error, warning, info
+ *   types supported: error, info
  *  ,--------------------------------------,
  * :            Banner message              :
  *  '--------------------------------------'
@@ -30,7 +28,7 @@ const BannerComponent = ({ backgroundColor, color, title, type, subtitle, margin
   return (
     <div
       className={cn(
-        'rounded-2xl border border-line px-4 py-3 bg-surface-muted text-sm font-medium text-ink',
+        'rounded-lg border border-line p-3 bg-surface-muted text-black',
         BANNER_TYPE_CLASSES[type],
         MARGIN_TOP_CLASSES[marginTop ?? '8px'] ?? '',
         MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'],

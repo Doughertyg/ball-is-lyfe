@@ -1,7 +1,7 @@
 import React from 'react';
 
 import FadeInTransition from './transitions/FadeInTransition.jsx';
-import { Avatar, cn, DetailsText, InitialsAvatar, SectionHeading, Surface } from './ui/index.js';
+import { Avatar, cn, DetailsText, Divider, InitialsAvatar, PageHeader, SectionHeading, Surface } from './ui/index.js';
 
 
 
@@ -15,25 +15,25 @@ function PlayerCard({className, email, onClick, name, picture, username}) {
 
   return (
     <FadeInTransition>
-      <div className="h-tile-h relative w-tile-w shrink-0 snap-start">
-        <div className="w-tile-w">
-          <Surface className={cn('h-tile-h overflow-hidden p-0', className)} onClick={onClick}>
-            <div className="flex h-full flex-col items-center">
-              <div className="h-14 w-full bg-gradient-to-br from-ink via-indigo-950 to-brand" />
-              <div className="-mt-9">
-                {picture != null ? (
-                  <Avatar className="m-0 h-avatar-lg w-avatar-lg ring-4" src={picture} />
-                ) : (
-                  <InitialsAvatar className="m-0 h-avatar-lg w-avatar-lg ring-4">
-                    {getPlayerInitials(name, username)?.toUpperCase()}
-                  </InitialsAvatar>
-                )}
-              </div>
-              <div className="flex w-full flex-col items-center px-4 pb-4 pt-2 text-center">
-                <div className="line-clamp-2 w-full"><SectionHeading className="text-[15px]">{name ?? username}</SectionHeading></div>
-                {username && <span className="eyebrow mt-0.5 line-clamp-1 text-brand">@{username}</span>}
-                {email && <DetailsText className="mt-1 line-clamp-1 w-full overflow-hidden">{email}</DetailsText>}
-              </div>
+      <div className="h-tile-h relative w-tile-w">
+        <div className="w-tile-w hover:z-dropdown hover:absolute hover:w-auto">
+          <Surface className={cn('shadow-card h-tile-h pt-4 pb-0 px-4', className)} onClick={onClick}>
+            <div className="bg-surface flex flex-col items-start h-full">
+              {picture != null ? (
+                <div className="flex justify-center w-full">
+                  <Avatar className="rounded h-avatar-lg w-avatar-lg" src={picture} />
+                </div>) :
+                (
+                  <div className="flex justify-center w-full">
+                    <InitialsAvatar className="rounded h-avatar-lg w-avatar-lg">{getPlayerInitials(name, username).toUpperCase()}
+                    </InitialsAvatar>
+                  </div>
+                )
+              }
+              <Divider className="mb-2" />
+              <div className="text-ellipsis whitespace-pre-line line-clamp-2 max-w-full w-full"><PageHeader className="m-0">{name ?? username}</PageHeader></div>
+              {email && <div className="text-ellipsis whitespace-pre-line line-clamp-1 max-w-full w-full"><DetailsText className="overflow-hidden w-full mb-1"><SectionHeading>{email}</SectionHeading></DetailsText></div>}
+              {username && <DetailsText className="overflow-hidden w-full mb-1">{username}</DetailsText>}
             </div>
           </Surface>
         </div>

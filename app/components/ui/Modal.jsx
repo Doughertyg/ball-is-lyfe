@@ -16,11 +16,11 @@ import { Surface } from './Surface.jsx';
  */
 export const Modal = ({ children, className, onClose }) => (
   <div
-    className="fixed inset-0 z-modal flex items-center justify-center bg-ink/50 backdrop-blur-sm p-4"
+    className="fixed inset-0 z-modal flex items-center justify-center bg-black/40"
     onClick={onClose}>
     <Surface
       aria-modal="true"
-      className={cn('max-w-lg w-full rounded-hero p-6 shadow-modal flex flex-col items-center', className)}
+      className={cn('max-w-none rounded-md shadow-modal flex flex-col items-center', className)}
       onClick={(e) => e.stopPropagation()}
       role="dialog">
       {children}
@@ -30,7 +30,7 @@ export const Modal = ({ children, className, onClose }) => (
 
 /** Row of buttons at the bottom of a modal. */
 export const ModalActions = ({ children, className }) => (
-  <div className={cn('flex w-full justify-end gap-2 mt-5', className)}>
+  <div className={cn('flex w-full justify-end gap-2 mt-2.5', className)}>
     {children}
   </div>
 );

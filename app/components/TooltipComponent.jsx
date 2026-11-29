@@ -24,9 +24,9 @@ const TooltipComponent = ({ children, tooltip }) => {
   return (
     <div className="relative" onMouseLeave={leave}>
       <div className={`transition-opacity duration-500 ease-in-out ${showTooltip ? 'opacity-100' : 'opacity-0'}`}>
-        <div className="rounded-xl shadow-popover bg-ink z-dropdown fixed w-fit">
-          <div className="px-3 py-2 w-fit">
-            <DetailsText className="text-white">{tooltip}</DetailsText>
+        <div className="rounded-md shadow-popover bg-surface z-dropdown fixed w-fit">
+          <div className="p-2 w-fit">
+            <DetailsText>{tooltip}</DetailsText>
           </div>
         </div>
       </div>

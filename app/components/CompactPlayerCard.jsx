@@ -9,7 +9,7 @@ const CompactPlayerCard = ({
   subLabel
 }) => {
   return (
-    <Surface className="mt-1 mb-1 mr-2 ml-0 rounded-2xl px-3 py-2.5">
+    <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0">
       <div className="flex justify-start overflow-auto items-center">
         {picture && (
           <Avatar src={picture} />

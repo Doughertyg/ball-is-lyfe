@@ -140,30 +140,27 @@ const SeasonNewPage = ({ match }) => {
   }
 
   return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col px-4 py-6 sm:py-10">
-      <div className="mb-6">
-        <span className="chip bg-brand-soft text-brand">Create</span>
-        <PageHeader className="mb-1 mt-3 text-3xl sm:text-4xl">New Season</PageHeader>
-        <p className="text-sm text-muted">Pick the dates and players for this season. You can configure teams and stats next.</p>
-      </div>
-        <div className="rounded-hero border border-line bg-white p-6 shadow-card sm:p-8">
-          <div className="flex w-full flex-col [&>*:first-child]:mt-0">
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Name</SectionHeading>
+      <div className="flex justify-start overflow-auto flex-col h-full max-w-page w-full my-0 mx-auto py-0 px-3">
+        <PageHeader className="mx-auto">New Season</PageHeader>
+        <Divider />
+        <div className="overflow-scroll rounded-none border-0 h-full max-h-none">
+          <div className="flex justify-start overflow-auto flex-col h-full w-full py-0 px-2">
+            <SectionHeading className="mt-6 mb-2 mx-0">Name</SectionHeading>
             <InputField errors={errors.name ?? null} name="name" onChange={setters.setName} width="100%" value={inputs.name} />
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Description</SectionHeading>
+            <SectionHeading className="mt-6 mb-2 mx-0">Description</SectionHeading>
             <InputField errors={errors.description ?? null} name="description" onChange={setters.setDescription} width="100%" value={inputs.description} />
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Start date</SectionHeading>
+            <SectionHeading className="mt-6 mb-2 mx-0">Start date</SectionHeading>
             <InputField errors={errors.start ?? null} onChange={setters.setStart} width="100%" value={inputs.sport} type="date" />
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">End date</SectionHeading>
+            <SectionHeading className="mt-6 mb-2 mx-0">End date</SectionHeading>
             <InputField errors={errors.end ?? null} onChange={setters.setEnd} width="100%" value={inputs.location} type="date" />
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Players</SectionHeading>
+            <SectionHeading className="mt-6 mb-2 mx-0">Players</SectionHeading>
             <AddPlayerSection
               isSubmitting={isSubmitting}
               leagueID={leagueID}
               onClose={() => setPlayers({})}
               onSelectPlayer={onSelectPlayer}
               selectedPlayers={players}/>
-            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Captains</SectionHeading>
+            <SectionHeading className="mt-6 mb-2 mx-0">Captains</SectionHeading>
             <DetailsText>Select players to be team captains</DetailsText>
             <SearchField filterResults={filterCaptainResults} label="Select a captain..." onClick={onSelectCaptains} selected={captains} source={Object.values(players) ?? []} />
             <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
@@ -185,9 +182,9 @@ const SeasonNewPage = ({ match }) => {
               ))}
             </div>
             <Divider className="mt-8" />
-            <div className="flex justify-end overflow-auto shrink-0 mt-8 gap-2">
+            <div className="flex justify-center overflow-auto shrink-0 mt-8 gap-2">
               <ButtonTW variant="outline" isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
-              <ButtonTW variant="primary" isDisabled={isSubmitting} isLoading={isSubmitting} label="Create season" onClick={onSubmit} />
+              <ButtonTW variant="outline" isDisabled={isSubmitting} isLoading={isSubmitting} label="Create season" onClick={onSubmit} />
             </div>
           </div>
         </div>
