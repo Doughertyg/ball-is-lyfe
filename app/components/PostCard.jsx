@@ -5,7 +5,7 @@ import gql from 'graphql-tag';
 
 import FadeInTransition from './transitions/FadeInTransition.jsx';
 import Icon from './Icon.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 
 import { AuthContext } from '../context/auth';
 import DeleteButton from './DeleteButton.jsx';
@@ -71,22 +71,22 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
   return (
     <FadeInTransition>
       <Surface>
-        <div className="bg-white flex flex-col items-start">
+        <div className="bg-surface flex flex-col items-start">
           <SectionHeading>{username}</SectionHeading>
           <DetailsText onClick={() => link && link()}>{moment(createdAt).fromNow()}</DetailsText>
           <Divider />
-          <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl text-left">{body}</div></div>
+          <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl text-left">{body}</div></div>
           <Divider />
           <div className="flex justify-evenly overflow-auto w-full -mb-4">
-            <Button border="none" margin="0" onClick={likePost} width="100%">
+            <ButtonTW variant="ghost" className="w-full h-10" onClick={likePost}>
               {likeCount}
               <Icon fill={liked ? 'red' : 'black'} icon="heart" />
-            </Button>
+            </ButtonTW>
             <VerticalDivider className="h-10 my-auto mx-0" />
-            <Button border="none" margin="0" onClick={() => setShowComments(!showComments)} width="100%">
+            <ButtonTW variant="ghost" className="w-full h-10" onClick={() => setShowComments(!showComments)}>
               {commentCount}
               <Icon icon="comment" />
-            </Button>
+            </ButtonTW>
             {user && user.username === username && (
               <>
                 <VerticalDivider className="h-10 my-auto mx-0" />
@@ -99,20 +99,20 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
               <div className="items-start flex flex-col mt-5 w-full">
                 <SectionHeading>Post a Comment</SectionHeading>
                 <InputField name="comment" maxLength={250} onChange={setComment} placeholder="Add a comment..." value={comment} width="400px" />
-                <Button label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} marginTop="10px" onClick={submitComment} />
+                <ButtonTW variant="outline" className="mt-2.5" label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} onClick={submitComment} />
               </div>
             </>
           )}
           {comments && showComments && comments.map(comment => {
             return (
               <div className="w-full" key={comment.id}>
-                <Divider className="my-[10px]" />
+                <Divider className="my-2.5" />
                 <Surface>
-                  <div className="bg-white flex flex-col items-start">
+                  <div className="bg-surface flex flex-col items-start">
                     <SectionHeading>{comment.username}</SectionHeading>
                     <DetailsText>{moment(comment.createdAt).fromNow()}</DetailsText>
                     <Divider />
-                    <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start">{comment.body}</div>
+                    <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start">{comment.body}</div>
                     {user && user.username === comment.username && (
                       <DeleteButton commentId={comment.id} postId={id} />
                     )}

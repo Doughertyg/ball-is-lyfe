@@ -1,7 +1,6 @@
 import React, { useMemo, useState} from 'react';
 import InputField from './InputField.jsx';
-import Icon from './Icon.jsx';
-import { Avatar, BodyText, DetailsText, Divider } from './ui/index.js';
+import { DropdownEmpty, DropdownItem, DropdownMenu, DropdownOption } from './ui/index.js';
 
 
 /**
@@ -68,50 +67,28 @@ export default function SearchField({
         width={width ?? "700px"}
       />
       {results.length > 0 && resultsOpen && (
-        <div className="relative z-[1000]">
-          <div className="fixed top-0 left-0 w-screen h-screen" onClick={() => setResultsOpen(false)} />
-          <div className="absolute rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white w-full z-[10000]">
-            <div className="p-[10px] box-border">
-            {results?.map((entry, idx) => {
-              return (
-                <div className="cursor-pointer" key={idx} onClick={() => onResultClick(entry)}> 
-                  {idx !== 0 && <Divider className="my-[10px]" />}
-                  <div className="flex justify-between overflow-auto items-center">
-                    {getResultComponent ? getResultComponent(entry, idx) : (
-                      <>
-                        {entry.profilePicture && (
-                          <Avatar src={entry.profilePicture} />
-                        )}
-                        <BodyText className="w-fit">
-                          {entry.name ?? entry.username ?? 'Name missing'}
-                        </BodyText>
-                        <DetailsText className="grow my-0 mr-0 ml-1">
-                          {entry.description}
-                        </DetailsText>
-                      </>)}
-                    {selected != null && (selected[entry.id ?? entry] ? (
-                      <Icon icon="checkFilled" />
-                    ) :
-                    (
-                      <Icon icon="circle" />
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-            </div> 
-          </div>
-        </div>
+        <DropdownMenu onClose={() => setResultsOpen(false)}>
+          {results?.map((entry, idx) => (
+            <DropdownItem
+              isSelected={selected != null ? Boolean(selected[entry.id ?? entry]) : undefined}
+              key={idx}
+              onClick={() => onResultClick(entry)}
+              showDivider={idx !== 0}>
+              {getResultComponent ? getResultComponent(entry, idx) : (
+                <DropdownOption
+                  description={entry.description}
+                  name={entry.name ?? entry.username ?? 'Name missing'}
+                  picture={entry.profilePicture}
+                />
+              )}
+            </DropdownItem>
+          ))}
+        </DropdownMenu>
       )}
       {(source?.length === 0 || source == null) && resultsOpen ? (
-        <div className="relative z-[1000]">
-          <div className="fixed top-0 left-0 w-screen h-screen" onClick={() => setResultsOpen(false)} />
-            <div className="absolute rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white w-full z-[10000]">
-              <div className="p-[10px] box-border">
-                <DetailsText>Nothin to search.</DetailsText>
-              </div> 
-            </div>
-        </div>
+        <DropdownMenu onClose={() => setResultsOpen(false)}>
+          <DropdownEmpty>Nothin to search.</DropdownEmpty>
+        </DropdownMenu>
       ) : null}
     </div>
   )

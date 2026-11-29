@@ -1,22 +1,19 @@
 import React from 'react';
-import { DetailsText } from './ui/index.js';
+import { cn, DetailsText } from './ui/index.js';
 
 const BANNER_TYPES = {
   INFO: 'info',
   ERROR: 'error'
 }
 
-const BANNER_TYPE_COLORS = {
-  ERROR: 'red',
-  INFO: 'dimgrey'
-}
+// Colors per banner type come from the design tokens. `color` /
+// `backgroundColor` props still accept any CSS color as an override.
+const BANNER_TYPE_CLASSES = {
+  [BANNER_TYPES.ERROR]: 'text-danger bg-danger-subtle',
+  [BANNER_TYPES.INFO]: 'text-muted bg-surface-muted',
+};
 
-const BANNER_TYPE_BACKGROUND_COLORS = {
-  ERROR: 'rgba(255, 0, 0, 0.1)',
-  INFO: 'rgba(239, 239, 239, 1)'
-}
-
-const MARGIN_TOP_CLASSES = { '0': 'mt-0', '8px': 'mt-2', '10px': 'mt-[10px]' };
+const MARGIN_TOP_CLASSES = { '0': 'mt-0', '8px': 'mt-2', '10px': 'mt-2.5' };
 const MARGIN_BOTTOM_CLASSES = { '0': 'mb-0', '8px': 'mb-2' };
 
 /**
@@ -27,25 +24,15 @@ const MARGIN_BOTTOM_CLASSES = { '0': 'mb-0', '8px': 'mb-2' };
  * :            Banner message              :
  *  '--------------------------------------'
  */
-const BannerComponent = ({ backgroundColor: backgroundColorProp, color: colorProp, title, type, subtitle, marginBottom, marginTop }) => {
-  const backgroundColor = backgroundColorProp ? backgroundColorProp :
-    type === BANNER_TYPES.ERROR ? BANNER_TYPE_BACKGROUND_COLORS.ERROR :
-    type === BANNER_TYPES.INFO ? BANNER_TYPE_BACKGROUND_COLORS.INFO :
-    null;
-  const color = colorProp ? colorProp :
-    type === BANNER_TYPES.ERROR ? BANNER_TYPE_COLORS.ERROR :
-    type === BANNER_TYPES.INFO ? BANNER_TYPE_COLORS.INFO :
-    null;
-
+const BannerComponent = ({ backgroundColor, color, title, type, subtitle, marginBottom, marginTop }) => {
   return (
     <div
-      className={[
-        'rounded-lg border border-black/10 p-3',
-        backgroundColor == null ? 'bg-[rgba(239,239,239,1)]' : '',
-        color == null ? 'text-black' : '',
+      className={cn(
+        'rounded-lg border border-line p-3 bg-surface-muted text-black',
+        BANNER_TYPE_CLASSES[type],
         MARGIN_TOP_CLASSES[marginTop ?? '8px'] ?? '',
-        MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'] ?? '',
-      ].join(' ')}
+        MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'],
+      )}
       style={{
         // caller-supplied colors are arbitrary CSS values, so they stay inline
         backgroundColor: backgroundColor ?? undefined,

@@ -6,7 +6,7 @@ import PlayerSearchField from './PlayerSearchField.jsx';
 import SearchField from './SearchField.jsx';
 import CompactPlayerCard from './CompactPlayerCard.jsx';
 import { AuthContext } from '../context/auth';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import BannerComponent from './BannerComponent.jsx';
 import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
@@ -213,7 +213,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
   }
 
   return (
-    <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">{isEditing ? 'Edit Team' : 'Create team'}</PageHeader>
         <Divider />
@@ -244,9 +244,9 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
           ))}
         </div>
         {mutationError && <BannerComponent title={mutationError} type="error" />}
-        <div className="flex justify-center overflow-auto mt-3">
-          <Button isDisabled={false} label="Cancel" loading={isSubmitting || isEditingTeam} onClick={onCancel} />
-          <Button isLoading={false} label={isEditing ? 'Save' : "Create Team"} loading={isSubmitting || isEditingTeam} onClick={isEditing ? onEditTeam : onCreateTeam} />
+        <div className="flex justify-center overflow-auto mt-3 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="outline" isLoading={false} label={isEditing ? 'Save' : "Create Team"} onClick={isEditing ? onEditTeam : onCreateTeam} />
         </div>
       </div>
     </div>

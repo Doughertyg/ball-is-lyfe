@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, {useState} from 'react';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateStatMetricComponent from './CreateStatMetricComponent.jsx';
@@ -61,14 +61,7 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   const getCreateMetricButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Metric / Operation"
-      margin="0"
-      onClick={() => setCreateMetricExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Metric / Operation" onClick={() => setCreateMetricExpanded(true)} />
   );
 
   const onSubmit = () => {
@@ -76,7 +69,7 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   return (
-    <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Create Simple Stat</PageHeader>
         <DetailsText className="py-1 px-0">
@@ -113,9 +106,9 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
           <InputField name="stat-frequency" onChange={() => setIsPerGame(!isPerGame)} placeholder="Per game" type="checkbox" value={isPerGame} />
         </div>
         <DetailsText className="overflow-hidden pt-1 pb-0 px-0">This stat will be calculated <div className="inline-block font-semibold">per game</div> if the option above is selected. Otherwise the stat will simply show totals.</DetailsText>
-        <div className="flex justify-center overflow-auto mt-5">
-          <Button isDisabled={false} label="Cancel" loading={false /* isSubmitting */} onClick={onCancel} />
-          <Button isLoading={false} label="Create Simple Stat" loading={false /* isSubmitting */} onClick={onSubmit} />
+        <div className="flex justify-center overflow-auto mt-5 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="outline" isLoading={false} label="Create Simple Stat" onClick={onSubmit} />
         </div>
       </div>
     </div>

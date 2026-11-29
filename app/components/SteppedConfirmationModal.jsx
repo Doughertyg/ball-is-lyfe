@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
-import { getLegacyButtonClasses } from './Button.jsx';
-import { DetailsText, SectionHeading, Surface } from './ui/index.js';
+import { ButtonTW } from './Button.jsx';
+import { DetailsText, Modal, ModalActions, SectionHeading } from './ui/index.js';
 
 /**
  * Stepped confirmation modal can show 1 or more prompts
@@ -60,24 +60,16 @@ const SteppedConfirmationModal = ({ steps, onCancel, onSubmit }) => {
       'Confirm';
 
   return (
-    <div className="min-h-screen min-w-[100vw] h-full w-full fixed top-0 left-0 bg-black/40" onClick={onCancel}>
-      <div className="flex items-center justify-center h-screen w-screen absolute">
-        <Surface className="max-w-none rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.1)]">
-          <div className="bg-white flex flex-col items-start" onClick={(e) => e.stopPropagation()}>
-            <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-center">
-              <div className="flex justify-center overflow-auto items-center flex-col">
-                {step.title && <SectionHeading>{step.title}</SectionHeading>}
-                <DetailsText className="overflow-visible mb-[10px]"><SectionHeading>{step.text}</SectionHeading></DetailsText>
-                <div className="flex justify-end overflow-auto w-full">
-                  {step.preventNext == null && <button {...getLegacyButtonClasses({ secondary: true })} onClick={onBackOrCancel}>{stepIdx > 0 ? 'Back' : 'Cancel'}</button>}
-                  <button {...getLegacyButtonClasses({ primary: true })} onClick={onNext}>{nextLabel}</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Surface>
+    <Modal onClose={onCancel}>
+      <div className="flex flex-col items-center pt-2 whitespace-nowrap">
+        {step.title && <SectionHeading>{step.title}</SectionHeading>}
+        <DetailsText className="overflow-visible mb-2.5"><SectionHeading>{step.text}</SectionHeading></DetailsText>
+        <ModalActions className="mt-0">
+          {step.preventNext == null && <ButtonTW variant="secondary" label={stepIdx > 0 ? 'Back' : 'Cancel'} onClick={onBackOrCancel} />}
+          <ButtonTW variant="primary" label={nextLabel} onClick={onNext} />
+        </ModalActions>
       </div>
-    </div>
+    </Modal>
   )
 }
 

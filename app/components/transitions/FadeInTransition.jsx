@@ -13,7 +13,7 @@ function FadeInTransition({ children, opacity: opacityProp }) {
 
   return (
     <div
-      className={`transition-opacity duration-[2000ms] ${visible ? 'opacity-100' : 'opacity-0'}`}
+      className={`transition-opacity duration-fade ${visible ? 'opacity-100' : 'opacity-0'}`}
       style={visible && opacityProp != null ? { opacity: opacityProp } : undefined}>
       {children}
     </div>

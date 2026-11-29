@@ -1,7 +1,7 @@
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, {useMemo, useState} from 'react';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import InputField from './InputField.jsx';
 import SearchField from './SearchField.jsx';
@@ -101,7 +101,7 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
   }
 
   return (
-    <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
+    <div className="rounded-lg bg-panel box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Add game</PageHeader>
         <Divider />
@@ -152,9 +152,9 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
             type="datetime-local"
           />
         </div>
-        <div className="flex justify-center overflow-auto mt-3">
-          <Button isDisabled={isSubmitting} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-          <Button isLoading={isSubmitting} label="Add Game" loading={isSubmitting} onClick={addGamesToSeason} />
+        <div className="flex justify-center overflow-auto mt-3 gap-2">
+          <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="outline" isLoading={isSubmitting} label="Add Game" onClick={addGamesToSeason} />
         </div>
       </div>
     </div>

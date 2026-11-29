@@ -1,14 +1,14 @@
 import React from 'react';
 
 const STATUS_ICON_CLASS_MAP = {
-  ACTIVE: 'bg-[springgreen] shadow-[0_0_5px_5px_rgba(173,255,47,0.8)]',
-  CONFIRMED: 'bg-[dodgerblue] shadow-[0_0_5px_5px_rgba(30,144,255,0.3)]',
-  INACTIVE: 'bg-[dimgrey] shadow-[0_0_5px_5px_rgba(105,105,105,0.5)]',
-  DRAFT: 'bg-[darkorange] shadow-[0_0_5px_5px_rgba(255,140,0,0.5)]',
-  CANCELLED: 'bg-[red] shadow-[0_0_5px_5px_rgba(255,0,0,0.3)]'
+  ACTIVE: 'bg-status-active shadow-glow-active',
+  CONFIRMED: 'bg-status-confirmed shadow-glow-confirmed',
+  INACTIVE: 'bg-status-inactive shadow-glow-inactive',
+  DRAFT: 'bg-status-draft shadow-glow-draft',
+  CANCELLED: 'bg-status-cancelled shadow-glow-cancelled'
 }
 
-const DEFAULT_STATUS_ICON_CLASSES = 'bg-[dimgrey] shadow-[0_0_5px_5px_rgba(0,0,0,0.1)]';
+const DEFAULT_STATUS_ICON_CLASSES = 'bg-status-inactive shadow-glow-default';
 
 const getColors = (status) => {
   switch(status) {
@@ -79,7 +79,7 @@ export const BadgeTW = ({
 const BadgeComponent = ({ label, status, color }) => {
   return (
     <div
-      className={`rounded-[20px] border border-black/10 text-[dimgrey] h-fit pt-0.5 pr-1 pb-px pl-3 w-fit ${color == null ? 'bg-[rgba(239,239,239,1)]' : ''}`}
+      className={`rounded-pill border border-line text-muted h-fit pt-0.5 pr-1 pb-px pl-3 w-fit ${color == null ? 'bg-surface-muted' : ''}`}
       style={color != null ? { backgroundColor: color } : undefined}>
       <div className="flex justify-center overflow-auto items-center h-full">
         {label ?? "Status"}

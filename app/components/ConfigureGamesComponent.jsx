@@ -8,7 +8,7 @@ import SearchField from './SearchField.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
 import { useMutation, useQuery } from '@apollo/client';
 import { concatAST } from 'graphql';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import Icon from './Icon.jsx';
 import BannerComponent from './BannerComponent.jsx';
 import { BodyText, DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
@@ -195,10 +195,10 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
         {isLeagueAdmin && <Icon borderRadius="50%" icon={configureGames ? "close" : "edit"} onClick={() => setConfigureGames(!configureGames)} />}
       </div>
       {configureGames && (
-        <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
+        <div className="rounded-lg bg-panel box-border p-5 w-full">
           {mutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
           <PageHeader className="mt-0 mb-2 mx-0">Configure Games</PageHeader>
-          <Divider className="mt-0 mb-[10px]" />
+          <Divider className="mt-0 mb-2.5" />
           <SectionHeading className="mt-0 mb-1 mx-0">Stat for complete team score</SectionHeading>
           <DetailsText className="mb-2">Select the stat for tabulating complete team score</DetailsText>
           <SearchField
@@ -224,17 +224,17 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
             <SectionHeading className="my-0 mr-2 ml-0">Win condition:</SectionHeading>
             <SimpleSelector grow={1} onClick={(entry) => setOperator(entry)} options={OPTIONS} value={operator?.name} />
           </div>
-          <Divider className="mt-[7px] mb-[10px]" />
+          <Divider className="mt-[7px] mb-2.5" />
           <SectionHeading className="mt-0 mb-1 mx-0">Periods</SectionHeading>
           <DetailsText className="mb-2">Set the number of periods in a game</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriods(e)} type="number" value={periods} />
           <SectionHeading className="mt-2 mb-1 mx-0">Period length</SectionHeading>
           <DetailsText className="mb-2">Set the length of periods in minutes</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriodLength(e)} type="number" value={periodLength} />
-          <Divider className="my-[10px]" />
-          <div className="flex justify-center overflow-auto">
-            <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
-            <Button isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
+          <Divider className="my-2.5" />
+          <div className="flex justify-center overflow-auto gap-2">
+            <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
+            <ButtonTW variant="outline" isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
           </div>
         </div>
       )}

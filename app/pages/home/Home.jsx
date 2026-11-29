@@ -12,7 +12,7 @@ import LoadingSpinnerBack from '../../components/LoadingSpinnerBack.jsx';
 import LoadingSpinnerSpin from '../../components/LoadingSpinnerSpin.jsx';
 import LoadingSpinnerBounce from '../../components/LoadingSpinnerBounce.jsx';
 import CollapsibleSearchField from '../../components/CollapsibleSearchField.jsx';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import CommonPageLayout from '../../components/layout/CommonPageLayout.jsx';
 import { FETCH_USER_LEAGUES_QUERY } from '../../../graphql/queries/leagueQueries.js';
 import { FETCH_USER_SEASONS_QUERY } from '../../../graphql/queries/seasonQueries.js';
@@ -120,21 +120,14 @@ function Home(props) {
   );
 
   const getRightButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create League"
-      margin="0"
-      onClick={() => history.push('/league/new')}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create League" onClick={() => history.push('/league/new')} />
   )
 
   const getSeasonsContent = () => (
     (
       loadingSeasons
     ) ? (
-      <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
+      <div className="flex justify-start overflow-auto h-row w-page">
         <LoadingSpinnerBack />
       </div>
     ) : (
@@ -153,7 +146,7 @@ function Home(props) {
           />
         )
       }) : (
-        <div className="flex justify-start overflow-auto w-[800px]">
+        <div className="flex justify-start overflow-auto w-page">
           <DetailsText>No active seasons</DetailsText>
         </div>
       )
@@ -162,7 +155,7 @@ function Home(props) {
 
   const getLeaguesContent = () => (
     loadingLeagues ? (
-      <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
+      <div className="flex justify-start overflow-auto h-row w-page">
         <LoadingSpinnerSpin />
       </div>
     ) : (
@@ -179,7 +172,7 @@ function Home(props) {
             />
           )
         }) : (
-          <div className="flex justify-start overflow-auto w-[800px]">
+          <div className="flex justify-start overflow-auto w-page">
             <DetailsText>No Leagues</DetailsText>
           </div>
         )
@@ -189,7 +182,7 @@ function Home(props) {
   const getPastSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
+        <div className="flex justify-start overflow-auto h-row w-page">
           <LoadingSpinnerBounce />
         </div>
       ) :
@@ -208,7 +201,7 @@ function Home(props) {
           />
         )
       }) :
-      <div className="flex justify-start overflow-auto w-[800px]">
+      <div className="flex justify-start overflow-auto w-page">
         <DetailsText>No past seasons</DetailsText>
       </div>
   )
@@ -216,7 +209,7 @@ function Home(props) {
   const getUpcomingSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
+        <div className="flex justify-start overflow-auto h-row w-page">
           <LoadingSpinnerSpin />
         </div>
       ) :
@@ -235,7 +228,7 @@ function Home(props) {
           />
         )
       }) :
-      <div className="flex justify-start overflow-auto w-[800px]">
+      <div className="flex justify-start overflow-auto w-page">
         <DetailsText>No upcoming seasons</DetailsText>
       </div>
   )
@@ -243,7 +236,7 @@ function Home(props) {
   const getTeamsContent = () => (
     loadingTeams ? 
       (
-        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
+        <div className="flex justify-start overflow-auto h-row w-page">
           <LoadingSpinnerSpin />
         </div>
       ) :
@@ -253,7 +246,7 @@ function Home(props) {
             <PostCard key={post.id ?? idx} post={post} link={() => props.history.push(`/posts/${post.id}`)} />
           )
         }) :
-        <div className="flex justify-start overflow-auto w-[800px]">
+        <div className="flex justify-start overflow-auto w-page">
           <DetailsText>No teams</DetailsText>
         </div>
   )

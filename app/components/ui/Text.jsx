@@ -33,8 +33,8 @@ export const BodyText = ({ className, ...rest }) => (
 export const DetailsText = ({ className, onClick, ...rest }) => (
   <div
     className={cn(
-      'text-xs font-light text-[#696969] overflow-auto',
-      onClick && 'cursor-pointer hover:text-[#008080]',
+      'text-xs font-light text-muted overflow-auto',
+      onClick && 'cursor-pointer hover:text-accent',
       className
     )}
     onClick={onClick}

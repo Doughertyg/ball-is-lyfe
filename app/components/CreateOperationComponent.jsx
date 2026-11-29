@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import DropdownSelector from './DropdownSelector.jsx';
@@ -278,15 +278,7 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
   });
 
   const getCreateMetricButton = (onClick, isDisabled) => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      isDisabled={isDisabled}
-      height='46px'
-      label="Create Metric / Operation"
-      margin="0"
-      onClick={onClick}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" isDisabled={isDisabled} label="Create Metric / Operation" onClick={onClick} />
   )
 
   const createOperationCompleted = (setTerm, setExpanded) => (res) => {
@@ -330,7 +322,7 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
   )
 
   return (
-    <div className={`rounded-lg border border-[rgb(105,105,105)] bg-[rgba(139,139,139,0.2)] p-5 w-full ${className ?? ''}`}>
+    <div className={`rounded-lg border border-panel-border bg-panel p-5 w-full ${className ?? ''}`}>
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
         <PageHeader className="m-0">Create Operation</PageHeader>
         <DetailsText className="py-1 px-0">
@@ -415,9 +407,9 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
           <InputField disabled={!isTerm2Constant} onChange={(num) => setTerm2Constant(num)} placeholder="Type a number" type="number" value={term2Constant || 1} />
         </div>
         <DetailsText className="mt-1 mb-0 mx-0">If a constant value is set above, no Stat metric or operation will be attached for term 2.</DetailsText>
-        <div className="flex justify-center overflow-auto mt-5">
-          <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-          <Button isLoading={false} label="Create Operation" loading={isSubmitting} onClick={createOperation} />
+        <div className="flex justify-center overflow-auto mt-5 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="outline" isLoading={false} label="Create Operation" onClick={createOperation} />
         </div>
       </div>
     </div>

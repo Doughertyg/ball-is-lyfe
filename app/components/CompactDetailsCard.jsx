@@ -22,7 +22,7 @@ const CompactDetailsCard = ({
   title,
 }) => {
   return (
-    <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" isDisabled={isDisabled}>
+    <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" isDisabled={isDisabled}>
       <div className="flex justify-between overflow-auto items-center">
         {picture && (
           <Avatar src={picture} />

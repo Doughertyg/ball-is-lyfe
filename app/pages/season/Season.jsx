@@ -8,7 +8,7 @@ import dayjs from 'dayjs';
 import LoadingSpinnerBack from '../../components/LoadingSpinnerBack.jsx';
 import AddGamesComponent from '../../components/AddGamesComponent.jsx';
 import CollapsibleSearchField from '../../components/CollapsibleSearchField.jsx';
-import Button, { ButtonTW } from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import CreateEditTeamComponent from '../../components/CreateEditTeamComponent.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import PlayerCard from '../../components/PlayerCard.jsx';
@@ -386,14 +386,7 @@ const Season = ({match}) => {
   );
 
   const getCreateTeamButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Team"
-      margin="0"
-      onClick={() => setCreateTeamExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Team" onClick={() => setCreateTeamExpanded(true)} />
   );
 
   const filterCaptainResults = (player, input) => {
@@ -462,7 +455,7 @@ const Season = ({match}) => {
             />
           )
       }) : (
-      <div className="flex justify-start overflow-auto w-[800px]">
+      <div className="flex justify-start overflow-auto w-page">
         <DetailsText>No recent Games</DetailsText>
       </div>
       ))
@@ -485,7 +478,7 @@ const Season = ({match}) => {
             />
           )
       }) : (
-      <div className="flex justify-start overflow-auto w-[800px]">
+      <div className="flex justify-start overflow-auto w-page">
         <DetailsText>No upcoming Games</DetailsText>
       </div>
       )),
@@ -522,9 +515,9 @@ const Season = ({match}) => {
   return pg();
 
   return (
-    <div className="flex justify-start overflow-auto flex-col max-w-[800px] my-0 mx-auto py-0 px-3">
+    <div className="flex justify-start overflow-auto flex-col max-w-page my-0 mx-auto py-0 px-3">
       {loading ? (
-        <div className="flex justify-start overflow-hidden h-[100px] w-[800px] pt-2">
+        <div className="flex justify-start overflow-hidden h-[100px] w-page pt-2">
           <LoadingSpinnerBack />
         </div>
       ) : (
@@ -584,7 +577,7 @@ const Season = ({match}) => {
                   />
                 )
             }) : (
-            <div className="flex justify-start overflow-auto w-[800px]">
+            <div className="flex justify-start overflow-auto w-page">
               <DetailsText>No recent Games</DetailsText>
             </div>
             )}
@@ -617,16 +610,16 @@ const Season = ({match}) => {
                   />
                 )
             }) : (
-            <div className="flex justify-start overflow-auto w-[800px]">
+            <div className="flex justify-start overflow-auto w-page">
               <DetailsText>No upcoming Games</DetailsText>
             </div>
             )}
           </div>
-          <Divider className="my-[10px]" />
+          <Divider className="my-2.5" />
           <SectionHeading className="my-5 mr-3 ml-0">Standings</SectionHeading>
           <Divider />
           <SeasonStatsSection isAdmin={isLeagueAdmin} seasonID={seasonID} />
-          <Divider className="my-[10px]" />
+          <Divider className="my-2.5" />
           <div className="flex justify-start overflow-visible items-center">
             <SectionHeading className="my-5 mr-3 ml-0">Teams</SectionHeading>
           </div>
@@ -674,7 +667,7 @@ const Season = ({match}) => {
                   />
                 )
               }) : (
-                <div className="flex justify-start overflow-auto w-[800px]">
+                <div className="flex justify-start overflow-auto w-page">
                   <DetailsText>No players in season</DetailsText>
                 </div>
               )
@@ -695,7 +688,7 @@ const Season = ({match}) => {
           </div>
           <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
             {Object.values(captainsToAdd).map((player, idx) => (
-                <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={`captains-${player.id}-${idx}`}>
+                <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" key={`captains-${player.id}-${idx}`}>
                   <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
                       <Avatar src={player.profilePicture} />
@@ -715,9 +708,9 @@ const Season = ({match}) => {
             <div className="flex justify-center overflow-auto items-center flex-col mt-2">
               {addCaptainsError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" marginBottom="8px" title={addCaptainsError} />}
               <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
-              <div className="flex justify-center overflow-auto w-full my-3">
-                <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
-                <Button isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
+              <div className="flex justify-center overflow-auto w-full my-3 gap-2">
+                <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
+                <ButtonTW variant="outline" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
               </div>
             </div>)}
           <div className="flex content-center justify-start overflow-auto flex-wrap">
@@ -734,7 +727,7 @@ const Season = ({match}) => {
                   />
                 )
               }) : (
-                <div className="flex justify-start overflow-auto w-[800px]">
+                <div className="flex justify-start overflow-auto w-page">
                   <DetailsText>No captains assigned</DetailsText>
                 </div>
               )

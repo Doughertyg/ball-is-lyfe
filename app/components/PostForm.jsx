@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import { getLegacyButtonClasses } from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import InputField from './InputField.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
@@ -48,9 +48,9 @@ function PostForm() {
 
   return (
     <Surface className="h-[300px]">
-      <div className="bg-white flex flex-col items-start w-[400px]">
+      <div className="bg-surface flex flex-col items-start w-card">
         <h2>New Post</h2>
-        <Divider className="my-[10px]" />
+        <Divider className="my-2.5" />
         <InputField
           errors={error?.message}
           height="200px"
@@ -63,8 +63,8 @@ function PostForm() {
           value={postText}
         />
         <Divider />
-        <div className="text-black no-underline py-3 px-2">
-          <button {...getLegacyButtonClasses({})} onClick={createPost}>Post</button>
+        <div className="py-3 px-2">
+          <ButtonTW variant="outline" label="Post" onClick={createPost} />
         </div>
       </div>
     </Surface>

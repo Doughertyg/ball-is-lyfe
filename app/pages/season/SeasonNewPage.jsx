@@ -5,7 +5,7 @@ import { AuthContext } from '../../context/auth';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 import Icon from '../../components/Icon.jsx';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import useNewSeasonFormHook from '../../hooks/useNewSeasonFormHook';
@@ -140,7 +140,7 @@ const SeasonNewPage = ({ match }) => {
   }
 
   return (
-      <div className="flex justify-start overflow-auto flex-col h-full max-w-[800px] w-full my-0 mx-auto py-0 px-3">
+      <div className="flex justify-start overflow-auto flex-col h-full max-w-page w-full my-0 mx-auto py-0 px-3">
         <PageHeader className="mx-auto">New Season</PageHeader>
         <Divider />
         <div className="overflow-scroll rounded-none border-0 h-full max-h-none">
@@ -165,7 +165,7 @@ const SeasonNewPage = ({ match }) => {
             <SearchField filterResults={filterCaptainResults} label="Select a captain..." onClick={onSelectCaptains} selected={captains} source={Object.values(players) ?? []} />
             <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
               {Object.values(captains).map((player, idx) => (
-                  <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
+                  <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
                     <div className="flex justify-between overflow-auto items-center">
                       {player.profilePicture && (
                         <Avatar src={player.profilePicture} />
@@ -182,9 +182,9 @@ const SeasonNewPage = ({ match }) => {
               ))}
             </div>
             <Divider className="mt-8" />
-            <div className="flex justify-center overflow-auto shrink-0 mt-8">
-              <Button isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
-              <Button isDisabled={isSubmitting} isLoading={isSubmitting}  label="Create season" onClick={onSubmit} />
+            <div className="flex justify-center overflow-auto shrink-0 mt-8 gap-2">
+              <ButtonTW variant="outline" isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
+              <ButtonTW variant="outline" isDisabled={isSubmitting} isLoading={isSubmitting} label="Create season" onClick={onSubmit} />
             </div>
           </div>
         </div>

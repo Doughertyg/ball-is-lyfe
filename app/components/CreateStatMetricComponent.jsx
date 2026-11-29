@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import InputField from './InputField.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
@@ -64,7 +64,7 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
   });
 
   return (
-    <div className={`rounded-lg border border-[rgb(105,105,105)] bg-[rgba(139,139,139,0.2)] p-5 w-full ${className ?? ''}`}>
+    <div className={`rounded-lg border border-panel-border bg-panel p-5 w-full ${className ?? ''}`}>
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
       <PageHeader className="m-0">Create Stat Metric</PageHeader>
       <DetailsText className="overflow-hidden py-1 px-0">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</DetailsText>
@@ -76,9 +76,9 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
       <InputField errors={abbreviation === "" ? 'Abbreviation cannot be blank.' : null} loading={isSubmitting} maxLength={5} minLength={1} name="abbreviation" onChange={(input) => setAbbreviation(input)} placeholder="Stat Metric abbreviation..." width="100%" value={abbreviation} />
       <SectionHeading className="mt-5 mb-2 mx-0">Value</SectionHeading>
       <InputField errors={value === "" ? 'Value cannot be blank.' : null} loading={isSubmitting} name="value" onChange={(input) => setValue(input)} placeholder="Stat Metric value..." type="number" width="100%" value={value} />
-      <div className="flex justify-center overflow-auto mt-5">
-        <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-        <Button isLoading={false} label="Create Metric" loading={isSubmitting} onClick={createStatMetric} />
+      <div className="flex justify-center overflow-auto mt-5 gap-2">
+        <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+        <ButtonTW variant="outline" isLoading={false} label="Create Metric" onClick={createStatMetric} />
       </div>
       </div>
     </div>

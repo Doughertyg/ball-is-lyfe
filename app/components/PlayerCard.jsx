@@ -15,17 +15,17 @@ function PlayerCard({className, email, onClick, name, picture, username}) {
 
   return (
     <FadeInTransition>
-      <div className="h-[200px] relative w-[165px]">
-        <div className="w-[165px] hover:z-[1000] hover:absolute hover:w-auto">
-          <Surface className={cn('shadow-[0_0_10px_rgba(0,0,0,0.07)] h-[200px] pt-4 pb-0 px-4', className)} onClick={onClick}>
-            <div className="bg-white flex flex-col items-start h-full">
+      <div className="h-tile-h relative w-tile-w">
+        <div className="w-tile-w hover:z-dropdown hover:absolute hover:w-auto">
+          <Surface className={cn('shadow-card h-tile-h pt-4 pb-0 px-4', className)} onClick={onClick}>
+            <div className="bg-surface flex flex-col items-start h-full">
               {picture != null ? (
                 <div className="flex justify-center w-full">
-                  <Avatar className="rounded h-[65px] w-[65px]" src={picture} />
+                  <Avatar className="rounded h-avatar-lg w-avatar-lg" src={picture} />
                 </div>) :
                 (
                   <div className="flex justify-center w-full">
-                    <InitialsAvatar className="rounded h-[65px] w-[65px]">{getPlayerInitials(name, username).toUpperCase()}
+                    <InitialsAvatar className="rounded h-avatar-lg w-avatar-lg">{getPlayerInitials(name, username).toUpperCase()}
                     </InitialsAvatar>
                   </div>
                 )

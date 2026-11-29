@@ -1,7 +1,7 @@
 import React, { useState} from 'react';
 import Icon from './Icon.jsx';
 import PlayerSearchField from './PlayerSearchField.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import { Avatar, BodyText, DetailsText, SectionHeading, Surface } from './ui/index.js';
 
 
@@ -35,7 +35,7 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
     <>
       <div className="flex justify-start overflow-visible items-center">
         {label && (<SectionHeading className="my-5 mr-3 ml-0">{label}</SectionHeading>)}
-        <div className={`h-full transition-width duration-[240ms] ease-out ${searchExpanded ? 'w-[400px] overflow-visible' : 'w-0 overflow-hidden'}`}>
+        <div className={`h-full transition-width duration-expand ease-out ${searchExpanded ? 'w-card overflow-visible' : 'w-0 overflow-hidden'}`}>
           <PlayerSearchField excludeLeague={excludeLeague} leagueID={leagueID} onClick={onSelectPlayer} seasonID={seasonID} selected={selectedPlayers} width={isCollapsible ? getExpandedWidth() : '100%'} />
         </div>
         {isCollapsible && <Icon borderRadius="50%" icon={searchExpanded ? "close" : "plus"} onClick={toggleSearchBar} />}
@@ -44,7 +44,7 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
         <>
           <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
             {Object.values(selectedPlayers).map((player, idx) => (
-                <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
+                <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
                   <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
                       <Avatar src={player.profilePicture} />
@@ -60,9 +60,9 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
                 </Surface>
             ))}
           </div>
-          {onSubmit && onClose && (<div className="flex justify-center overflow-auto w-full mt-3">
-            <Button isDisabled={isSubmitting} label="Cancel" onClick={toggleSearchBar} />
-            <Button isLoading={isSubmitting} label={submitLabel} onClick={() => onSubmit()} />
+          {onSubmit && onClose && (<div className="flex justify-center overflow-auto w-full mt-3 gap-2">
+            <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={toggleSearchBar} />
+            <ButtonTW variant="outline" isLoading={isSubmitting} label={submitLabel} onClick={() => onSubmit()} />
           </div>)}
         </>
       )}

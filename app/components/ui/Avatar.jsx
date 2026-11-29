@@ -5,7 +5,7 @@ import { cn } from './cn.js';
  * Round profile picture. Defaults to 32px; override size/shape with className.
  *
  *   <Avatar src={player.profilePicture} />
- *   <Avatar src={picture} className="h-[65px] w-[65px] rounded" />
+ *   <Avatar src={picture} className="h-avatar-lg w-avatar-lg rounded" />
  */
 export const Avatar = ({ alt = '', className, src, ...rest }) => (
   <img
@@ -21,7 +21,7 @@ export const Avatar = ({ alt = '', className, src, ...rest }) => (
 export const InitialsAvatar = ({ children, className, ...rest }) => (
   <div
     className={cn(
-      'flex items-center justify-center bg-[rgb(85,82,219)] text-white text-2xl font-semibold rounded-full h-8 w-8 m-1',
+      'flex items-center justify-center bg-brand text-white text-2xl font-semibold rounded-full h-8 w-8 m-1',
       className
     )}
     {...rest}>

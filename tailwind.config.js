@@ -6,6 +6,74 @@ module.exports = {
   ],
   theme: {
     extend: {
+      /*
+       * Design tokens. Use these names instead of hard-coded values so a
+       * redesign is a change here, not a search-and-replace across the app.
+       */
+      colors: {
+        brand: 'rgb(85, 82, 219)',          // initials avatar
+        accent: '#008080',                   // link / hover accent (teal)
+        muted: '#696969',                    // secondary text (dimgrey)
+        line: 'rgb(0 0 0 / 0.1)',            // hairline borders and dividers
+        ring: '#6366f1',                     // focus rings (indigo-500)
+        surface: {
+          DEFAULT: '#ffffff',                // cards, menus, modals
+          muted: '#efefef',                  // neutral badge / banner fill
+          disabled: '#d3d3d3',               // disabled card (lightgrey)
+        },
+        panel: {
+          DEFAULT: 'rgba(139, 139, 139, 0.2)', // nested "create" forms
+          border: 'rgb(105, 105, 105)',
+        },
+        danger: {
+          DEFAULT: '#ff0000',
+          subtle: 'rgba(255, 0, 0, 0.1)',
+        },
+        status: {
+          active: '#00ff7f',
+          confirmed: '#1e90ff',
+          inactive: '#696969',
+          draft: '#ff8c00',
+          cancelled: '#ff0000',
+        },
+      },
+      boxShadow: {
+        card: '0 0 10px rgba(0, 0, 0, 0.07)',
+        'card-hover': '0 0 15px rgba(0, 0, 0, 0.1)',
+        popover: '0 0 5px 5px rgba(0, 0, 0, 0.07)',
+        modal: '0 0 5px 5px rgba(0, 0, 0, 0.1)',
+        'glow-default': '0 0 5px 5px rgba(0, 0, 0, 0.1)',
+        'glow-active': '0 0 5px 5px rgba(173, 255, 47, 0.8)',
+        'glow-confirmed': '0 0 5px 5px rgba(30, 144, 255, 0.3)',
+        'glow-inactive': '0 0 5px 5px rgba(105, 105, 105, 0.5)',
+        'glow-draft': '0 0 5px 5px rgba(255, 140, 0, 0.5)',
+        'glow-cancelled': '0 0 5px 5px rgba(255, 0, 0, 0.3)',
+      },
+      zIndex: {
+        dropdown: '1000',                    // dropdown root, tooltips, raised cards
+        modal: '2000',
+        popover: '10000',                    // menu panel inside a dropdown
+      },
+      spacing: {
+        control: '46px',                     // height of inputs and buttons attached to them
+        row: '45px',                         // section header rows
+        'avatar-lg': '65px',
+        'tile-w': '165px',                   // Card / PlayerCard tile
+        'tile-h': '200px',
+        card: '400px',
+        page: '800px',                       // main content column
+      },
+      maxWidth: {
+        card: '400px',
+        page: '800px',
+      },
+      borderRadius: {
+        pill: '20px',
+      },
+      transitionDuration: {
+        expand: '240ms',                     // collapsible search fields
+        fade: '2000ms',                      // FadeInTransition
+      },
       transitionProperty: {
         'width': 'width',
         'height': 'height'

@@ -2,7 +2,7 @@ import { useQuery } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, { useEffect, useState } from 'react';
 import BannerComponent from './BannerComponent.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateOperationComponent from './CreateOperationComponent.jsx';
@@ -87,14 +87,7 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
   }
 
   const getCreateStatButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Stat"
-      margin="0"
-      onClick={() => setCreateStatExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Stat" onClick={() => setCreateStatExpanded(true)} />
   );
 
   const onCreateStat = (stat) => {

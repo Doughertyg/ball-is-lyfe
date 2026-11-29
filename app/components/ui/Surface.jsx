@@ -5,14 +5,14 @@ import { cn } from './cn.js';
  * White bordered card container (formerly CardWrapper). Adds a pointer and
  * hover shadow when clickable, and greys out when disabled.
  *
- *   <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mr-1">...</Surface>
+ *   <Surface className="shadow-card mt-1 mr-1">...</Surface>
  */
 export const Surface = ({ className, isDisabled, onClick, ...rest }) => (
   <div
     className={cn(
-      'max-w-[400px] bg-white border border-black/10 rounded-lg p-4',
-      isDisabled && 'bg-[lightgrey]',
-      onClick != null && 'cursor-pointer hover:shadow-[0_0_15px_rgba(0,0,0,0.1)]',
+      'max-w-card bg-surface border border-line rounded-lg p-4',
+      isDisabled && 'bg-surface-disabled',
+      onClick != null && 'cursor-pointer hover:shadow-card-hover',
       className
     )}
     onClick={onClick}
@@ -22,10 +22,10 @@ export const Surface = ({ className, isDisabled, onClick, ...rest }) => (
 
 /** Horizontal rule. */
 export const Divider = ({ className }) => (
-  <div className={cn('w-full h-0 border-t border-black/10 mt-[10px]', className)} />
+  <div className={cn('w-full h-0 border-t border-line mt-2.5', className)} />
 );
 
 /** Vertical rule, for separating items in a row. */
 export const VerticalDivider = ({ className }) => (
-  <div className={cn('w-0 h-full border-r border-black/10 mx-[10px]', className)} />
+  <div className={cn('w-0 h-full border-r border-line mx-2.5', className)} />
 );

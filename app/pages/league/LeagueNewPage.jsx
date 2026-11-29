@@ -5,7 +5,7 @@ import useNewLeagueFormHook from '../../hooks/useNewLeagueFormHook';
 import {useHistory} from 'react-router';
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import { Divider, PageHeader, SectionHeading } from '../../components/ui/index.js';
@@ -124,7 +124,7 @@ export default function LeagueNewPage() {
   }
   
   return (
-    <div className="flex justify-start overflow-auto flex-col h-full max-w-[800px] w-full my-0 mx-auto py-0 px-3">
+    <div className="flex justify-start overflow-auto flex-col h-full max-w-page w-full my-0 mx-auto py-0 px-3">
       <PageHeader className="mx-auto">New League</PageHeader>
       <Divider />
       <div className="flex justify-start overflow-auto flex-col h-full py-0 px-2">
@@ -143,9 +143,9 @@ export default function LeagueNewPage() {
           onSelectPlayer={onSelectPlayer}
           selectedPlayers={players}/>
         <Divider className="mt-8" />
-        <div className="flex justify-center overflow-auto shrink-0 mt-8">
-          <Button label="Cancel" marginTop="4px" onClick={() => {history.goBack()}} />
-          <Button label="Create League" marginTop="4px" onClick={onSubmit} />
+        <div className="flex justify-center overflow-auto shrink-0 mt-8 gap-2">
+          <ButtonTW variant="outline" label="Cancel" onClick={() => {history.goBack()}} />
+          <ButtonTW variant="outline" label="Create League" onClick={onSubmit} />
         </div>
       </div>
     </div>
