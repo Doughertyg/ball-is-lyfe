@@ -10,9 +10,9 @@ import { cn } from './cn.js';
 export const Surface = ({ className, isDisabled, onClick, ...rest }) => (
   <div
     className={cn(
-      'max-w-card bg-surface border border-line rounded-lg p-4',
-      isDisabled && 'bg-surface-disabled',
-      onClick != null && 'cursor-pointer hover:shadow-card-hover',
+      'max-w-card bg-surface border border-line rounded-card p-5 shadow-card transition-all duration-200',
+      isDisabled && 'bg-surface-disabled opacity-70',
+      onClick != null && 'cursor-pointer hover:-translate-y-0.5 hover:shadow-card-hover hover:border-brand-ring',
       className
     )}
     onClick={onClick}
@@ -22,7 +22,7 @@ export const Surface = ({ className, isDisabled, onClick, ...rest }) => (
 
 /** Horizontal rule. */
 export const Divider = ({ className }) => (
-  <div className={cn('w-full h-0 border-t border-line mt-2.5', className)} />
+  <div className={cn('w-full h-0 border-t border-line/80 mt-3', className)} />
 );
 
 /** Vertical rule, for separating items in a row. */

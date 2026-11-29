@@ -22,32 +22,30 @@ const CompactDetailsCard = ({
   title,
 }) => {
   return (
-    <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" isDisabled={isDisabled}>
-      <div className="flex justify-between overflow-auto items-center">
+    <Surface className="mt-1 mb-2 mr-2 ml-0 min-w-[220px] p-4" isDisabled={isDisabled}>
+      <div className="flex justify-between overflow-auto items-center gap-3">
         {picture && (
           <Avatar src={picture} />
         )}
         <div className="flex justify-center overflow-auto flex-col">
-          <DetailsText className="overflow-hidden">
-            <SectionHeading className="mt-0 mb-1 mx-0">
-              {title}
-            </SectionHeading>
-          </DetailsText>
+          <SectionHeading className="mt-0 mb-0.5 mx-0">
+            {title}
+          </SectionHeading>
           <DetailsText className="overflow-hidden">{subTitle}</DetailsText>
           {details?.length > 0 && (
             <div className="flex justify-start overflow-hidden">
-              <ul className="ml-[1em] mt-1 list-[circle]">
+              <ul className="mt-2 space-y-0.5">
                 {details?.map((detail, idx) => {
                   return (
-                    <li key={idx}><DetailsText className="overflow-hidden" key={idx}>{detail}</DetailsText></li>
+                    <li className="flex items-center gap-2" key={idx}><span className="h-1.5 w-1.5 rounded-full bg-brand/60" /><DetailsText className="overflow-hidden text-slate-600">{detail}</DetailsText></li>
                   )
                 })}
               </ul>
             </div>
           )}
         </div>
-        {onClose && !isDisabled && <Icon icon="close" margin="4px 4px 4px 32px" onClick={onClose} />}
-        {onEdit && <Icon fill="dimgrey" icon="edit" margin="4px 4px 4px 32px" onClick={onEdit} />}
+        {onClose && !isDisabled && <Icon icon="close" onClick={onClose} />}
+        {onEdit && <Icon fill="dimgrey" icon="edit" onClick={onEdit} />}
       </div>
     </Surface>
   )

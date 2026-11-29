@@ -195,8 +195,8 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
         {isLeagueAdmin && <Icon borderRadius="50%" icon={configureGames ? "close" : "edit"} onClick={() => setConfigureGames(!configureGames)} />}
       </div>
       {configureGames && (
-        <div className="rounded-lg bg-panel box-border p-5 w-full">
-          {mutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
+        <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+          {mutationError && <BannerComponent type="error" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
           <PageHeader className="mt-0 mb-2 mx-0">Configure Games</PageHeader>
           <Divider className="mt-0 mb-2.5" />
           <SectionHeading className="mt-0 mb-1 mx-0">Stat for complete team score</SectionHeading>
@@ -234,7 +234,7 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
           <Divider className="my-2.5" />
           <div className="flex justify-center overflow-auto gap-2">
             <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
-            <ButtonTW variant="outline" isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
+            <ButtonTW variant="primary" isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
           </div>
         </div>
       )}

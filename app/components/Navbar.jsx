@@ -1,80 +1,90 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
-
 import ProfileCircle from '../icons/profilecircle.svg';
 import Icon from './Icon.jsx';
 import Logout from '../icons/logout.svg';
 
+const NAV_LINKS = [
+  { to: '/home', label: 'Home' },
+  { to: '/leagues', label: 'Leagues' },
+  { to: '/seasons', label: 'Seasons' },
+  { to: '/teams', label: 'Teams' },
+  { to: '/schedule', label: 'Schedule' },
+];
+
 /**
  * Navbar menu component
- * - collapsible
- * - shows just the user picture circle when collapsed
- * - shows picture and name when expanded
- * - has links for Home, Leagues, Seasons, Teams, Schedule, Settings, Logout
+ * - header shows the user's picture and name; clicking opens a side drawer
+ * - drawer has links for Home, Leagues, Seasons, Teams, Schedule and Logout
  */
 const Navbar = ({ user, logoutCallback }) => {
   const [expanded, setExpanded] = useState(false);
-  const getProfilePicture = user => (
+  const displayName = user.name ?? user.username ?? 'Missing User Name';
+
+  const getProfilePicture = (size = 'h-10 w-10') => (
     user.profilePicture ? (
-      <img className='h-10 w-10 m-1 rounded-full mr-3' referrerPolicy="no-referrer" src={user.profilePicture} />
+      <img
+        className={`${size} rounded-full object-cover ring-2 ring-brand ring-offset-2 ring-offset-white`}
+        referrerPolicy="no-referrer"
+        src={user.profilePicture}
+      />
     ) : (
-      <ProfileCircle className='w-12 h-12' />
+      <ProfileCircle className={size} />
     )
-  )
+  );
 
   return (
     <>
-      <div className={`w-screen absolute top-0 left-0 bg-slate-700 z-0 transition-opacity duration-500 h-screen ${expanded ? 'opacity-40' : 'opacity-0 pointer-events-none'}`} onClick={() => setExpanded(false)} />
-      <div className={`z-50 bg-white flex flex-col fixed right-0 top-0 transition-[height_delay-1000,width] duration-500 ease-in-out p-2 overflow-hidden ${expanded ? 'w-96 h-full shadow-md' : 'w-16 h-16 rounded-xl'}`}>
-        <div className='flex flex-row'>
-          {
-            expanded ? (
-              <div className='flex w-full justify-between items-center'>
-                <NavLink className='flex items-center cursor-pointer' to={'/profile'}>
-                  {getProfilePicture(user)}
-                  <span className='text-slate-700 font-bold'>{user.name ?? user.username ?? 'Missing User Name'}</span>
-                </NavLink>
-                <Icon icon='close' onClick={() => setExpanded(false)} />
-              </div>
-            ) : (
-              <div className='cursor-pointer' onClick={() => setExpanded(true)}>
-                {getProfilePicture(user)}
-              </div>
-            )
-          }
+      <button
+        className='flex items-center gap-3 rounded-2xl py-1 pl-1 pr-3 transition-colors hover:bg-slate-100'
+        onClick={() => setExpanded(true)}
+        type='button'>
+        {getProfilePicture()}
+        <div className='hidden flex-col items-start leading-tight sm:flex'>
+          <span className='text-sm font-bold text-ink'>{displayName}</span>
+          <span className='text-[10px] font-bold uppercase tracking-wider text-brand'>Menu</span>
         </div>
-        {
-          expanded && 
-          (
-            <div className='flex flex-col justify-between h-full p-3 pb-0'>
-              <div className='flex flex-col'>
-                <NavLink className='flex items-center p-1 h-10 cursor-pointer' to='/home'>
-                  <span className='text-slate-700 font-bold font-sans hover:text-indigo-500'>Home</span>
-                </NavLink>
-                <NavLink className='flex items-center p-1 h-10 cursor-pointer' to='/leagues'>
-                  <span className='text-slate-700 font-bold font-sans hover:text-indigo-500'>Leagues</span>
-                </NavLink>
-                <NavLink className='flex items-center p-1 h-10 cursor-pointer' to='/seasons'>
-                  <span className='text-slate-700 font-bold font-sans hover:text-indigo-500'>Seasons</span>
-                </NavLink>
-                <NavLink className='flex items-center p-1 h-10 cursor-pointer' to='/teams'>
-                  <span className='text-slate-700 font-bold font-sans hover:text-indigo-500'>Teams</span>
-                </NavLink>
-                <NavLink className='flex items-center p-1 h-10 cursor-pointer' to='/schedule'>
-                  <span className='text-slate-700 font-bold font-sans hover:text-indigo-500'>Schedule</span>
-                </NavLink>
-              </div>
-              <NavLink onClick={logoutCallback} to='/login'>
-                <div className='hover:text-red-500 flex'>
-                  <Logout />
-                  <span className='ml-2'>Logout</span>
-                </div>
-              </NavLink>
+      </button>
+
+      <div
+        className={`fixed inset-0 z-40 bg-ink/40 backdrop-blur-sm transition-opacity duration-300 ${expanded ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        onClick={() => setExpanded(false)}
+      />
+      <aside
+        className={`fixed right-0 top-0 z-50 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-modal transition-transform duration-300 ease-out ${expanded ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className='flex items-center justify-between border-b border-line p-5'>
+          <NavLink className='flex items-center gap-3' onClick={() => setExpanded(false)} to='/profile'>
+            {getProfilePicture('h-11 w-11')}
+            <div className='flex flex-col leading-tight'>
+              <span className='font-bold text-ink'>{displayName}</span>
+              {user.email && <span className='text-xs text-muted'>{user.email}</span>}
             </div>
-          )
-        }
-      </div>
+          </NavLink>
+          <Icon icon='close' onClick={() => setExpanded(false)} />
+        </div>
+        <nav className='flex flex-1 flex-col gap-1 p-3'>
+          {NAV_LINKS.map(link => (
+            <NavLink
+              activeClassName='!bg-brand-soft !text-brand'
+              className='rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink'
+              key={link.to}
+              onClick={() => setExpanded(false)}
+              to={link.to}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className='border-t border-line p-3'>
+          <NavLink
+            className='flex items-center gap-3 rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600'
+            onClick={logoutCallback}
+            to='/login'>
+            <Logout className='h-5 w-5' />
+            Log out
+          </NavLink>
+        </div>
+      </aside>
     </>
   )
 }

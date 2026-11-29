@@ -13,18 +13,18 @@ import { cn } from './cn.js';
 
 /** Page title, an <h1>. */
 export const PageHeader = ({ className, ...rest }) => (
-  <h1 className={cn('font-semibold text-2xl leading-10 my-5', className)} {...rest} />
+  <h1 className={cn('font-display font-extrabold tracking-tight text-ink text-2xl leading-tight my-5', className)} {...rest} />
 );
 
 /** Bold label above a section or group. */
 export const SectionHeading = ({ className, ...rest }) => (
-  <div className={cn('text-base font-semibold', className)} {...rest} />
+  <div className={cn('font-display text-base font-bold tracking-tight text-ink', className)} {...rest} />
 );
 
 /** Main body copy, clamped to 3 lines. */
 export const BodyText = ({ className, ...rest }) => (
   <div
-    className={cn('text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full', className)}
+    className={cn('text-sm leading-relaxed text-slate-600 text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full', className)}
     {...rest}
   />
 );
@@ -33,8 +33,8 @@ export const BodyText = ({ className, ...rest }) => (
 export const DetailsText = ({ className, onClick, ...rest }) => (
   <div
     className={cn(
-      'text-xs leading-normal font-light text-muted overflow-auto',
-      onClick && 'cursor-pointer hover:text-accent',
+      'text-xs leading-normal font-medium text-muted overflow-auto',
+      onClick && 'cursor-pointer transition-colors hover:text-accent',
       className
     )}
     onClick={onClick}

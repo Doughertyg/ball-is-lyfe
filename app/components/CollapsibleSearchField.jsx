@@ -44,7 +44,7 @@ const CollapsibleSearchField = ({
   return (
     <>
       <div className="flex justify-start overflow-visible items-center">
-        <div className={`flex h-full relative transition-width duration-expand ease-out ${expanded ? 'w-card overflow-visible' : 'w-0 overflow-hidden'}`}>
+        <div className={`flex h-full relative transition-width duration-expand ease-out ${expanded ? 'w-[min(400px,70vw)] overflow-visible' : 'w-0 overflow-hidden'}`}>
           <SearchField
             borderRadius={getRightButton != null ? "8px 0 0 8px" : null}
             filterResults={filterResults}

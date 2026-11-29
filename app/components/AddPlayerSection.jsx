@@ -35,7 +35,7 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
     <>
       <div className="flex justify-start overflow-visible items-center">
         {label && (<SectionHeading className="my-5 mr-3 ml-0">{label}</SectionHeading>)}
-        <div className={`h-full transition-width duration-expand ease-out ${searchExpanded ? 'w-card overflow-visible' : 'w-0 overflow-hidden'}`}>
+        <div className={`h-full transition-width duration-expand ease-out ${searchExpanded ? 'w-[min(400px,70vw)] overflow-visible' : 'w-0 overflow-hidden'}`}>
           <PlayerSearchField excludeLeague={excludeLeague} leagueID={leagueID} onClick={onSelectPlayer} seasonID={seasonID} selected={selectedPlayers} width={isCollapsible ? getExpandedWidth() : '100%'} />
         </div>
         {isCollapsible && <Icon borderRadius="50%" icon={searchExpanded ? "close" : "plus"} onClick={toggleSearchBar} />}
@@ -62,7 +62,7 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
           </div>
           {onSubmit && onClose && (<div className="flex justify-center overflow-auto w-full mt-3 gap-2">
             <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={toggleSearchBar} />
-            <ButtonTW variant="outline" isLoading={isSubmitting} label={submitLabel} onClick={() => onSubmit()} />
+            <ButtonTW variant="primary" isLoading={isSubmitting} label={submitLabel} onClick={() => onSubmit()} />
           </div>)}
         </>
       )}

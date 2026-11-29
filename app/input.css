@@ -3,12 +3,37 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply text-slate-600;
+    @apply bg-canvas font-sans text-slate-600;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight text-ink;
   }
 
   h1 {
-    @apply font-extrabold text-4xl text-slate-800;
+    @apply font-extrabold text-4xl;
+  }
+
+  ::selection {
+    @apply bg-brand-ring text-ink;
+  }
+}
+
+@layer components {
+  /* Small uppercase label used for eyebrows, table headers and stat labels. */
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em] text-muted;
+  }
+
+  /* Uppercase pill chip (sport tag, level tag, filters). */
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
   }
 }
 
@@ -20,24 +45,10 @@
 
   .no-scrollbar {
     -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox
-    */
-  }
-
-  .animate-pulse {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-    @keyframes pulse {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: .5;
-      }
-    }
+    scrollbar-width: none; /* Firefox */
   }
 
   .loading-div {
-    @apply bg-slate-300 rounded h-4 m-1;
+    @apply bg-slate-200 rounded-md h-4 m-1;
   }
 }

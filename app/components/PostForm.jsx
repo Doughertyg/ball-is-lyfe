@@ -64,7 +64,7 @@ function PostForm() {
         />
         <Divider />
         <div className="py-3 px-2">
-          <ButtonTW variant="outline" label="Post" onClick={createPost} />
+          <ButtonTW variant="primary" label="Post" onClick={createPost} />
         </div>
       </div>
     </Surface>
