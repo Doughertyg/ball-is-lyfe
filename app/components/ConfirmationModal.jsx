@@ -9,7 +9,7 @@ function ConfirmationModal({ isLoading, label, onCancel, onConfirm }) {
       <Divider />
       <ModalActions className="justify-center mt-5">
         <ButtonTW variant="outline" onClick={onCancel} label="Cancel" isDisabled={isLoading} />
-        <ButtonTW variant="outline" onClick={onConfirm} label="Delete" isDisabled={isLoading} isLoading={isLoading} />
+        <ButtonTW variant="danger" onClick={onConfirm} label="Delete" isDisabled={isLoading} isLoading={isLoading} />
       </ModalActions>
     </Modal>
   )

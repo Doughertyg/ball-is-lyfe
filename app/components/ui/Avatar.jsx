@@ -10,7 +10,7 @@ import { cn } from './cn.js';
 export const Avatar = ({ alt = '', className, src, ...rest }) => (
   <img
     alt={alt}
-    className={cn('rounded-full h-8 w-8 m-1', className)}
+    className={cn('rounded-full h-8 w-8 m-1 object-cover ring-2 ring-white shadow-sm', className)}
     referrerPolicy="no-referrer"
     src={src}
     {...rest}
@@ -21,7 +21,7 @@ export const Avatar = ({ alt = '', className, src, ...rest }) => (
 export const InitialsAvatar = ({ children, className, ...rest }) => (
   <div
     className={cn(
-      'flex items-center justify-center bg-brand text-white text-2xl leading-normal font-semibold rounded-full h-8 w-8 m-1',
+      'flex items-center justify-center bg-gradient-to-br from-brand to-violet-500 text-white text-2xl leading-normal font-bold tracking-tight rounded-full h-8 w-8 m-1 ring-2 ring-white shadow-sm',
       className
     )}
     {...rest}>

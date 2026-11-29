@@ -9,7 +9,7 @@ import CreateOperationComponent from './CreateOperationComponent.jsx';
 import CreateSimpleStatComponent from './CreateSimpleStatComponent.jsx';
 import CreateStatComponent from './CreateStatComponent.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
-import { Divider, SectionHeading } from './ui/index.js';
+import { Avatar, Divider, SectionHeading } from './ui/index.js';
 
 const STAT_TYPES = {
   SIMPLE_STAT:
@@ -100,7 +100,7 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
   return (
     <>
       {isAdmin && (<div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-        <SectionHeading className="my-5 mr-3 ml-0">Stats</SectionHeading>
+        <SectionHeading className="my-5 mr-3 ml-0 text-lg">Stats</SectionHeading>
         {seasonID && (
           <CollapsibleSearchField
             filterResults={filterStatsResults}
@@ -148,19 +148,49 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
       </>)}
       {stats && stats.length > 0 && (
         <>
-          <SectionHeading className="mt-5 mb-3 mr-3 ml-0">Stat Leaders</SectionHeading>
-          <div className="flex content-center justify-start overflow-auto flex-wrap">
-          {stats.map((stat, idx) => (
-            <div className="flex justify-center overflow-auto flex-col pt-4 pb-0 pr-4 pl-0" key={idx}>
-              <SectionHeading className="mt-0 mb-2 mx-0">{stat?.name ?? 'Stat name missing'}</SectionHeading>
-              <CompactDetailsCard
-                details={/* other stat leaders. query on stat or stat records */ ['Shez - 43%', 'Mikey - 42%', 'Tim - 40%']}
-                picture={/* stat leader picture url */null}
-                title={/* stat leader name. query on stat or stat records */ 'Graham Dougherty'}
-                subTitle="46.4%"
-              />
-            </div>
-          ))}
+          <SectionHeading className="mt-6 mb-4 mr-3 ml-0 text-lg">Stat Leaders</SectionHeading>
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+          {stats.map((stat, idx) => {
+            // TODO: replace placeholder leaders with stat records
+            const leader = { name: 'Graham Dougherty', value: '46.4%', picture: null };
+            const others = [['Shez', '43%'], ['Mikey', '42%'], ['Tim', '40%']];
+            return (
+              <div className="overflow-hidden rounded-card border border-line bg-white shadow-card" key={idx}>
+                <div className="flex items-start justify-between border-b border-line bg-surface-muted px-5 py-4">
+                  <div>
+                    <div className="eyebrow text-brand">Season stat</div>
+                    <SectionHeading className="mt-0.5">{stat?.name ?? 'Stat name missing'}</SectionHeading>
+                  </div>
+                  {stat?.operation?.expression && (
+                    <span className="chip max-w-[45%] truncate bg-brand-soft normal-case tracking-normal text-brand">{stat.operation.expression}</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-3 px-5 py-4">
+                  <div className="relative">
+                    {leader.picture ? (
+                      <Avatar className="m-0 h-12 w-12 rounded-xl ring-brand" src={leader.picture} />
+                    ) : (
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-violet-500 font-bold text-white">
+                        {leader.name.slice(0, 1)}
+                      </div>
+                    )}
+                    <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white ring-2 ring-white">1</span>
+                  </div>
+                  <div className="flex-1 font-semibold text-ink">{leader.name}</div>
+                  <div className="font-display text-2xl font-extrabold text-brand">{leader.value}</div>
+                </div>
+                <ol className="divide-y divide-line border-t border-line">
+                  {others.map(([name, value], rank) => (
+                    <li className="flex items-center gap-3 px-5 py-2.5 text-sm" key={name}>
+                      <span className="w-4 text-xs font-semibold text-muted">{rank + 2}</span>
+                      <span className="flex-1 font-medium text-slate-700">{name}</span>
+                      <span className="font-bold text-ink">{value}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
           </div>
         </>
        )}

@@ -20,6 +20,7 @@ import BannerComponent from '../../components/BannerComponent.jsx';
 import BadgeComponent, { BadgeTW } from '../../components/BadgeComponent.jsx';
 import LaunchSeasonButton from '../../components/LaunchSeasonButton.jsx';
 import CommonPageLayout from '../../components/layout/CommonPageLayout.jsx';
+import BackLink from '../../components/BackLink.jsx';
 import { Avatar, BodyText, DetailsText, Divider, PageHeader, SectionHeading, Surface } from '../../components/ui/index.js';
 
 const SEASON_STATUS_LABELS = {
@@ -455,8 +456,8 @@ const Season = ({match}) => {
             />
           )
       }) : (
-      <div className="flex justify-start overflow-auto w-page">
-        <DetailsText>No recent Games</DetailsText>
+      <div className="flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8">
+        <DetailsText>No recent games</DetailsText>
       </div>
       ))
     },
@@ -478,8 +479,8 @@ const Season = ({match}) => {
             />
           )
       }) : (
-      <div className="flex justify-start overflow-auto w-page">
-        <DetailsText>No upcoming Games</DetailsText>
+      <div className="flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8">
+        <DetailsText>No upcoming games</DetailsText>
       </div>
       )),
     }
@@ -487,6 +488,21 @@ const Season = ({match}) => {
 
   const pg = () => (
     <CommonPageLayout
+      backLink={leagueID && (
+        <BackLink to={`/league/${leagueID}`}>
+          {`Back to ${seasonData?.getSeasonByID?.season?.league?.name ?? 'league'}`}
+        </BackLink>
+      )}
+      eyebrow={!loading && (
+        <>
+          {seasonData?.getSeasonByID?.season?.league?.name && (
+            <span className='chip bg-brand text-white shadow-brand'>{seasonData.getSeasonByID.season.league.name}</span>
+          )}
+          {seasonStatus && SEASON_STATUS_LABELS[seasonStatus] && (
+            <BadgeTW label={SEASON_STATUS_LABELS[seasonStatus]} status={SEASON_STATUS_MAP[seasonStatus]} />
+          )}
+        </>
+      )}
       title={seasonData?.getSeasonByID?.season?.name ?? 'Season name missing'}
       subTitle={getSeasonDates()}
       description={seasonData?.getSeasonByID?.season?.description}
@@ -494,8 +510,7 @@ const Season = ({match}) => {
       content={getPageContent()}
       rightContent={
         isLeagueAdmin && seasonStatus === 'CONFIRMED' && (
-          <div className='flex-grow flex items-end justify-between'>
-            <BadgeTW label={SEASON_STATUS_LABELS[seasonStatus]} status={'info'} />
+          <div className='flex flex-wrap items-center gap-3'>
             {isLeagueAdmin && seasonStatus === 'CONFIRMED' && (
               <LaunchSeasonButton
                 onComplete={(season) => setSeasonStatus(season.status)}
@@ -515,9 +530,9 @@ const Season = ({match}) => {
   return pg();
 
   return (
-    <div className="flex justify-start overflow-auto flex-col max-w-page my-0 mx-auto py-0 px-3">
+    <div className="flex justify-start overflow-auto flex-col max-w-full my-0 mx-auto py-0 px-3">
       {loading ? (
-        <div className="flex justify-start overflow-hidden h-[100px] w-page pt-2">
+        <div className="flex justify-start overflow-hidden h-[100px] w-full pt-2">
           <LoadingSpinnerBack />
         </div>
       ) : (
@@ -577,7 +592,7 @@ const Season = ({match}) => {
                   />
                 )
             }) : (
-            <div className="flex justify-start overflow-auto w-page">
+            <div className="flex justify-start overflow-auto w-full">
               <DetailsText>No recent Games</DetailsText>
             </div>
             )}
@@ -610,7 +625,7 @@ const Season = ({match}) => {
                   />
                 )
             }) : (
-            <div className="flex justify-start overflow-auto w-page">
+            <div className="flex justify-start overflow-auto w-full">
               <DetailsText>No upcoming Games</DetailsText>
             </div>
             )}
@@ -667,7 +682,7 @@ const Season = ({match}) => {
                   />
                 )
               }) : (
-                <div className="flex justify-start overflow-auto w-page">
+                <div className="flex justify-start overflow-auto w-full">
                   <DetailsText>No players in season</DetailsText>
                 </div>
               )
@@ -706,11 +721,11 @@ const Season = ({match}) => {
           </div>
           {Object.keys(captainsToAdd).length > 0 && (
             <div className="flex justify-center overflow-auto items-center flex-col mt-2">
-              {addCaptainsError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" marginBottom="8px" title={addCaptainsError} />}
+              {addCaptainsError && <BannerComponent type="error" marginBottom="8px" title={addCaptainsError} />}
               <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
               <div className="flex justify-center overflow-auto w-full my-3 gap-2">
                 <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
-                <ButtonTW variant="outline" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
+                <ButtonTW variant="primary" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
               </div>
             </div>)}
           <div className="flex content-center justify-start overflow-auto flex-wrap">
@@ -727,7 +742,7 @@ const Season = ({match}) => {
                   />
                 )
               }) : (
-                <div className="flex justify-start overflow-auto w-page">
+                <div className="flex justify-start overflow-auto w-full">
                   <DetailsText>No captains assigned</DetailsText>
                 </div>
               )

@@ -124,28 +124,31 @@ export default function LeagueNewPage() {
   }
   
   return (
-    <div className="flex justify-start overflow-auto flex-col h-full max-w-page w-full my-0 mx-auto py-0 px-3">
-      <PageHeader className="mx-auto">New League</PageHeader>
-      <Divider />
-      <div className="flex justify-start overflow-auto flex-col h-full py-0 px-2">
-        <SectionHeading className="mt-6 mb-2 mx-0">Name</SectionHeading>
+    <div className="mx-auto flex w-full max-w-2xl flex-col px-4 py-6 sm:py-10">
+      <div className="mb-6">
+        <span className="chip bg-brand-soft text-brand">Create</span>
+        <PageHeader className="mb-1 mt-3 text-3xl sm:text-4xl">New League</PageHeader>
+        <p className="text-sm text-muted">Set up a league for any sport, then invite players and create seasons.</p>
+      </div>
+      <div className="flex flex-col rounded-hero border border-line bg-white p-6 shadow-card sm:p-8 [&>*:first-child]:mt-0">
+        <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Name</SectionHeading>
         <InputField errors={errors.name ?? null} onChange={setters.setName} width="100%" value={inputs.name} />
-        <SectionHeading className="mt-6 mb-2 mx-0">Description</SectionHeading>
+        <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Description</SectionHeading>
         <InputField errors={errors.description ?? null} onChange={setters.setDescription} width="100%" value={inputs.description} />
-        <SectionHeading className="mt-6 mb-2 mx-0">Sport</SectionHeading>
+        <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Sport</SectionHeading>
         <InputField errors={errors.sport ?? null} onChange={setters.setSport} width="100%" value={inputs.sport} />
-        <SectionHeading className="mt-6 mb-2 mx-0">Location</SectionHeading>
+        <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Location</SectionHeading>
         <InputField errors={errors.location ?? null} onChange={setters.setLocation} width="100%" value={inputs.location} />
-        <SectionHeading className="mt-6 mb-2 mx-0">Players</SectionHeading>
+        <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Players</SectionHeading>
         <AddPlayerSection
           isSubmitting={loading}
           onClose={() => setPlayers({})}
           onSelectPlayer={onSelectPlayer}
           selectedPlayers={players}/>
         <Divider className="mt-8" />
-        <div className="flex justify-center overflow-auto shrink-0 mt-8 gap-2">
+        <div className="flex justify-end overflow-auto shrink-0 mt-8 gap-2">
           <ButtonTW variant="outline" label="Cancel" onClick={() => {history.goBack()}} />
-          <ButtonTW variant="outline" label="Create League" onClick={onSubmit} />
+          <ButtonTW variant="primary" label="Create League" onClick={onSubmit} />
         </div>
       </div>
     </div>

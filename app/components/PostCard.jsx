@@ -99,7 +99,7 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
               <div className="items-start flex flex-col mt-5 w-full">
                 <SectionHeading>Post a Comment</SectionHeading>
                 <InputField name="comment" maxLength={250} onChange={setComment} placeholder="Add a comment..." value={comment} width="400px" />
-                <ButtonTW variant="outline" className="mt-2.5" label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} onClick={submitComment} />
+                <ButtonTW variant="primary" className="mt-2.5" label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} onClick={submitComment} />
               </div>
             </>
           )}
