@@ -1,27 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
-
-const Transition = styled.div`
-  opacity: ${props => props.opacity ?? 0};
-  transition: opacity 2s;
-`;
 
 function FadeInTransition({ children, opacity: opacityProp }) {
-  const [opacity, setOpacity] = useState(0);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    console.log('setting opacity to 1', opacity, 'opacity prop: ', opacityProp);
-    setOpacity(opacityProp ?? '100%');
-    
+    setVisible(true);
+
     return () => {
-      setOpacity(0);
+      setVisible(false);
     }
   }, []);
 
   return (
-    <Transition opacity={opacity}>
+    <div
+      className={`transition-opacity duration-[2000ms] ${visible ? 'opacity-100' : 'opacity-0'}`}
+      style={visible && opacityProp != null ? { opacity: opacityProp } : undefined}>
       {children}
-    </Transition>
+    </div>
   )
 }
 

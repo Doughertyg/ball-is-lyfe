@@ -1,42 +1,14 @@
 import React from 'react';
-import styled from 'styled-components';
-import { FlexContainer } from '../styled-components/common';
 
-const Banner = styled.div`
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: ${props => props.color ?? 'rgba(239, 239, 239, 1)'};
-  color: DimGrey;
-  height: fit-content;
-  padding: 2px 4px 1px 12px;
-  width: fit-content
-`;
-
-const StatusIcon = styled.div`
-  background-color: ${props => props.color ?? 'dimgrey'};
-  border-radius: 50%;
-  box-shadow: ${props => `0 0 5px 5px ${props.shadowColor ?? "rgba(0, 0, 0, 0.1)"}`};
-  height: 6px;
-  margin: 8px;
-  margin-left: 12px;
-  width: 6px;
-`;
-
-const STATUS_ICON_COLOR_MAP = {
-  ACTIVE: 'springgreen',
-  CONFIRMED: 'dodgerblue',
-  INACTIVE: 'dimgrey',
-  DRAFT: 'darkorange',
-  CANCELLED: 'red'
+const STATUS_ICON_CLASS_MAP = {
+  ACTIVE: 'bg-[springgreen] shadow-[0_0_5px_5px_rgba(173,255,47,0.8)]',
+  CONFIRMED: 'bg-[dodgerblue] shadow-[0_0_5px_5px_rgba(30,144,255,0.3)]',
+  INACTIVE: 'bg-[dimgrey] shadow-[0_0_5px_5px_rgba(105,105,105,0.5)]',
+  DRAFT: 'bg-[darkorange] shadow-[0_0_5px_5px_rgba(255,140,0,0.5)]',
+  CANCELLED: 'bg-[red] shadow-[0_0_5px_5px_rgba(255,0,0,0.3)]'
 }
 
-const STATUS_ICON_SHADOW_COLOR_MAP = {
-  ACTIVE: 'rgba(173, 255, 47, 0.8)',
-  CONFIRMED: 'rgba(30, 144, 255, 0.3)',
-  INACTIVE: 'rgba(105, 105, 105, 0.5)',
-  DRAFT: 'rgba(255, 140, 0, 0.5)',
-  CANCELLED: 'rgba(255, 0, 0, 0.3)'
-}
+const DEFAULT_STATUS_ICON_CLASSES = 'bg-[dimgrey] shadow-[0_0_5px_5px_rgba(0,0,0,0.1)]';
 
 const getColors = (status) => {
   switch(status) {
@@ -106,12 +78,14 @@ export const BadgeTW = ({
  */
 const BadgeComponent = ({ label, status, color }) => {
   return (
-    <Banner color={color}>
-      <FlexContainer alignItems="center" height="100%" justify="center">
+    <div
+      className={`rounded-[20px] border border-black/10 text-[dimgrey] h-fit pt-0.5 pr-1 pb-px pl-3 w-fit ${color == null ? 'bg-[rgba(239,239,239,1)]' : ''}`}
+      style={color != null ? { backgroundColor: color } : undefined}>
+      <div className="flex justify-center overflow-auto items-center h-full">
         {label ?? "Status"}
-        {status && <StatusIcon color={STATUS_ICON_COLOR_MAP[status]} shadowColor={STATUS_ICON_SHADOW_COLOR_MAP[status]} />}
-      </FlexContainer>
-    </Banner>
+        {status && <div className={`rounded-full h-1.5 w-1.5 m-2 ml-3 ${STATUS_ICON_CLASS_MAP[status] ?? DEFAULT_STATUS_ICON_CLASSES}`} />}
+      </div>
+    </div>
   )
 }
 

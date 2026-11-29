@@ -1,5 +1,4 @@
 import React from 'react';
-import { FlexContainer, SectionHeadingText } from '../styled-components/common';
 import CompactDetailsCard from '../../components/CompactDetailsCard.jsx';
 
 /**
@@ -16,12 +15,12 @@ import CompactDetailsCard from '../../components/CompactDetailsCard.jsx';
 const SeasonStandingsSection = ({ teams }) => {
 
   return (
-    <FlexContainer direction="column" justify="flex-start">
-      <SectionHeadingText margin="20px 12px 20px 0">Standings</SectionHeadingText>
+    <div className="flex justify-start overflow-auto flex-col">
+      <div className="text-base font-semibold my-5 mr-3 ml-0">Standings</div>
       {teams.map((team, idx) => (
         <CompactDetailsCard key={idx} title={team.name} subTitle={team.captain?.name} />
       ))}
-    </FlexContainer>
+    </div>
   )
 }
 

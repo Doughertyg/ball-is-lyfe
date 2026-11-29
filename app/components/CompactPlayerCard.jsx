@@ -1,6 +1,4 @@
 import React from 'react';
-import { CardWrapper } from '../styled-components/card';
-import { BodyText, DetailsText, FlexContainer, ProfilePictureThumb } from '../styled-components/common';
 import Icon from './Icon.jsx';
 
 const CompactPlayerCard = ({
@@ -10,26 +8,20 @@ const CompactPlayerCard = ({
   subLabel
 }) => {
   return (
-    <CardWrapper
-      boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-      margin='4px 4px 0 0'>
-      <FlexContainer alignItems="center" justify="start">
+    <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0">
+      <div className="flex justify-start overflow-auto items-center">
         {picture && (
-          <ProfilePictureThumb
-            referrerPolicy="no-referrer"
-            height="32px"
-            src={picture}
-            width="32px" />
+          <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={picture} />
         )}
-        <FlexContainer direction="column" grow="1">
-          <BodyText marginBottom="4px">
+        <div className="flex justify-center overflow-auto flex-col grow">
+          <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full mb-1">
             {name}
-          </BodyText>
-          <DetailsText>{subLabel}</DetailsText>
-        </FlexContainer>
+          </div>
+          <div className="text-xs font-light text-[#696969] overflow-auto">{subLabel}</div>
+        </div>
         <Icon icon="close" onClick={onClick} />
-      </FlexContainer>
-    </CardWrapper>
+      </div>
+    </div>
   )
 };
 

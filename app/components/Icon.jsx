@@ -1,6 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
-
 import Comment from '../icons/comment.svg';
 import Comments from '../icons/comments.svg';
 import Heart from '../icons/heart.svg';
@@ -12,9 +10,7 @@ import Circle from '../icons/circle.svg';
 import Check from '../icons/checkcircle.svg';
 import CheckFilled from '../icons/checkcirclefilled.svg';
 import Close from '../icons/close.svg';
-import StyledSVG from '../styled-components/icons/styledSVG.js';
 import Trash from '../icons/trash.svg';
-import { Clickable } from '../styled-components/interactive';
 
 function SvgComponent({ icon, ...rest }) {
   switch (icon) {
@@ -45,18 +41,33 @@ function SvgComponent({ icon, ...rest }) {
   }
 }
 
+// Default size/margin/fill come from Tailwind classes; explicit props
+// (arbitrary CSS values from callers) override them via inline style.
+function IconSVG({ fill, height, margin, width, children }) {
+  return (
+    <svg
+      className="h-6 w-6 m-1 fill-black"
+      style={{ fill, height, margin, width }}>
+      {children}
+    </svg>
+  )
+}
+
 function Icon({ borderRadius, fill, height, icon, margin, onClick, width}) {
   return (
     onClick != null ? (
-      <Clickable borderRadius={borderRadius} onClick={onClick}>
-        <StyledSVG fill={fill} height={height} margin={margin} width={width}>
+      <div
+        className={`cursor-pointer hover:stroke-white hover:fill-black ${borderRadius === '50%' ? 'rounded-full' : ''}`}
+        style={borderRadius != null && borderRadius !== '50%' ? { borderRadius } : undefined}
+        onClick={onClick}>
+        <IconSVG fill={fill} height={height} margin={margin} width={width}>
           <SvgComponent icon={icon} />
-        </StyledSVG>
-      </Clickable>
+        </IconSVG>
+      </div>
     ) : (
-      <StyledSVG fill={fill} height={height} width={width}>
+      <IconSVG fill={fill} height={height} width={width}>
         <SvgComponent icon={icon} />
-      </StyledSVG>
+      </IconSVG>
     )
   )
 }

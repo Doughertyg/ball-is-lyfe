@@ -1,40 +1,5 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
-import { BodyText, DetailsText, Divider, FlexContainer } from '../styled-components/common';
-import { Clickable } from '../styled-components/interactive';
 
-const ModalWrapper = styled.div`
-  position: relative;
-  z-index: 1000;
-`;
-
-const ModalContainer = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10:
-`;
-
-const ModalStyle = styled.div`
-  position: absolute;
-  border-radius: 6px;
-  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.07);
-  background-color: white;
-  width: 100%;
-  z-index: 10000;
-`;
-
-const ContentWrapper = styled.div`
-  padding: 10px;
-  box-sizing: border-box;
-`;
-
-const SelectorWrapper = styled.div`
-  padding-bottom: 4px;
-  flex-grow: ${props => props.grow ?? 'initial'};
-`;
 
 /**
  * Simple Selector Component
@@ -49,44 +14,40 @@ const SimpleSelector = ({ options, value, onClick, grow }) => {
   }
 
   return (
-    <SelectorWrapper grow={grow}>
-      <FlexContainer justify="flex-start">
-        {value != null ? value : 'Select'}<Clickable onClick={() => setExpanded(true)}>  &#9660;</Clickable>
-      </FlexContainer>
+    <div className={`pb-1 ${grow != null ? 'grow' : ''}`}>
+      <div className="flex justify-start overflow-auto">
+        {value != null ? value : 'Select'}<div className="cursor-pointer hover:stroke-white hover:fill-black" onClick={() => setExpanded(true)}>  &#9660;</div>
+      </div>
       {options?.length > 0 && expanded && (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setExpanded(false)} />
-          <ModalStyle>
-            <ContentWrapper>
+        <div className="relative z-[1000]">
+          <div className="fixed top-0 left-0 w-screen h-screen" onClick={() => setExpanded(false)} />
+          <div className="absolute rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white w-full z-[10000]">
+            <div className="p-[10px] box-border">
             {options?.map((entry, idx) => {
               return (
-                <Clickable key={idx} onClick={() => onEntryClick(entry)}> 
-                  {idx !== 0 && <Divider marginBottom="10px" />}
-                  <FlexContainer alignItems="center" justify="space-between">
+                <div className="cursor-pointer hover:stroke-white hover:fill-black" key={idx} onClick={() => onEntryClick(entry)}> 
+                  {idx !== 0 && <div className="w-full h-0 border-t border-black/10 my-[10px]" />}
+                  <div className="flex justify-between overflow-auto items-center">
                     <>
                       {entry?.profilePicture && (
-                        <ProfilePictureThumb
-                          height="32px"
-                          referrerPolicy="no-referrer"
-                          src={entry.profilePicture}
-                          width="32px" />
+                        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={entry.profilePicture} />
                       )}
-                      <BodyText width="fit-content">
+                      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
                         {entry?.name ?? 'Name missing'}
-                      </BodyText>
-                      <DetailsText flexGrow="1" margin="0 0 0 4px">
+                      </div>
+                      <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1">
                         {entry.description}
-                      </DetailsText>
+                      </div>
                     </>
-                  </FlexContainer>
-                </Clickable>
+                  </div>
+                </div>
               );
             })}
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+            </div> 
+          </div>
+        </div>
       )}
-    </SelectorWrapper>
+    </div>
   )
 }
 

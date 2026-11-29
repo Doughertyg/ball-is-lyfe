@@ -5,7 +5,6 @@ import { useHistory } from 'react-router';
 import PostCard from '../../components/PostCard.jsx';
 import Card from '../../components/Card.jsx';
 import { AuthContext } from '../../context/auth';
-import {BodyText, DetailsText, Divider, FlexContainer, PageHeader, ProfilePictureThumb} from '../../styled-components/common';
 import Icon from '../../components/Icon.jsx';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
@@ -108,18 +107,14 @@ function Home(props) {
   const getLeagueResultsComponent = (league) => (
     <>
       {league.profilePicture && (
-        <ProfilePictureThumb
-          height="32px"
-          referrerPolicy="no-referrer"
-          src={league.profilePicture}
-          width="32px" />
+        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={league.profilePicture} />
       )}
-      <BodyText width="fit-content">
+      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
         {league.name}
-      </BodyText>
-      <DetailsText flexGrow="1" margin="0 0 0 4px" onClick={() => onClickLeagueEntry(league)}>
+      </div>
+      <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1 cursor-pointer hover:text-[#008080]" onClick={() => onClickLeagueEntry(league)}>
         {`${league.location} - ${league.sport}`}
-      </DetailsText>
+      </div>
     </>
   );
 
@@ -138,9 +133,9 @@ function Home(props) {
     (
       loadingSeasons
     ) ? (
-      <FlexContainer height="45px" justify="flex-start" width="800px">
+      <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
         <LoadingSpinnerBack />
-      </FlexContainer>
+      </div>
     ) : (
       activeSeasons?.length > 0 ?
       activeSeasons?.map((season, idx) => {
@@ -150,25 +145,25 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            className="mr-2 mb-2"
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) : (
-        <FlexContainer justify="flex-start" width="800px">
-          <DetailsText>No active seasons</DetailsText>
-        </FlexContainer>
+        <div className="flex justify-start overflow-auto w-[800px]">
+          <div className="text-xs font-light text-[#696969] overflow-auto">No active seasons</div>
+        </div>
       )
     )
   )
 
   const getLeaguesContent = () => (
     loadingLeagues ? (
-      <FlexContainer height="45px" justify="flex-start" width="800px">
+      <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
         <LoadingSpinnerSpin />
-      </FlexContainer>
+      </div>
     ) : (
       leagueData?.getLeaguesByUser?.length > 0 ?
         leagueData?.getLeaguesByUser?.map((league, idx) => {
@@ -183,9 +178,9 @@ function Home(props) {
             />
           )
         }) : (
-          <FlexContainer justify="flex-start" width="800px">
-            <DetailsText>No Leagues</DetailsText>
-          </FlexContainer>
+          <div className="flex justify-start overflow-auto w-[800px]">
+            <div className="text-xs font-light text-[#696969] overflow-auto">No Leagues</div>
+          </div>
         )
     )
   )
@@ -193,9 +188,9 @@ function Home(props) {
   const getPastSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
           <LoadingSpinnerBounce />
-        </FlexContainer>
+        </div>
       ) :
       pastSeasons?.length > 0 ?
       pastSeasons?.map((season, idx) => {
@@ -205,24 +200,24 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            className="mr-2 mb-2"
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) :
-      <FlexContainer justify="flex-start" width="800px">
-        <DetailsText>No past seasons</DetailsText>
-      </FlexContainer>
+      <div className="flex justify-start overflow-auto w-[800px]">
+        <div className="text-xs font-light text-[#696969] overflow-auto">No past seasons</div>
+      </div>
   )
 
   const getUpcomingSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
           <LoadingSpinnerSpin />
-        </FlexContainer>
+        </div>
       ) :
       futureSeasons?.length > 0 ?
       futureSeasons?.map((season, idx) => {
@@ -232,24 +227,24 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            className="mr-2 mb-2"
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) :
-      <FlexContainer justify="flex-start" width="800px">
-        <DetailsText>No upcoming seasons</DetailsText>
-      </FlexContainer>
+      <div className="flex justify-start overflow-auto w-[800px]">
+        <div className="text-xs font-light text-[#696969] overflow-auto">No upcoming seasons</div>
+      </div>
   )
 
   const getTeamsContent = () => (
     loadingTeams ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex justify-start overflow-auto h-[45px] w-[800px]">
           <LoadingSpinnerSpin />
-        </FlexContainer>
+        </div>
       ) :
       teamData?.getTeamsByUser?.length > 0 ?
         teamData?.getTeamsByUser.map((post, idx) => {
@@ -257,9 +252,9 @@ function Home(props) {
             <PostCard key={post.id ?? idx} post={post} link={() => props.history.push(`/posts/${post.id}`)} />
           )
         }) :
-        <FlexContainer justify="flex-start" width="800px">
-          <DetailsText>No teams</DetailsText>
-        </FlexContainer>
+        <div className="flex justify-start overflow-auto w-[800px]">
+          <div className="text-xs font-light text-[#696969] overflow-auto">No teams</div>
+        </div>
   )
 
   const getContent = () => (

@@ -1,7 +1,6 @@
 import { useQuery } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, { useEffect, useState } from 'react';
-import { DetailsText, Divider, FlexContainer, SectionHeadingText } from '../styled-components/common';
 import BannerComponent from './BannerComponent.jsx';
 import Button from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
@@ -106,8 +105,8 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
 
   return (
     <>
-      {isAdmin && (<FlexContainer alignItems="center" flexWrap="wrap" justify="flex-start" overflow="visible">
-        <SectionHeadingText margin="20px 12px 20px 0">Stats</SectionHeadingText>
+      {isAdmin && (<div className="flex content-center justify-start overflow-visible items-center flex-wrap">
+        <div className="text-base font-semibold my-5 mr-3 ml-0">Stats</div>
         {seasonID && (
           <CollapsibleSearchField
             filterResults={filterStatsResults}
@@ -119,11 +118,11 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
             selected={statsToAdd}
             source={stats ?? []}
           />)}
-      </FlexContainer>)}
+      </div>)}
       {createStatExpanded && (
         <CreateStatComponent onCancel={() => setCreateStatExpanded(false)} onCompleted={onCreateStat} seasonID={seasonID} />
       )}
-      <FlexContainer flexWrap="wrap" justify="flex-start">
+      <div className="flex content-center justify-start overflow-auto flex-wrap">
         {stats != null && stats.length > 0 && isAdmin && (
           stats.map((seasonStat, idx) => (
             <CompactDetailsCard
@@ -133,11 +132,11 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
             />
           ))
         )}
-      </FlexContainer>
+      </div>
       {Object.keys(statsToAdd).length > 0 && (
         <>
-          <SectionHeadingText margin="20px 12px 20px 0">Stats to add</SectionHeadingText>
-          <FlexContainer flexWrap="wrap" justify="flex-start">
+          <div className="text-base font-semibold my-5 mr-3 ml-0">Stats to add</div>
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
             {Object.values(statsToAdd).map((stat, idx) => (
               <CompactDetailsCard
                 key={idx}
@@ -150,25 +149,25 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
                 subTitle={stat?.operation?.expression}
               />
             ))}
-          </FlexContainer>
-          <Divider />
+          </div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
       </>)}
       {stats && stats.length > 0 && (
         <>
-          <SectionHeadingText margin="20px 12px 12px 0">Stat Leaders</SectionHeadingText>
-          <FlexContainer justify="flex-start" flexWrap="wrap">
+          <div className="text-base font-semibold mt-5 mb-3 mr-3 ml-0">Stat Leaders</div>
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
           {stats.map((stat, idx) => (
-            <FlexContainer direction="column" key={idx} padding="0 16px 0 0" paddingTop="16px">
-              <SectionHeadingText margin="0 0 8px">{stat?.name ?? 'Stat name missing'}</SectionHeadingText>
+            <div className="flex justify-center overflow-auto flex-col pt-4 pb-0 pr-4 pl-0" key={idx}>
+              <div className="text-base font-semibold mt-0 mb-2 mx-0">{stat?.name ?? 'Stat name missing'}</div>
               <CompactDetailsCard
                 details={/* other stat leaders. query on stat or stat records */ ['Shez - 43%', 'Mikey - 42%', 'Tim - 40%']}
                 picture={/* stat leader picture url */null}
                 title={/* stat leader name. query on stat or stat records */ 'Graham Dougherty'}
                 subTitle="46.4%"
               />
-            </FlexContainer>
+            </div>
           ))}
-          </FlexContainer>
+          </div>
         </>
        )}
     </>

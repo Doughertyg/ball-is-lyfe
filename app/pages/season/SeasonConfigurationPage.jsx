@@ -1,7 +1,6 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import Icon from '../../components/Icon.jsx';
 import { AuthContext } from '../../context/auth';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, ProfilePictureThumb, SectionHeadingText } from '../../styled-components/common';
 import {useHistory} from 'react-router';
 import gql from 'graphql-tag';
 import { useMutation, useQuery } from '@apollo/client';
@@ -15,7 +14,6 @@ import CreateEditTeamComponent from '../../components/CreateEditTeamComponent.js
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import PlayerCard from '../../components/PlayerCard.jsx';
 import Card from '../../components/Card.jsx';
-import { CardWrapper } from '../../styled-components/card.js';
 import CompactDetailsCard from '../../components/CompactDetailsCard.jsx';
 import SeasonStatsSection from '../../components/SeasonStatsSection.jsx';
 import BadgeComponent from '../../components/BadgeComponent.jsx';
@@ -426,31 +424,27 @@ const SeasonConfigurationPage = ({match}) => {
   }
 
   const getTeamResultsComponent = (team) => (
-    <FlexContainer justify="space-between" alignItems="center" width="100%">
+    <div className="flex justify-between overflow-auto items-center w-full">
       {team.profilePicture && (
-        <ProfilePictureThumb
-          height="32px"
-          referrerPolicy="no-referrer"
-          src={team.profilePicture}
-          width="32px" />
+        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={team.profilePicture} />
       )}
-      <FlexContainer direction="column">
-        <BodyText width="fit-content">
+      <div className="flex justify-center overflow-auto flex-col">
+        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
           {team.name}
-        </BodyText>
+        </div>
         {team?.seasonPlayers?.map((player, idx) => (
-          <DetailsText flexGrow="1" key={idx} margin="0 0 0 4px">
+          <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1" key={idx}>
             {player.name ?? player.username ?? player.email}
-          </DetailsText>)
+          </div>)
         )}
-      </FlexContainer>
+      </div>
       {teamsToAdd[team.id] ? (
         <Icon icon="checkFilled" />
       ) :
       (
         <Icon icon="circle" />
       )}
-    </FlexContainer>
+    </div>
   );
 
   const getCreateTeamButton = () => (
@@ -563,39 +557,39 @@ const SeasonConfigurationPage = ({match}) => {
   }
 
   return (
-    <FlexContainer direction="column" justify="flex-start" margin="0 auto" maxWidth="800px" padding="0 12px">
+    <div className="flex justify-start overflow-auto flex-col max-w-[800px] my-0 mx-auto py-0 px-3">
       {loading ? (
-        <FlexContainer height="45px" justify="flex-start" width="800px" overflow="hidden">
+        <div className="flex justify-start overflow-hidden h-[45px] w-[800px]">
           <LoadingSpinnerBack />
-        </FlexContainer>
+        </div>
       ) : (
         <>
           <BannerComponent color="orange" title="Configure your season" subtitle="Only admins can configure a season" />
-          <FlexContainer direction="row" justify="space-between">
-            <FlexContainer direction="column" width="100%">
-              <FlexContainer alignItems="center" justify="space-between" width="100%">
-                <PageHeader margin="20px 0 8px 0">
+          <div className="flex justify-between overflow-auto">
+            <div className="flex justify-center overflow-auto flex-col w-full">
+              <div className="flex justify-between overflow-auto items-center w-full">
+                <h1 className="font-semibold text-2xl mt-5 mb-2 mx-0">
                   {seasonData?.getSeasonByID?.season?.name ?? 'Season name missing'}
-                </PageHeader>
+                </h1>
                 <BadgeComponent label={SEASON_STATUS_LABELS[seasonData?.getSeasonByID?.season?.status]} status="DRAFT" />
-              </FlexContainer>
-              <DetailsText padding="0 0 4px 0">
-                <SectionHeadingText>{seasonData?.getSeasonByID?.season?.league?.name ?? 'League missing'}</SectionHeadingText>
-              </DetailsText>
-              <FlexContainer alignItems="center" justify="start">
-                <DetailsText overflow="hidden">{
+              </div>
+              <div className="text-xs font-light text-[#696969] overflow-auto pt-0 pb-1 px-0">
+                <div className="text-base font-semibold m-0">{seasonData?.getSeasonByID?.season?.league?.name ?? 'League missing'}</div>
+              </div>
+              <div className="flex justify-start overflow-auto items-center">
+                <div className="text-xs font-light text-[#696969] overflow-hidden">{
                   (dayjs(seasonData?.getSeasonByID?.season?.seasonStart).format('MMM YYYY') ?? 'Season start missing') + ' - ' + (dayjs(seasonData?.getSeasonByID?.season?.seasonEnd).format('MMM YYYY') ?? 'season end missing')
-                }</DetailsText>
-              </FlexContainer>
-            </FlexContainer>
-          </FlexContainer>
+                }</div>
+              </div>
+            </div>
+          </div>
           <br />
-          <BodyText>
+          <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full">
             {seasonData?.getSeasonByID?.season?.description}
-          </BodyText>
-          <Divider marginBottom="12px" />
-          <FlexContainer alignItems="center" flexWrap="wrap" justify="flex-start" overflow="visible">
-            <SectionHeadingText margin="20px 12px 20px 0">Players</SectionHeadingText>
+          </div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px] mb-3" />
+          <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
+            <div className="text-base font-semibold my-5 mr-3 ml-0">Players</div>
             {isLeagueAdmin && leagueID && (
               <AddPlayerSection
                 isCollapsible
@@ -607,30 +601,30 @@ const SeasonConfigurationPage = ({match}) => {
                 seasonID={seasonID}
                 selectedPlayers={playersToAdd}
                 submitLabel="Add players to season"/>)}
-          </FlexContainer>
-          <FlexContainer justify="flex-start" flexWrap="wrap">
+          </div>
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
           {seasonData?.getSeasonByID?.season?.players?.length > 0 ?
             seasonData.getSeasonByID?.season?.players.map((player, idx) => {
               return (
                 <PlayerCard
                   email={player.email}
                   key={`players-${player.id}-${idx}`}
-                  margin="0 8px 8px 0"
+                  className="mr-2 mb-2"
                   name={player.name}
                   picture={player.profilePicture}
                   username={player.username}
                 />
               )
             }) : (
-              <FlexContainer justify="flex-start" width="800px">
-                <DetailsText>No players in season</DetailsText>
-              </FlexContainer>
+              <div className="flex justify-start overflow-auto w-[800px]">
+                <div className="text-xs font-light text-[#696969] overflow-auto">No players in season</div>
+              </div>
             )
           }
-          </FlexContainer>
-          <Divider />
-          <FlexContainer alignItems="center" flexWrap="wrap" justify="flex-start" overflow="visible">
-            <SectionHeadingText margin="20px 12px 20px 0">Captains</SectionHeadingText>
+          </div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
+            <div className="text-base font-semibold my-5 mr-3 ml-0">Captains</div>
             {isLeagueAdmin && leagueID && (
               <CollapsibleSearchField
                 filterResults={filterCaptainResults}
@@ -640,64 +634,57 @@ const SeasonConfigurationPage = ({match}) => {
                 selected={captainsToAdd}
                 source={Object.values(playersToAdd).concat(nonCaptainPlayers) ?? []}
               />)}
-          </FlexContainer>
-          <FlexContainer flexWrap="wrap" justify="start" overflow="initial" shrink="0" width="100%">
+          </div>
+          <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
             {Object.values(captainsToAdd).map((player, idx) => (
-                <CardWrapper
-                  boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-                  key={`captains-${player.id}-${idx}`}
-                  margin='4px 4px 0 0'>
-                  <FlexContainer alignItems="center" justify="space-between">
+                <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={`captains-${player.id}-${idx}`}>
+                  <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
-                      <ProfilePictureThumb
-                        referrerPolicy="no-referrer"
-                        height="32px"
-                        src={player.profilePicture}
-                        width="32px" />
+                      <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
                     )}
-                    <FlexContainer direction="column">
-                      <BodyText marginBottom="4px">
+                    <div className="flex justify-center overflow-auto flex-col">
+                      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full mb-1">
                         {player.name ?? player.username}
-                      </BodyText>
-                      <DetailsText>{player.email}</DetailsText>
-                    </FlexContainer>
+                      </div>
+                      <div className="text-xs font-light text-[#696969] overflow-auto">{player.email}</div>
+                    </div>
                     <Icon icon="close" onClick={() => onSelectCaptains(player)} />
-                  </FlexContainer>
-                </CardWrapper>
+                  </div>
+                </div>
             ))}
-          </FlexContainer>
+          </div>
           {Object.keys(captainsToAdd).length > 0 && (
-            <FlexContainer alignItems="center" direction="column" marginTop="8px">
+            <div className="flex justify-center overflow-auto items-center flex-col mt-2">
               {addCaptainsError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={addCaptainsError} />}
-              <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
-              <FlexContainer marginBottom="12px" marginTop="12px" width="100%">
+              <div className="text-xs font-light text-[#696969] overflow-auto">Adding a captain that has not already been added as a player will add them as a player.</div>
+              <div className="flex justify-center overflow-auto w-full my-3">
                 <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
                 <Button isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
-              </FlexContainer>
-            </FlexContainer>)}
-          <FlexContainer justify="flex-start" flexWrap="wrap">
+              </div>
+            </div>)}
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
             {seasonData?.getSeasonByID?.season?.captains?.length > 0 ?
               seasonData.getSeasonByID?.season?.captains.map((player, idx) => {
                 return (
                   <PlayerCard
                     email={player.email}
                     key={`captains-added-${player.id}-${idx}`}
-                    margin="0 8px 8px 0"
+                    className="mr-2 mb-2"
                     name={player.name}
                     picture={player.profilePicture}
                     username={player.username}
                   />
                 )
               }) : (
-                <FlexContainer justify="flex-start" width="800px">
-                  <DetailsText>No captains assigned</DetailsText>
-                </FlexContainer>
+                <div className="flex justify-start overflow-auto w-[800px]">
+                  <div className="text-xs font-light text-[#696969] overflow-auto">No captains assigned</div>
+                </div>
               )
             }
-          </FlexContainer>
-          <Divider marginBottom="10px" />
-          <FlexContainer alignItems="center" justify="start" overflow="visible">
-            <SectionHeadingText margin="20px 12px 20px 0">Teams</SectionHeadingText>
+          </div>
+          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+          <div className="flex justify-start overflow-visible items-center">
+            <div className="text-base font-semibold my-5 mr-3 ml-0">Teams</div>
             {(isLeagueAdmin || isCaptain) && <CollapsibleSearchField
               filterResults={filterTeamSearchResults}
               getResultComponent={getTeamResultsComponent}
@@ -708,7 +695,7 @@ const SeasonConfigurationPage = ({match}) => {
               onClose={() => setCreateTeamExpanded(false)}
               source={seasonData?.getTeams ?? []}
             />}
-          </FlexContainer>
+          </div>
           {createTeamExpanded && (
             <CreateEditTeamComponent
               defaultCaptain={isCaptain ? user : null}
@@ -718,7 +705,7 @@ const SeasonConfigurationPage = ({match}) => {
           )}
           {Object.keys(teamsToAdd).length > 0 && (
             <>
-              <FlexContainer flexWrap="wrap" justify="start" overflow="initial" shrink="0" width="100%">
+              <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
                 {Object.values(teamsToAdd).map((team, idx) => (
                   <CompactDetailsCard
                     key={idx}
@@ -727,17 +714,17 @@ const SeasonConfigurationPage = ({match}) => {
                     picture={team?.team?.profilePicture} 
                     onClose={() => onClickTeamEntry(team)} />
                 ))}
-              </FlexContainer>
-              <FlexContainer alignItems="center" direction="column" marginTop="8px">
-                <DetailsText>A team added to this season will only include players already in the season.</DetailsText>
-                <FlexContainer marginTop="12px" width="100%">
+              </div>
+              <div className="flex justify-center overflow-auto items-center flex-col mt-2">
+                <div className="text-xs font-light text-[#696969] overflow-auto">A team added to this season will only include players already in the season.</div>
+                <div className="flex justify-center overflow-auto w-full mt-3">
                   <Button isDisabled={isAddingTeamsToSeason} label="Cancel" onClick={() => setTeamsToAdd({})} />
                   <Button isLoading={isAddingTeamsToSeason} label="Add teams to season" onClick={() => addTeamsToSeason()} />
-                </FlexContainer>
-              </FlexContainer>
+                </div>
+              </div>
             </>
           )}
-          <FlexContainer justify="flex-start" flexWrap="wrap">
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
             {seasonTeams.length > 0 && (
               seasonTeams.map((team, idx) => {
                 const isTeamCaptain = team.captain?.id === user.id;
@@ -772,12 +759,12 @@ const SeasonConfigurationPage = ({match}) => {
                 )
               })
             )}
-          </FlexContainer>
-          <Divider />
-          <FlexContainer alignItems="center" justify="start" overFlow="visible">
-            <SectionHeadingText margin="20px 12px 20px 0">Games</SectionHeadingText>
+          </div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <div className="flex justify-start overflow-auto items-center">
+            <div className="text-base font-semibold my-5 mr-3 ml-0">Games</div>
             {isLeagueAdmin && <Icon borderRadius="50%" icon="plus" onClick={() => setAddGamesExpanded(!addGamesExpanded)} />}
-          </FlexContainer>
+          </div>
           {addGamesExpanded && (
             <AddGamesComponent
               onCancel={() => setAddGamesExpanded(false)}
@@ -785,7 +772,7 @@ const SeasonConfigurationPage = ({match}) => {
               seasonID={seasonID}
               teamsSource={seasonTeams}
             />)}
-          <FlexContainer justify="flex-start" flexWrap="wrap" width="100%">
+          <div className="flex content-center justify-start overflow-auto flex-wrap w-full">
             {seasonGames.length > 0 ?
               seasonGames.map((game, idx) => {
                 const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:MM')}`;
@@ -802,31 +789,31 @@ const SeasonConfigurationPage = ({match}) => {
                   />
                 )
             }) : (
-            <FlexContainer justify="flex-start" width="800px">
-              <DetailsText>No games added to season</DetailsText>
-            </FlexContainer>
+            <div className="flex justify-start overflow-auto w-[800px]">
+              <div className="text-xs font-light text-[#696969] overflow-auto">No games added to season</div>
+            </div>
             )}
-          </FlexContainer>
-          <Divider marginBottom="10px" />
+          </div>
+          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
           <ConfigureGamesComponent
             configuration={gameConfiguration}
             onCompleted={(res) => setGameConfiguration(res?.gameConfiguration)}
             seasonID={seasonID}
             isLeagueAdmin={isLeagueAdmin}/>
-          <Divider marginBottom="10px" />
+          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
           <SeasonStatsSection isAdmin={isLeagueAdmin} onCreateStat={onCreateStat} seasonID={seasonID} />
-          <Divider />
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
           {isLeagueAdmin && <><BannerComponent color="dimgrey" marginTop="10px" title="Confirming the season will move it from the Configuration status to Confirmed. Only a confirmed season can be launched and become active." />
           {confirmMutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={confirmMutationError} />}
-          <FlexContainer justify="flex-end" marginTop="8px">
+          <div className="flex justify-end overflow-auto mt-2">
             <Button isDisabled={isConfirmingSeason} label="Confirm season" margin="4px" marginTop="4px" onClick={onSubmitConfirmSeason} />
-          </FlexContainer>
-          <Divider /></>}
+          </div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" /></>}
         </>
       )}
       {validationErrors.length > 0 ? (
         <SteppedConfirmationModal onCancel={() => setValidationErrors([])} onSubmit={confirmSeason} steps={validationErrors} />) : null}
-    </FlexContainer>
+    </div>
   );
 }
 

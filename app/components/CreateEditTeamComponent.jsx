@@ -1,8 +1,6 @@
 import gql from 'graphql-tag';
 import React, {useContext, useState} from 'react';
 import { useMutation, useQuery } from '@apollo/client';
-import styled from 'styled-components';
-import { DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
 import InputField from './InputField.jsx';
 import PlayerSearchField from './PlayerSearchField.jsx';
 import SearchField from './SearchField.jsx';
@@ -10,14 +8,6 @@ import CompactPlayerCard from './CompactPlayerCard.jsx';
 import { AuthContext } from '../context/auth';
 import Button from './Button.jsx';
 import BannerComponent from './BannerComponent.jsx';
-
-const Wrapper = styled.div`
-  border-radius: 8px;
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  padding: 20px;
-  width: 100%;
-`;
 
 const PLAYER_CAPTAIN_QUERY = gql`
   query($seasonID: ID!, $userID: ID!) {
@@ -222,14 +212,14 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
   }
 
   return (
-    <Wrapper>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-        <PageHeader margin="0px">{isEditing ? 'Edit Team' : 'Create team'}</PageHeader>
-        <Divider width="100%" />
-        <SectionHeadingText margin="8px 0 8px 0">Name</SectionHeadingText>
+    <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+        <h1 className="font-semibold text-2xl m-0">{isEditing ? 'Edit Team' : 'Create team'}</h1>
+        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+        <div className="text-base font-semibold my-2 mx-0">Name</div>
         <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={isSubmitting || isEditingTeam} name="name" onChange={(input) => setName(input)} placeholder="Create sick team name..." width="100%" value={name} />
-        <SectionHeadingText margin="8px 0 8px 0">Captain</SectionHeadingText>
-        <DetailsText marginBottom="4px">Please select a captain (they will also be added as a player) </DetailsText>
+        <div className="text-base font-semibold my-2 mx-0">Captain</div>
+        <div className="text-xs font-light text-[#696969] overflow-auto mb-1">Please select a captain (they will also be added as a player) </div>
         {captain == null && <SearchField filterResults={filterCaptainResults} label="Select a captain..." loading={loading || isSubmitting || isEditingTeam} onClick={(player) => setCaptain(player)} source={data?.getCaptains ?? []} />}
         {captain != null && (
           <CompactPlayerCard
@@ -239,9 +229,9 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
             subLabel={captain.email}
           />
         )}
-        <SectionHeadingText margin="8px 0 8px 0">Players</SectionHeadingText>
+        <div className="text-base font-semibold my-2 mx-0">Players</div>
         <SearchField filterResults={filterPlayerResults} label="Search players..." loading={loading || isSubmitting || isEditingTeam} onClick={addRemovePlayers} selected={players} source={data?.getSeasonByID?.season?.players ?? []} />
-        <FlexContainer flexWrap="wrap" justify="flex-start">
+        <div className="flex content-center justify-start overflow-auto flex-wrap">
           {Object.values(players).map((player, idx) => (
             <CompactPlayerCard
               key={`players-${player.id}-${idx}`}
@@ -251,14 +241,14 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
               subLabel={player.email}
             />
           ))}
-        </FlexContainer>
+        </div>
         {mutationError && <BannerComponent title={mutationError} type="error" />}
-        <FlexContainer justify="center" marginTop="12px">
+        <div className="flex justify-center overflow-auto mt-3">
           <Button isDisabled={false} label="Cancel" loading={isSubmitting || isEditingTeam} onClick={onCancel} />
           <Button isLoading={false} label={isEditing ? 'Save' : "Create Team"} loading={isSubmitting || isEditingTeam} onClick={isEditing ? onEditTeam : onCreateTeam} />
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+      </div>
+    </div>
   )
 }
 

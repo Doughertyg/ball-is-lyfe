@@ -1,11 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
-
-import { DetailsText, FlexContainer, PageHeader} from '../../styled-components/common';
-
-const Wrapper = styled.img`
-  height: calc(100vh - 44px);
-`;
 
 /**
  * Basic landing page for the app
@@ -13,8 +6,8 @@ const Wrapper = styled.img`
 export default function SplashPage() {
 
   return (
-    <FlexContainer alignContent="center" alignItems="center" direction="column" height="100%" justify="start">
-      <Wrapper src="./logo-soft-level.png" />
-    </FlexContainer>
+    <div className="flex justify-start overflow-auto items-center flex-col h-full">
+      <img className="h-[calc(100vh-44px)]" src="./logo-soft-level.png" />
+    </div>
   )
 }

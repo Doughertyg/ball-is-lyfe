@@ -1,7 +1,5 @@
 import React, {useState} from 'react';
-import { CardContentWrapper, CardWrapper } from '../styled-components/card';
-import { ButtonContainer, Divider } from '../styled-components/common';
-import { Button } from '../styled-components/interactive';
+import { getLegacyButtonClasses } from './Button.jsx';
 import InputField from './InputField.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
@@ -48,10 +46,10 @@ function PostForm() {
   })
 
   return (
-    <CardWrapper height="300px" marginTop="64px">
-      <CardContentWrapper width="400px">
+    <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 m-0 h-[300px]">
+      <div className="bg-white flex flex-col items-start w-[400px]">
         <h2>New Post</h2>
-        <Divider marginBottom="10px" />
+        <div className="w-full h-0 border-t border-black/10 my-[10px]" />
         <InputField
           errors={error?.message}
           height="200px"
@@ -63,12 +61,12 @@ function PostForm() {
           width="400px"
           value={postText}
         />
-        <Divider />
-        <ButtonContainer>
-          <Button onClick={createPost}>Post</Button>
-        </ButtonContainer>
-      </CardContentWrapper>
-    </CardWrapper>
+        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+        <div className="text-black no-underline py-3 px-2">
+          <button {...getLegacyButtonClasses({})} onClick={createPost}>Post</button>
+        </div>
+      </div>
+    </div>
   )
 }
 

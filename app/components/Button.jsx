@@ -1,6 +1,4 @@
 import React from 'react';
-import { FlexContainer } from '../styled-components/common';
-import { Button as ButtonWrapper } from '../styled-components/interactive';
 import LoadingSpinnerSpin from './LoadingSpinnerSpin.jsx';
 import TooltipComponent from './TooltipComponent.jsx';
 
@@ -38,6 +36,64 @@ export const ButtonTW = ({
   )
 }
 
+// Maps the legacy Button style props onto Tailwind classes. Values that
+// aren't in a lookup table fall back to an inline style so nothing is lost.
+const BORDER = { none: 'border-0' };
+const BORDER_RADIUS = { '0 8px 8px 0': 'rounded-l-none rounded-r-lg' };
+const BOX_SHADOW = { none: 'shadow-none' };
+const HEIGHT = { '40px': 'h-10', '46px': 'h-[46px]' };
+const MARGIN = { '0': 'm-0', '4px': 'm-1' };
+const MARGIN_TOP = { '4px': 'mt-1', '10px': 'mt-[10px]' };
+const WIDTH = { '100%': 'w-full' };
+
+const pick = (value, table, fallback, cssProp, style) => {
+  if (value == null) return fallback;
+  if (table[value] != null) return table[value];
+  style[cssProp] = value;
+  return '';
+};
+
+export function getLegacyButtonClasses({
+  border,
+  borderRadius,
+  boxShadow,
+  disabled,
+  height,
+  margin,
+  marginTop,
+  primary,
+  secondary,
+  width
+}) {
+  const style = {};
+  const classes = [
+    'py-2 px-5',
+    pick(border, BORDER, 'border border-black/10', 'border', style),
+    pick(borderRadius, BORDER_RADIUS, 'rounded', 'borderRadius', style),
+    pick(boxShadow, BOX_SHADOW, 'shadow-[0_0_10px_rgba(0,0,0,0.07)]', 'boxShadow', style),
+    pick(height, HEIGHT, 'h-auto', 'height', style),
+    pick(margin, MARGIN, 'm-1', 'margin', style),
+    // the original CSS always reset margin-top after `margin`
+    pick(marginTop, MARGIN_TOP, 'mt-0', 'marginTop', style),
+    pick(width, WIDTH, 'w-auto', 'width', style),
+  ];
+
+  if (disabled) {
+    classes.push('bg-[darkgrey] text-[dimgrey] cursor-default');
+  } else {
+    classes.push('cursor-pointer hover:shadow-[0_0_15px_rgba(0,0,0,0.15)] active:bg-[teal] active:text-white');
+    if (primary) {
+      classes.push('bg-[lightskyblue] text-white hover:bg-[dodgerblue]');
+    } else if (secondary) {
+      classes.push('bg-[lightgrey] text-white hover:bg-[darkgrey]');
+    } else {
+      classes.push('bg-white text-black');
+    }
+  }
+
+  return { className: classes.filter(Boolean).join(' '), style };
+}
+
 function Button({
   border,
   borderRadius,
@@ -55,15 +111,18 @@ function Button({
   tooltip,
   width
 }) {
+  const { className, style } = getLegacyButtonClasses({
+    border, borderRadius, boxShadow, disabled: isDisabled, height, margin, marginTop, primary, secondary, width
+  });
 
   return (
     <>
       <TooltipComponent tooltip={tooltip}>
-        <ButtonWrapper border={border} borderRadius={borderRadius} boxShadow={boxShadow} height={height} disabled={isDisabled} margin={margin} marginTop={marginTop} onClick={onClick} primary={primary} secondary={secondary} width={width}>
-          <FlexContainer>
+        <button className={className} style={style} disabled={isDisabled} onClick={onClick}>
+          <div className="flex justify-center overflow-auto">
             {isLoading ? <LoadingSpinnerSpin /> : (<>{children}{label}</>)}
-          </FlexContainer>
-        </ButtonWrapper>
+          </div>
+        </button>
       </TooltipComponent>
     </>
   )

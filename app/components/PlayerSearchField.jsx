@@ -2,29 +2,8 @@ import { useMutation, useQuery } from '@apollo/client';
 import React, {useEffect, useMemo, useState} from 'react';
 import gql from 'graphql-tag';
 import InputField from './InputField.jsx';
-import styled from 'styled-components';
-import { BodyText, DetailsText, Divider, FlexContainer, ModalStyle, ProfilePictureThumb } from '../styled-components/common.js';
 import Icon from './Icon.jsx';
 import LoadingSpinnerSpin from './LoadingSpinnerSpin.jsx';
-
-const ModalContainer = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10:
-`;
-
-const ModalWrapper = styled.div`
-  position: relative;
-  z-index: 1000;
-`;
-
-const ContentWrapper = styled.div`
-  padding: 10px;
-  box-sizing: border-box;
-`;
 
 const FETCH_LEAGUE_PLAYERS_QUERY = gql`
   query($leagueID: ID, $seasonID: ID) {
@@ -128,50 +107,46 @@ export default function PlayerSearchField({
         width={width ?? "700px"}
       />
       {results.length > 0 && resultsOpen && (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setResultsOpen(false)} />
-          <ModalStyle>
-            <ContentWrapper>
+        <div className="relative z-[1000]">
+          <div className="fixed top-0 left-0 w-screen h-screen" onClick={() => setResultsOpen(false)} />
+          <div className="rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white z-[1000] absolute w-full">
+            <div className="p-[10px] box-border">
             {results?.map((player, idx) => {
               return (
                 <div key={idx} onClick={() => onRowClick(player)}>
-                  {idx !== 0 && <Divider marginBottom="10px" />}
-                  <FlexContainer alignItems="center" justify="space-between">
+                  {idx !== 0 && <div className="w-full h-0 border-t border-black/10 my-[10px]" />}
+                  <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
-                      <ProfilePictureThumb
-                        height="32px"
-                        referrerPolicy="no-referrer"
-                        src={player.profilePicture}
-                        width="32px" />
+                      <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
                     )}
-                    <BodyText width="fit-content">
+                    <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
                       {player.name ?? player.username}
-                    </BodyText>
-                    <DetailsText flexGrow="1" margin="0 0 0 4px">
+                    </div>
+                    <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1">
                       {player.email}
-                    </DetailsText>
+                    </div>
                     {selected[player.id] ? (
                       <Icon icon="checkFilled" />
                     ) :
                     (
                       <Icon icon="circle" />
                     )}
-                  </FlexContainer>
+                  </div>
                 </div>
               );
             })}
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+            </div> 
+          </div>
+        </div>
       )}
       {source?.length === 0 || source == null ? (
-        <ModalWrapper>
-          <ModalStyle>
-            <ContentWrapper>
-              <DetailsText>No players to add.</DetailsText>
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+        <div className="relative z-[1000]">
+          <div className="rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white z-[1000] absolute w-full">
+            <div className="p-[10px] box-border">
+              <div className="text-xs font-light text-[#696969] overflow-auto">No players to add.</div>
+            </div> 
+          </div>
+        </div>
       ) : null}
     </>
   )

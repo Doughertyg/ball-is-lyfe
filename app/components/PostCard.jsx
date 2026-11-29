@@ -1,11 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react';
 import moment from 'moment';
-import styled from 'styled-components';
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
 
-import {DetailsText, Divider, FlexContainer, SectionHeadingText, VerticalDivider} from '../styled-components/common';
-import {CardBody, CardContentWrapper, CardWrapper} from '../styled-components/card.js';
 import FadeInTransition from './transitions/FadeInTransition.jsx';
 import Icon from './Icon.jsx';
 import Button from './Button.jsx';
@@ -13,23 +10,6 @@ import Button from './Button.jsx';
 import { AuthContext } from '../context/auth';
 import DeleteButton from './DeleteButton.jsx';
 import InputField from './InputField.jsx';
-
-const BodyText = styled.div`
-  font-size: 20px;
-  text-align: left;
-`;
-
-const CommentInputWrapper = styled.div`
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-  margin-top: 20px;
-  width: 100%;
-`;
-
-const CommentWrapper = styled.div`
-  width: 100%;
-`;
 
 const LIKE_POST_MUTATION = gql`
   mutation likePost($postId: ID!) {
@@ -89,59 +69,59 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
 
   return (
     <FadeInTransition>
-      <CardWrapper>
-        <CardContentWrapper>
-          <SectionHeadingText>{username}</SectionHeadingText>
-          <DetailsText onClick={() => link && link()}>{moment(createdAt).fromNow()}</DetailsText>
-          <Divider />
-          <CardBody><BodyText>{body}</BodyText></CardBody>
-          <Divider />
-          <FlexContainer justify="space-evenly" marginBottom="-16px" width="100%">
+      <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 m-0">
+        <div className="bg-white flex flex-col items-start">
+          <div className="text-base font-semibold m-0">{username}</div>
+          <div className="text-xs font-light text-[#696969] overflow-auto cursor-pointer hover:text-[#008080]" onClick={() => link && link()}>{moment(createdAt).fromNow()}</div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl text-left">{body}</div></div>
+          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <div className="flex justify-evenly overflow-auto w-full -mb-4">
             <Button border="none" margin="0" onClick={likePost} width="100%">
               {likeCount}
               <Icon fill={liked ? 'red' : 'black'} icon="heart" />
             </Button>
-            <VerticalDivider height="40px" margin="auto 0" />
+            <div className="w-0 border-r border-black/10 h-10 my-auto mx-0" />
             <Button border="none" margin="0" onClick={() => setShowComments(!showComments)} width="100%">
               {commentCount}
               <Icon icon="comment" />
             </Button>
             {user && user.username === username && (
               <>
-                <VerticalDivider height="40px" margin="auto 0" />
+                <div className="w-0 border-r border-black/10 h-10 my-auto mx-0" />
                   <DeleteButton postId={id} navigateBackCallback={navigateBackCallback} />
               </>)}
-          </FlexContainer>
+          </div>
           {user && showComments && (
             <>
-              <Divider />
-              <CommentInputWrapper>
-                <SectionHeadingText>Post a Comment</SectionHeadingText>
+              <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+              <div className="items-start flex flex-col mt-5 w-full">
+                <div className="text-base font-semibold m-0">Post a Comment</div>
                 <InputField name="comment" maxLength={250} onChange={setComment} placeholder="Add a comment..." value={comment} width="400px" />
                 <Button label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} marginTop="10px" onClick={submitComment} />
-              </CommentInputWrapper>
+              </div>
             </>
           )}
           {comments && showComments && comments.map(comment => {
             return (
-              <CommentWrapper key={comment.id}>
-                <Divider marginBottom="10px" />
-                <CardWrapper>
-                  <CardContentWrapper>
-                    <SectionHeadingText>{comment.username}</SectionHeadingText>
-                    <DetailsText>{moment(comment.createdAt).fromNow()}</DetailsText>
-                    <Divider />
-                    <CardBody>{comment.body}</CardBody>
+              <div className="w-full" key={comment.id}>
+                <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+                <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 m-0">
+                  <div className="bg-white flex flex-col items-start">
+                    <div className="text-base font-semibold m-0">{comment.username}</div>
+                    <div className="text-xs font-light text-[#696969] overflow-auto">{moment(comment.createdAt).fromNow()}</div>
+                    <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+                    <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start">{comment.body}</div>
                     {user && user.username === comment.username && (
                       <DeleteButton commentId={comment.id} postId={id} />
                     )}
-                  </CardContentWrapper>
-                </CardWrapper>
-              </CommentWrapper>  
+                  </div>
+                </div>
+              </div>  
             )
           })}
-        </CardContentWrapper>
-      </CardWrapper>
+        </div>
+      </div>
     </FadeInTransition>
   )
 }

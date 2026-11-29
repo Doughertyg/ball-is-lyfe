@@ -1,9 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
-import {
-  DetailsText,
-  FlexContainer,
-} from '../styled-components/common';
 
 const BANNER_TYPES = {
   INFO: 'info',
@@ -20,15 +15,8 @@ const BANNER_TYPE_BACKGROUND_COLORS = {
   INFO: 'rgba(239, 239, 239, 1)'
 }
 
-const Wrapper = styled.div`
-  background-color: ${props => props.backgroundColor ?? 'rgba(239, 239, 239, 1)'};
-  border-radius: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  color: ${props => props.color ?? 'black'};
-  margin-top: ${props => props.marginTop ?? '8px'};
-  margin-bottom: ${props => props.marginBottom ?? '0'};
-  padding: 12px;
-`;
+const MARGIN_TOP_CLASSES = { '0': 'mt-0', '8px': 'mt-2', '10px': 'mt-[10px]' };
+const MARGIN_BOTTOM_CLASSES = { '0': 'mb-0', '8px': 'mb-2' };
 
 /**
  * Component that displays a banner message
@@ -49,18 +37,32 @@ const BannerComponent = ({ backgroundColor: backgroundColorProp, color: colorPro
     null;
 
   return (
-    <Wrapper backgroundColor={backgroundColor} color={color} marginBottom={marginBottom} marginTop={marginTop}>
-      <FlexContainer justify="center" alignItems="center">
-        <FlexContainer direction="column" alignItems="center" justify="center">
+    <div
+      className={[
+        'rounded-lg border border-black/10 p-3',
+        backgroundColor == null ? 'bg-[rgba(239,239,239,1)]' : '',
+        color == null ? 'text-black' : '',
+        MARGIN_TOP_CLASSES[marginTop ?? '8px'] ?? '',
+        MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'] ?? '',
+      ].join(' ')}
+      style={{
+        // caller-supplied colors are arbitrary CSS values, so they stay inline
+        backgroundColor: backgroundColor ?? undefined,
+        color: color ?? undefined,
+        marginTop: MARGIN_TOP_CLASSES[marginTop ?? '8px'] == null ? marginTop : undefined,
+        marginBottom: MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'] == null ? marginBottom : undefined,
+      }}>
+      <div className="flex justify-center overflow-auto items-center">
+        <div className="flex justify-center overflow-auto flex-col items-center">
           {title}
           {subtitle && (
-            <DetailsText overflow="hidden">
+            <div className="text-xs font-light text-[#696969] overflow-hidden">
               {subtitle}
-            </DetailsText>
+            </div>
           )}
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+      </div>
+    </div>
   )
 }
 

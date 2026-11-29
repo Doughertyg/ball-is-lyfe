@@ -1,42 +1,24 @@
 import React from 'react';
-import styled from 'styled-components';
-import { CardBody, CardContentWrapper, CardWrapper } from '../styled-components/card';
-import { Divider } from '../styled-components/common';
 import Button from './Button.jsx';
-
-const ModalBackground = styled.div`
-  min-height: 100vh;
-  min-width: 100vw;
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-`;
-
-const ButtonWrapper = styled.div`
-  margin-top: 20px;
-`;
 
 
 function ConfirmationModal({ isLoading, label, onCancel, onConfirm }) {
 
   return (
-    <ModalBackground onClick={onCancel}>
-      <CardWrapper border="none">
-        <CardContentWrapper onClick={(e) => e.stopPropagation()}>
-          <CardBody align="center">
+    <div className="min-h-screen min-w-[100vw] h-full w-full fixed top-0 left-0 bg-black/40" onClick={onCancel}>
+      <div className="max-w-[400px] bg-white border-0 rounded-lg p-4 m-0">
+        <div className="bg-white flex flex-col items-start" onClick={(e) => e.stopPropagation()}>
+          <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-center">
             {label}
-            <Divider />
-            <ButtonWrapper>
+            <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+            <div className="mt-5">
               <Button onClick={onCancel} label="Cancel" isDisabled={isLoading} />
               <Button onClick={onConfirm} label="Delete" isDisabled={isLoading} isLoading={isLoading} />
-            </ButtonWrapper>
-          </CardBody>
-        </CardContentWrapper>
-      </CardWrapper>
-    </ModalBackground>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
   )
 

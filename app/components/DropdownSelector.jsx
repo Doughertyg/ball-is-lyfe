@@ -1,48 +1,5 @@
 import React, {useState} from 'react';
-import { BodyText, DetailsText, Divider, FlexContainer, ProfilePictureThumb } from '../styled-components/common';
-import styled from 'styled-components';
-import { Clickable } from '../styled-components/interactive';
 import Icon from './Icon.jsx';
-
-const Wrapper = styled.div`
-  background-color: white;
-  border-radius: 8px;
-  box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  height: auto;
-  width: 100%;
-  max-width: 400px;
-  line-height: 20px;
-  padding: 12px;
-`;
-
-const ModalWrapper = styled.div`
-  position: relative;
-  z-index: 1000;
-`;
-
-const ModalContainer = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10:
-`;
-
-const ModalStyle = styled.div`
-  position: absolute;
-  border-radius: 6px;
-  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.07);
-  background-color: white;
-  width: 100%;
-  z-index: 10000;
-`;
-
-const ContentWrapper = styled.div`
-  padding: 10px;
-  box-sizing: border-box;
-`;
 
 /**
  * Dropdown selector component 
@@ -74,35 +31,31 @@ const DropdownSelector = ({
   }
   
   return (
-    <FlexContainer direction="column" grow="1" overflow="visible">
-      <Wrapper onClick={() => setResultsOpen(true)}>
-        {value != null ? value : <DetailsText>Select...</DetailsText>}
-      </Wrapper>
+    <div className="flex justify-center overflow-visible flex-col grow">
+      <div className="bg-white rounded-lg box-border border border-black/10 h-auto w-full max-w-[400px] leading-5 p-3" onClick={() => setResultsOpen(true)}>
+        {value != null ? value : <div className="text-xs font-light text-[#696969] overflow-auto">Select...</div>}
+      </div>
       {options?.length > 0 && resultsOpen && (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setResultsOpen(false)} />
-          <ModalStyle>
-            <ContentWrapper>
+        <div className="relative z-[1000]">
+          <div className="fixed top-0 left-0 w-screen h-screen" onClick={() => setResultsOpen(false)} />
+          <div className="absolute rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white w-full z-[10000]">
+            <div className="p-[10px] box-border">
             {options?.map((entry, idx) => {
               return (
-                <Clickable key={idx} onClick={() => onEntryClick(entry)}> 
-                  {idx !== 0 && <Divider marginBottom="10px" />}
-                  <FlexContainer alignItems="center" justify="space-between">
+                <div className="cursor-pointer hover:stroke-white hover:fill-black" key={idx} onClick={() => onEntryClick(entry)}> 
+                  {idx !== 0 && <div className="w-full h-0 border-t border-black/10 my-[10px]" />}
+                  <div className="flex justify-between overflow-auto items-center">
                     {getCustomEntryComponent ? getCustomEntryComponent(entry, idx) : (
                       <>
                         {entry?.profilePicture && (
-                          <ProfilePictureThumb
-                            height="32px"
-                            referrerPolicy="no-referrer"
-                            src={entry.profilePicture}
-                            width="32px" />
+                          <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={entry.profilePicture} />
                         )}
-                        <BodyText width="fit-content">
+                        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
                           {entry?.name ?? 'Name missing'}
-                        </BodyText>
-                        <DetailsText flexGrow="1" margin="0 0 0 4px">
+                        </div>
+                        <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1">
                           {entry.description}
-                        </DetailsText>
+                        </div>
                       </>)}
                     {selected != null && (selected[entry.value ?? entry.id] ? (
                       <Icon icon="checkFilled" />
@@ -110,15 +63,15 @@ const DropdownSelector = ({
                     (
                       <Icon icon="circle" />
                     ))}
-                  </FlexContainer>
-                </Clickable>
+                  </div>
+                </div>
               );
             })}
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+            </div> 
+          </div>
+        </div>
       )}
-    </FlexContainer>
+    </div>
   )
 }
 

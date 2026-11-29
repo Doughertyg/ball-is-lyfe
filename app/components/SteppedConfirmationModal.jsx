@@ -1,28 +1,5 @@
 import React, {useState} from 'react';
-import styled from 'styled-components';
-import { CardBody, CardContentWrapper, CardWrapper } from '../styled-components/card';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import { Button } from '../styled-components/interactive';
-
-const ModalBackground = styled.div`
-  min-height: 100vh;
-  min-width: 100vw;
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-`;
-
-const ModalWrapper = styled.div`
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  justify-content: center;
-  position: absolute;
-`;
+import { getLegacyButtonClasses } from './Button.jsx';
 
 /**
  * Stepped confirmation modal can show 1 or more prompts
@@ -82,24 +59,24 @@ const SteppedConfirmationModal = ({ steps, onCancel, onSubmit }) => {
       'Confirm';
 
   return (
-    <ModalBackground onClick={onCancel}>
-      <ModalWrapper>
-        <CardWrapper borderRadius="6px" boxShadow="0 0 5px 5px rgba(0, 0, 0, 0.1)" maxWidth="none">
-          <CardContentWrapper onClick={(e) => e.stopPropagation()}>
-            <CardBody align="center">
-              <FlexContainer alignItems="center" direction="column">
-                {step.title && <SectionHeadingText marginBottom="4px">{step.title}</SectionHeadingText>}
-                <DetailsText marginBottom="10px" overflow="visible"><SectionHeadingText>{step.text}</SectionHeadingText></DetailsText>
-                <FlexContainer justify="flex-end" width="100%">
-                  {step.preventNext == null && <Button secondary onClick={onBackOrCancel}>{stepIdx > 0 ? 'Back' : 'Cancel'}</Button>}
-                  <Button onClick={onNext} primary>{nextLabel}</Button>
-                </FlexContainer>
-              </FlexContainer>
-            </CardBody>
-          </CardContentWrapper>
-        </CardWrapper>
-      </ModalWrapper>
-    </ModalBackground>
+    <div className="min-h-screen min-w-[100vw] h-full w-full fixed top-0 left-0 bg-black/40" onClick={onCancel}>
+      <div className="flex items-center justify-center h-screen w-screen absolute">
+        <div className="max-w-none bg-white border border-black/10 rounded-md p-4 m-0 shadow-[0_0_5px_5px_rgba(0,0,0,0.1)]">
+          <div className="bg-white flex flex-col items-start" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col bg-white rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-center">
+              <div className="flex justify-center overflow-auto items-center flex-col">
+                {step.title && <div className="text-base font-semibold m-0">{step.title}</div>}
+                <div className="text-xs font-light text-[#696969] overflow-visible mb-[10px]"><div className="text-base font-semibold m-0">{step.text}</div></div>
+                <div className="flex justify-end overflow-auto w-full">
+                  {step.preventNext == null && <button {...getLegacyButtonClasses({ secondary: true })} onClick={onBackOrCancel}>{stepIdx > 0 ? 'Back' : 'Cancel'}</button>}
+                  <button {...getLegacyButtonClasses({ primary: true })} onClick={onNext}>{nextLabel}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
