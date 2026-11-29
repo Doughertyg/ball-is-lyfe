@@ -1,25 +1,5 @@
 import React, {useState} from 'react';
-import { DetailsText, ModalStyle } from '../styled-components/common';
-import styled from 'styled-components';
-
-const TransitionWrapper = styled.div`
-  opacity: ${props => props.hide ? '0' : '1'};
-  transition: opacity 0.5s ease-in-out;
-`;
-
-const TriggerWrapper = styled.div`
-  inset: 0;
-  position: absolute;
-`;
-
-const TextWrapper = styled.div`
-  padding: 8px;
-  width: fit-content;
-`;
-
-const Wrapper = styled.div`
-  position: relative;
-`;
+import { DetailsText } from './ui/index.js';
 
 /**
  * Tool tip component that shows a modal with the tooltip text
@@ -42,17 +22,17 @@ const TooltipComponent = ({ children, tooltip }) => {
   }
 
   return (
-    <Wrapper onMouseLeave={leave}>
-      <TransitionWrapper hide={!showTooltip}>
-        <ModalStyle position="fixed" width="fit-content">
-          <TextWrapper>
+    <div className="relative" onMouseLeave={leave}>
+      <div className={`transition-opacity duration-500 ease-in-out ${showTooltip ? 'opacity-100' : 'opacity-0'}`}>
+        <div className="rounded-md shadow-popover bg-surface z-dropdown fixed w-fit">
+          <div className="p-2 w-fit">
             <DetailsText>{tooltip}</DetailsText>
-          </TextWrapper>
-        </ModalStyle>
-      </TransitionWrapper>
+          </div>
+        </div>
+      </div>
       {children}
-      <TriggerWrapper onMouseEnter={enter} />
-    </Wrapper>
+      <div className="absolute inset-0" onMouseEnter={enter} />
+    </div>
     
   )
 }

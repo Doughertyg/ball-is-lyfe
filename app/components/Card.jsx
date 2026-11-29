@@ -1,29 +1,23 @@
 import React from 'react';
 
-import {BodyText, DetailsText, Divider, PageHeader, SectionHeadingText} from '../styled-components/common';
-import {CardBody, CardContentWrapper, CardWrapper} from '../styled-components/card.js';
 import FadeInTransition from './transitions/FadeInTransition.jsx';
+import { BodyText, cn, DetailsText, Divider, PageHeader, SectionHeading, Surface } from './ui/index.js';
 
-function Card({body, bodyTitle, bodySubTitle, margin, onClick, subTitle, title}) {
+function Card({body, bodyTitle, bodySubTitle, className, onClick, subTitle, title}) {
   return (
     <FadeInTransition>
-      <CardWrapper
-        boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-        height={'200px'}
-        margin={margin}
-        width={'165px'}
-        onClick={onClick}>
-        <CardContentWrapper>
-          <PageHeader margin="0">{title}</PageHeader>
-          {bodyTitle && <DetailsText overflow="hidden"><SectionHeadingText>{bodyTitle}</SectionHeadingText></DetailsText>}
-          {bodySubTitle && <DetailsText marginBottom="4px" overflow="hidden">{bodySubTitle}</DetailsText>}
-          <DetailsText overflow="hidden">{subTitle}</DetailsText>
+      <Surface className={cn('shadow-card h-tile-h w-tile-w', className)} onClick={onClick}>
+        <div className="bg-surface flex flex-col items-start">
+          <PageHeader className="m-0">{title}</PageHeader>
+          {bodyTitle && <DetailsText className="overflow-hidden"><SectionHeading>{bodyTitle}</SectionHeading></DetailsText>}
+          {bodySubTitle && <DetailsText className="overflow-hidden mb-1">{bodySubTitle}</DetailsText>}
+          <DetailsText className="overflow-hidden">{subTitle}</DetailsText>
           <Divider />
-          <CardBody>
+          <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start">
             <BodyText>{body}</BodyText>
-          </CardBody>
-        </CardContentWrapper>
-      </CardWrapper>
+          </div>
+        </div>
+      </Surface>
     </FadeInTransition>
   )
 }

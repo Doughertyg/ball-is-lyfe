@@ -1,15 +1,15 @@
 import { useQuery } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, { useEffect, useState } from 'react';
-import { DetailsText, Divider, FlexContainer, SectionHeadingText } from '../styled-components/common';
 import BannerComponent from './BannerComponent.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateOperationComponent from './CreateOperationComponent.jsx';
 import CreateSimpleStatComponent from './CreateSimpleStatComponent.jsx';
 import CreateStatComponent from './CreateStatComponent.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
+import { Divider, SectionHeading } from './ui/index.js';
 
 const STAT_TYPES = {
   SIMPLE_STAT:
@@ -87,14 +87,7 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
   }
 
   const getCreateStatButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Stat"
-      margin="0"
-      onClick={() => setCreateStatExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Stat" onClick={() => setCreateStatExpanded(true)} />
   );
 
   const onCreateStat = (stat) => {
@@ -106,8 +99,8 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
 
   return (
     <>
-      {isAdmin && (<FlexContainer alignItems="center" flexWrap="wrap" justify="flex-start" overflow="visible">
-        <SectionHeadingText margin="20px 12px 20px 0">Stats</SectionHeadingText>
+      {isAdmin && (<div className="flex content-center justify-start overflow-visible items-center flex-wrap">
+        <SectionHeading className="my-5 mr-3 ml-0">Stats</SectionHeading>
         {seasonID && (
           <CollapsibleSearchField
             filterResults={filterStatsResults}
@@ -119,11 +112,11 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
             selected={statsToAdd}
             source={stats ?? []}
           />)}
-      </FlexContainer>)}
+      </div>)}
       {createStatExpanded && (
         <CreateStatComponent onCancel={() => setCreateStatExpanded(false)} onCompleted={onCreateStat} seasonID={seasonID} />
       )}
-      <FlexContainer flexWrap="wrap" justify="flex-start">
+      <div className="flex content-center justify-start overflow-auto flex-wrap">
         {stats != null && stats.length > 0 && isAdmin && (
           stats.map((seasonStat, idx) => (
             <CompactDetailsCard
@@ -133,11 +126,11 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
             />
           ))
         )}
-      </FlexContainer>
+      </div>
       {Object.keys(statsToAdd).length > 0 && (
         <>
-          <SectionHeadingText margin="20px 12px 20px 0">Stats to add</SectionHeadingText>
-          <FlexContainer flexWrap="wrap" justify="flex-start">
+          <SectionHeading className="my-5 mr-3 ml-0">Stats to add</SectionHeading>
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
             {Object.values(statsToAdd).map((stat, idx) => (
               <CompactDetailsCard
                 key={idx}
@@ -150,25 +143,25 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
                 subTitle={stat?.operation?.expression}
               />
             ))}
-          </FlexContainer>
+          </div>
           <Divider />
       </>)}
       {stats && stats.length > 0 && (
         <>
-          <SectionHeadingText margin="20px 12px 12px 0">Stat Leaders</SectionHeadingText>
-          <FlexContainer justify="flex-start" flexWrap="wrap">
+          <SectionHeading className="mt-5 mb-3 mr-3 ml-0">Stat Leaders</SectionHeading>
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
           {stats.map((stat, idx) => (
-            <FlexContainer direction="column" key={idx} padding="0 16px 0 0" paddingTop="16px">
-              <SectionHeadingText margin="0 0 8px">{stat?.name ?? 'Stat name missing'}</SectionHeadingText>
+            <div className="flex justify-center overflow-auto flex-col pt-4 pb-0 pr-4 pl-0" key={idx}>
+              <SectionHeading className="mt-0 mb-2 mx-0">{stat?.name ?? 'Stat name missing'}</SectionHeading>
               <CompactDetailsCard
                 details={/* other stat leaders. query on stat or stat records */ ['Shez - 43%', 'Mikey - 42%', 'Tim - 40%']}
                 picture={/* stat leader picture url */null}
                 title={/* stat leader name. query on stat or stat records */ 'Graham Dougherty'}
                 subTitle="46.4%"
               />
-            </FlexContainer>
+            </div>
           ))}
-          </FlexContainer>
+          </div>
         </>
        )}
     </>

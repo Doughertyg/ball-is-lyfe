@@ -1,40 +1,7 @@
 import React, { useMemo, useState} from 'react';
 import InputField from './InputField.jsx';
-import styled from 'styled-components';
-import { BodyText, DetailsText, Divider, FlexContainer, ProfilePictureThumb } from '../styled-components/common.js';
-import Icon from './Icon.jsx';
+import { DropdownEmpty, DropdownItem, DropdownMenu, DropdownOption } from './ui/index.js';
 
-const ModalContainer = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10:
-`;
-
-export const ModalStyle = styled.div`
-  position: absolute;
-  border-radius: 6px;
-  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.07);
-  background-color: white;
-  width: 100%;
-  z-index: 10000;
-`;
-
-const ModalWrapper = styled.div`
-  position: relative;
-  z-index: 1000;
-`;
-
-const Clickable = styled.div`
-  cursor: ${props => props.onClick != null ? 'pointer' : 'initial'};
-`;
-
-const ContentWrapper = styled.div`
-  padding: 10px;
-  box-sizing: border-box;
-`;
 
 /**
  * Component for searching a list of items
@@ -86,7 +53,7 @@ export default function SearchField({
   }
 
   return (
-    <FlexContainer direction="column" grow="1" overflow="visible">
+    <div className="flex justify-center overflow-visible flex-col grow">
       <InputField
         autoComplete={false}
         borderRadius={borderRadius}
@@ -100,55 +67,29 @@ export default function SearchField({
         width={width ?? "700px"}
       />
       {results.length > 0 && resultsOpen && (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setResultsOpen(false)} />
-          <ModalStyle>
-            <ContentWrapper>
-            {results?.map((entry, idx) => {
-              return (
-                <Clickable key={idx} onClick={() => onResultClick(entry)}> 
-                  {idx !== 0 && <Divider marginBottom="10px" />}
-                  <FlexContainer alignItems="center" justify="space-between">
-                    {getResultComponent ? getResultComponent(entry, idx) : (
-                      <>
-                        {entry.profilePicture && (
-                          <ProfilePictureThumb
-                            height="32px"
-                            referrerPolicy="no-referrer"
-                            src={entry.profilePicture}
-                            width="32px" />
-                        )}
-                        <BodyText width="fit-content">
-                          {entry.name ?? entry.username ?? 'Name missing'}
-                        </BodyText>
-                        <DetailsText flexGrow="1" margin="0 0 0 4px">
-                          {entry.description}
-                        </DetailsText>
-                      </>)}
-                    {selected != null && (selected[entry.id ?? entry] ? (
-                      <Icon icon="checkFilled" />
-                    ) :
-                    (
-                      <Icon icon="circle" />
-                    ))}
-                  </FlexContainer>
-                </Clickable>
-              );
-            })}
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+        <DropdownMenu onClose={() => setResultsOpen(false)}>
+          {results?.map((entry, idx) => (
+            <DropdownItem
+              isSelected={selected != null ? Boolean(selected[entry.id ?? entry]) : undefined}
+              key={idx}
+              onClick={() => onResultClick(entry)}
+              showDivider={idx !== 0}>
+              {getResultComponent ? getResultComponent(entry, idx) : (
+                <DropdownOption
+                  description={entry.description}
+                  name={entry.name ?? entry.username ?? 'Name missing'}
+                  picture={entry.profilePicture}
+                />
+              )}
+            </DropdownItem>
+          ))}
+        </DropdownMenu>
       )}
       {(source?.length === 0 || source == null) && resultsOpen ? (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setResultsOpen(false)} />
-            <ModalStyle>
-              <ContentWrapper>
-                <DetailsText>Nothin to search.</DetailsText>
-              </ContentWrapper> 
-            </ModalStyle>
-        </ModalWrapper>
+        <DropdownMenu onClose={() => setResultsOpen(false)}>
+          <DropdownEmpty>Nothin to search.</DropdownEmpty>
+        </DropdownMenu>
       ) : null}
-    </FlexContainer>
+    </div>
   )
 }

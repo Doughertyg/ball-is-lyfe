@@ -1,28 +1,6 @@
 import React, {useState} from 'react';
-import styled from 'styled-components';
-import { CardBody, CardContentWrapper, CardWrapper } from '../styled-components/card';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import { Button } from '../styled-components/interactive';
-
-const ModalBackground = styled.div`
-  min-height: 100vh;
-  min-width: 100vw;
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-`;
-
-const ModalWrapper = styled.div`
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  justify-content: center;
-  position: absolute;
-`;
+import { ButtonTW } from './Button.jsx';
+import { DetailsText, Modal, ModalActions, SectionHeading } from './ui/index.js';
 
 /**
  * Stepped confirmation modal can show 1 or more prompts
@@ -82,24 +60,16 @@ const SteppedConfirmationModal = ({ steps, onCancel, onSubmit }) => {
       'Confirm';
 
   return (
-    <ModalBackground onClick={onCancel}>
-      <ModalWrapper>
-        <CardWrapper borderRadius="6px" boxShadow="0 0 5px 5px rgba(0, 0, 0, 0.1)" maxWidth="none">
-          <CardContentWrapper onClick={(e) => e.stopPropagation()}>
-            <CardBody align="center">
-              <FlexContainer alignItems="center" direction="column">
-                {step.title && <SectionHeadingText marginBottom="4px">{step.title}</SectionHeadingText>}
-                <DetailsText marginBottom="10px" overflow="visible"><SectionHeadingText>{step.text}</SectionHeadingText></DetailsText>
-                <FlexContainer justify="flex-end" width="100%">
-                  {step.preventNext == null && <Button secondary onClick={onBackOrCancel}>{stepIdx > 0 ? 'Back' : 'Cancel'}</Button>}
-                  <Button onClick={onNext} primary>{nextLabel}</Button>
-                </FlexContainer>
-              </FlexContainer>
-            </CardBody>
-          </CardContentWrapper>
-        </CardWrapper>
-      </ModalWrapper>
-    </ModalBackground>
+    <Modal onClose={onCancel}>
+      <div className="flex flex-col items-center pt-2 whitespace-nowrap">
+        {step.title && <SectionHeading>{step.title}</SectionHeading>}
+        <DetailsText className="overflow-visible mb-2.5"><SectionHeading>{step.text}</SectionHeading></DetailsText>
+        <ModalActions className="mt-0">
+          {step.preventNext == null && <ButtonTW variant="secondary" label={stepIdx > 0 ? 'Back' : 'Cancel'} onClick={onBackOrCancel} />}
+          <ButtonTW variant="primary" label={nextLabel} onClick={onNext} />
+        </ModalActions>
+      </div>
+    </Modal>
   )
 }
 

@@ -252,7 +252,6 @@ ball-is-lyfe/
 │   ├── context/            # React context for state management
 │   ├── hooks/              # Custom React hooks
 │   ├── pages/              # Page components
-│   ├── styled-components/  # Styled component definitions
 │   ├── util/               # Utility functions
 │   ├── config.js           # Frontend configuration
 │   ├── ApolloProvider.js   # Apollo GraphQL setup

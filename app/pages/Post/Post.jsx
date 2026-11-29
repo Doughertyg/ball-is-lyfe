@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import gql from 'graphql-tag';
 import { useQuery } from '@apollo/client';
-import styled from 'styled-components';
 
 import PostCard from '../../components/PostCard.jsx';
 import { AuthContext } from '../../context/auth';
@@ -28,10 +27,6 @@ const FETCH_POST_QUERY = gql`
   }
 `;
 
-const PostWrapper = styled.div`
-  margin-top: 20px;
-`;
-
 function Post(props) {
   const postId = props.match.params.postId;
   const { user } = useContext(AuthContext);
@@ -48,9 +43,9 @@ function Post(props) {
   } 
 
   return (
-    <PostWrapper>
+    <div className="mt-5">
       <PostCard navigateBackCallback={() => props.history.push('/')} post={data.getPost} />
-    </PostWrapper>
+    </div>
   );
 }
 

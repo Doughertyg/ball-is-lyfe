@@ -6,7 +6,6 @@ import gql from 'graphql-tag';
 import { useMutation, useQuery } from '@apollo/client';
 import Card from '../../components/Card.jsx';
 import dayjs from 'dayjs';
-import styled from 'styled-components';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import PlayerCard from '../../components/PlayerCard.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
@@ -169,7 +168,7 @@ const League = ({match}) => {
             key={idx}
             subTitle={start + ' - ' + end}
             title={season?.name}
-            margin="0 8px 0 0"
+            className="mr-2"
             onClick={() => {history.push(`/season/${season.id}`)}}
           />
         )
@@ -191,7 +190,7 @@ const League = ({match}) => {
             <PlayerCard
               email={player.email}
               key={player.id ?? idx}
-              margin="0 8px 8px 0"
+              className="mr-2 mb-2"
               name={player.name}
               picture={player.profilePicture}
               username={player.username}

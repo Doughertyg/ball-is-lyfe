@@ -1,12 +1,11 @@
 import React, {useState} from 'react';
-import { CardContentWrapper, CardWrapper } from '../styled-components/card';
-import { ButtonContainer, Divider } from '../styled-components/common';
-import { Button } from '../styled-components/interactive';
+import { ButtonTW } from './Button.jsx';
 import InputField from './InputField.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 
 import { FETCH_POSTS_QUERY } from '../../graphql/queries/graphql';
+import { Divider, Surface } from './ui/index.js';
 
 const CREATE_POST_MUTATION = gql`
   mutation createPost($body: String!) {
@@ -48,10 +47,10 @@ function PostForm() {
   })
 
   return (
-    <CardWrapper height="300px" marginTop="64px">
-      <CardContentWrapper width="400px">
+    <Surface className="h-[300px]">
+      <div className="bg-surface flex flex-col items-start w-card">
         <h2>New Post</h2>
-        <Divider marginBottom="10px" />
+        <Divider className="my-2.5" />
         <InputField
           errors={error?.message}
           height="200px"
@@ -64,11 +63,11 @@ function PostForm() {
           value={postText}
         />
         <Divider />
-        <ButtonContainer>
-          <Button onClick={createPost}>Post</Button>
-        </ButtonContainer>
-      </CardContentWrapper>
-    </CardWrapper>
+        <div className="py-3 px-2">
+          <ButtonTW variant="outline" label="Post" onClick={createPost} />
+        </div>
+      </div>
+    </Surface>
   )
 }
 

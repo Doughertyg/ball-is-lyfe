@@ -1,34 +1,20 @@
 import React from 'react';
-import styled from 'styled-components';
-import {
-  DetailsText,
-  FlexContainer,
-} from '../styled-components/common';
+import { cn, DetailsText } from './ui/index.js';
 
 const BANNER_TYPES = {
   INFO: 'info',
   ERROR: 'error'
 }
 
-const BANNER_TYPE_COLORS = {
-  ERROR: 'red',
-  INFO: 'dimgrey'
-}
+// Colors per banner type come from the design tokens. `color` /
+// `backgroundColor` props still accept any CSS color as an override.
+const BANNER_TYPE_CLASSES = {
+  [BANNER_TYPES.ERROR]: 'text-danger bg-danger-subtle',
+  [BANNER_TYPES.INFO]: 'text-muted bg-surface-muted',
+};
 
-const BANNER_TYPE_BACKGROUND_COLORS = {
-  ERROR: 'rgba(255, 0, 0, 0.1)',
-  INFO: 'rgba(239, 239, 239, 1)'
-}
-
-const Wrapper = styled.div`
-  background-color: ${props => props.backgroundColor ?? 'rgba(239, 239, 239, 1)'};
-  border-radius: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  color: ${props => props.color ?? 'black'};
-  margin-top: ${props => props.marginTop ?? '8px'};
-  margin-bottom: ${props => props.marginBottom ?? '0'};
-  padding: 12px;
-`;
+const MARGIN_TOP_CLASSES = { '0': 'mt-0', '8px': 'mt-2', '10px': 'mt-2.5' };
+const MARGIN_BOTTOM_CLASSES = { '0': 'mb-0', '8px': 'mb-2' };
 
 /**
  * Component that displays a banner message
@@ -38,29 +24,33 @@ const Wrapper = styled.div`
  * :            Banner message              :
  *  '--------------------------------------'
  */
-const BannerComponent = ({ backgroundColor: backgroundColorProp, color: colorProp, title, type, subtitle, marginBottom, marginTop }) => {
-  const backgroundColor = backgroundColorProp ? backgroundColorProp :
-    type === BANNER_TYPES.ERROR ? BANNER_TYPE_BACKGROUND_COLORS.ERROR :
-    type === BANNER_TYPES.INFO ? BANNER_TYPE_BACKGROUND_COLORS.INFO :
-    null;
-  const color = colorProp ? colorProp :
-    type === BANNER_TYPES.ERROR ? BANNER_TYPE_COLORS.ERROR :
-    type === BANNER_TYPES.INFO ? BANNER_TYPE_COLORS.INFO :
-    null;
-
+const BannerComponent = ({ backgroundColor, color, title, type, subtitle, marginBottom, marginTop }) => {
   return (
-    <Wrapper backgroundColor={backgroundColor} color={color} marginBottom={marginBottom} marginTop={marginTop}>
-      <FlexContainer justify="center" alignItems="center">
-        <FlexContainer direction="column" alignItems="center" justify="center">
+    <div
+      className={cn(
+        'rounded-lg border border-line p-3 bg-surface-muted text-black',
+        BANNER_TYPE_CLASSES[type],
+        MARGIN_TOP_CLASSES[marginTop ?? '8px'] ?? '',
+        MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'],
+      )}
+      style={{
+        // caller-supplied colors are arbitrary CSS values, so they stay inline
+        backgroundColor: backgroundColor ?? undefined,
+        color: color ?? undefined,
+        marginTop: MARGIN_TOP_CLASSES[marginTop ?? '8px'] == null ? marginTop : undefined,
+        marginBottom: MARGIN_BOTTOM_CLASSES[marginBottom ?? '0'] == null ? marginBottom : undefined,
+      }}>
+      <div className="flex justify-center overflow-auto items-center">
+        <div className="flex justify-center overflow-auto flex-col items-center">
           {title}
           {subtitle && (
-            <DetailsText overflow="hidden">
+            <DetailsText className="overflow-hidden">
               {subtitle}
             </DetailsText>
           )}
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+      </div>
+    </div>
   )
 }
 

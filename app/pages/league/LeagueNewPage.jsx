@@ -5,24 +5,10 @@ import useNewLeagueFormHook from '../../hooks/useNewLeagueFormHook';
 import {useHistory} from 'react-router';
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
-import {
-  BodyText,
-  CardText,
-  DetailsText,
-  Divider,
-  FlexContainer,
-  PageHeader,
-  SectionHeadingText,
-  ScrollableContainer
-} from '../../styled-components/common';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
-import styled from 'styled-components';
-
-const RowWrapper = styled.div`
-  padding: 8px;
-`;
+import { Divider, PageHeader, SectionHeading } from '../../components/ui/index.js';
 
 const CREATE_LEAGUE = gql`
   mutation createLeague(
@@ -138,30 +124,30 @@ export default function LeagueNewPage() {
   }
   
   return (
-    <FlexContainer direction="column" height="100%" justify="flex-start" margin="0 auto" maxWidth="800px" padding="0 12px" width="100%">
-      <PageHeader margin="20px auto">New League</PageHeader>
+    <div className="flex justify-start overflow-auto flex-col h-full max-w-page w-full my-0 mx-auto py-0 px-3">
+      <PageHeader className="mx-auto">New League</PageHeader>
       <Divider />
-      <FlexContainer direction="column" height="100%" justify="flex-start" padding="0 8px">
-        <SectionHeadingText margin="24px 0 8px 0">Name</SectionHeadingText>
+      <div className="flex justify-start overflow-auto flex-col h-full py-0 px-2">
+        <SectionHeading className="mt-6 mb-2 mx-0">Name</SectionHeading>
         <InputField errors={errors.name ?? null} onChange={setters.setName} width="100%" value={inputs.name} />
-        <SectionHeadingText margin="24px 0 8px 0">Description</SectionHeadingText>
+        <SectionHeading className="mt-6 mb-2 mx-0">Description</SectionHeading>
         <InputField errors={errors.description ?? null} onChange={setters.setDescription} width="100%" value={inputs.description} />
-        <SectionHeadingText margin="24px 0 8px 0">Sport</SectionHeadingText>
+        <SectionHeading className="mt-6 mb-2 mx-0">Sport</SectionHeading>
         <InputField errors={errors.sport ?? null} onChange={setters.setSport} width="100%" value={inputs.sport} />
-        <SectionHeadingText margin="24px 0 8px 0">Location</SectionHeadingText>
+        <SectionHeading className="mt-6 mb-2 mx-0">Location</SectionHeading>
         <InputField errors={errors.location ?? null} onChange={setters.setLocation} width="100%" value={inputs.location} />
-        <SectionHeadingText margin="24px 0 8px 0">Players</SectionHeadingText>
+        <SectionHeading className="mt-6 mb-2 mx-0">Players</SectionHeading>
         <AddPlayerSection
           isSubmitting={loading}
           onClose={() => setPlayers({})}
           onSelectPlayer={onSelectPlayer}
           selectedPlayers={players}/>
-        <Divider marginTop="32px" width="100%" />
-        <FlexContainer shrink="0" marginTop="32px">
-          <Button label="Cancel" marginTop="4px" onClick={() => {history.goBack()}} />
-          <Button label="Create League" marginTop="4px" onClick={onSubmit} />
-        </FlexContainer>
-      </FlexContainer>
-    </FlexContainer>
+        <Divider className="mt-8" />
+        <div className="flex justify-center overflow-auto shrink-0 mt-8 gap-2">
+          <ButtonTW variant="outline" label="Cancel" onClick={() => {history.goBack()}} />
+          <ButtonTW variant="outline" label="Create League" onClick={onSubmit} />
+        </div>
+      </div>
+    </div>
   )
 }

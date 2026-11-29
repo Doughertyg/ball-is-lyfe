@@ -59,6 +59,17 @@ module.exports = (env, argv) => {
           },
         },
         {
+          // clsx / tailwind-merge ship modern (ES2020+) .mjs bundles that
+          // webpack 4's parser can't read, so transpile just those two.
+          test: /\.m?js$/,
+          include: /node_modules[\\/](clsx|tailwind-merge)[\\/]/,
+          type: "javascript/auto",
+          use: {
+            loader: "babel-loader",
+            options: { presets: ["@babel/preset-env"] },
+          },
+        },
+        {
           test: /\.s[ac]ss$/i,
           use: ["style-loader", "css-loader", "resolve-url-loader", "sass-loader"],
         },
