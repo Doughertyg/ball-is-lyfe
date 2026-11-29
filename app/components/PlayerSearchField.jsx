@@ -4,6 +4,7 @@ import gql from 'graphql-tag';
 import InputField from './InputField.jsx';
 import Icon from './Icon.jsx';
 import LoadingSpinnerSpin from './LoadingSpinnerSpin.jsx';
+import { Avatar, BodyText, DetailsText, Divider } from './ui/index.js';
 
 const FETCH_LEAGUE_PLAYERS_QUERY = gql`
   query($leagueID: ID, $seasonID: ID) {
@@ -114,17 +115,17 @@ export default function PlayerSearchField({
             {results?.map((player, idx) => {
               return (
                 <div key={idx} onClick={() => onRowClick(player)}>
-                  {idx !== 0 && <div className="w-full h-0 border-t border-black/10 my-[10px]" />}
+                  {idx !== 0 && <Divider className="my-[10px]" />}
                   <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
-                      <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
+                      <Avatar src={player.profilePicture} />
                     )}
-                    <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+                    <BodyText className="w-fit">
                       {player.name ?? player.username}
-                    </div>
-                    <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1">
+                    </BodyText>
+                    <DetailsText className="grow my-0 mr-0 ml-1">
                       {player.email}
-                    </div>
+                    </DetailsText>
                     {selected[player.id] ? (
                       <Icon icon="checkFilled" />
                     ) :
@@ -143,7 +144,7 @@ export default function PlayerSearchField({
         <div className="relative z-[1000]">
           <div className="rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white z-[1000] absolute w-full">
             <div className="p-[10px] box-border">
-              <div className="text-xs font-light text-[#696969] overflow-auto">No players to add.</div>
+              <DetailsText>No players to add.</DetailsText>
             </div> 
           </div>
         </div>

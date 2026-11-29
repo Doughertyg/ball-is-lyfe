@@ -17,6 +17,7 @@ import CommonPageLayout from '../../components/layout/CommonPageLayout.jsx';
 import { FETCH_USER_LEAGUES_QUERY } from '../../../graphql/queries/leagueQueries.js';
 import { FETCH_USER_SEASONS_QUERY } from '../../../graphql/queries/seasonQueries.js';
 import { FETCH_USER_TEAMS_QUERY } from '../../../graphql/queries/teamQueries.js';
+import { Avatar, BodyText, DetailsText } from '../../components/ui/index.js';
 dayjs.extend(isBetween);
 
 /**
@@ -107,14 +108,14 @@ function Home(props) {
   const getLeagueResultsComponent = (league) => (
     <>
       {league.profilePicture && (
-        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={league.profilePicture} />
+        <Avatar src={league.profilePicture} />
       )}
-      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+      <BodyText className="w-fit">
         {league.name}
-      </div>
-      <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1 cursor-pointer hover:text-[#008080]" onClick={() => onClickLeagueEntry(league)}>
+      </BodyText>
+      <DetailsText className="grow my-0 mr-0 ml-1" onClick={() => onClickLeagueEntry(league)}>
         {`${league.location} - ${league.sport}`}
-      </div>
+      </DetailsText>
     </>
   );
 
@@ -153,7 +154,7 @@ function Home(props) {
         )
       }) : (
         <div className="flex justify-start overflow-auto w-[800px]">
-          <div className="text-xs font-light text-[#696969] overflow-auto">No active seasons</div>
+          <DetailsText>No active seasons</DetailsText>
         </div>
       )
     )
@@ -179,7 +180,7 @@ function Home(props) {
           )
         }) : (
           <div className="flex justify-start overflow-auto w-[800px]">
-            <div className="text-xs font-light text-[#696969] overflow-auto">No Leagues</div>
+            <DetailsText>No Leagues</DetailsText>
           </div>
         )
     )
@@ -208,7 +209,7 @@ function Home(props) {
         )
       }) :
       <div className="flex justify-start overflow-auto w-[800px]">
-        <div className="text-xs font-light text-[#696969] overflow-auto">No past seasons</div>
+        <DetailsText>No past seasons</DetailsText>
       </div>
   )
 
@@ -235,7 +236,7 @@ function Home(props) {
         )
       }) :
       <div className="flex justify-start overflow-auto w-[800px]">
-        <div className="text-xs font-light text-[#696969] overflow-auto">No upcoming seasons</div>
+        <DetailsText>No upcoming seasons</DetailsText>
       </div>
   )
 
@@ -253,7 +254,7 @@ function Home(props) {
           )
         }) :
         <div className="flex justify-start overflow-auto w-[800px]">
-          <div className="text-xs font-light text-[#696969] overflow-auto">No teams</div>
+          <DetailsText>No teams</DetailsText>
         </div>
   )
 

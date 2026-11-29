@@ -8,6 +8,7 @@ import CompactPlayerCard from './CompactPlayerCard.jsx';
 import { AuthContext } from '../context/auth';
 import Button from './Button.jsx';
 import BannerComponent from './BannerComponent.jsx';
+import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const PLAYER_CAPTAIN_QUERY = gql`
   query($seasonID: ID!, $userID: ID!) {
@@ -214,12 +215,12 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
   return (
     <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
-        <h1 className="font-semibold text-2xl m-0">{isEditing ? 'Edit Team' : 'Create team'}</h1>
-        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
-        <div className="text-base font-semibold my-2 mx-0">Name</div>
+        <PageHeader className="m-0">{isEditing ? 'Edit Team' : 'Create team'}</PageHeader>
+        <Divider />
+        <SectionHeading className="my-2 mx-0">Name</SectionHeading>
         <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={isSubmitting || isEditingTeam} name="name" onChange={(input) => setName(input)} placeholder="Create sick team name..." width="100%" value={name} />
-        <div className="text-base font-semibold my-2 mx-0">Captain</div>
-        <div className="text-xs font-light text-[#696969] overflow-auto mb-1">Please select a captain (they will also be added as a player) </div>
+        <SectionHeading className="my-2 mx-0">Captain</SectionHeading>
+        <DetailsText className="mb-1">Please select a captain (they will also be added as a player) </DetailsText>
         {captain == null && <SearchField filterResults={filterCaptainResults} label="Select a captain..." loading={loading || isSubmitting || isEditingTeam} onClick={(player) => setCaptain(player)} source={data?.getCaptains ?? []} />}
         {captain != null && (
           <CompactPlayerCard
@@ -229,7 +230,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
             subLabel={captain.email}
           />
         )}
-        <div className="text-base font-semibold my-2 mx-0">Players</div>
+        <SectionHeading className="my-2 mx-0">Players</SectionHeading>
         <SearchField filterResults={filterPlayerResults} label="Search players..." loading={loading || isSubmitting || isEditingTeam} onClick={addRemovePlayers} selected={players} source={data?.getSeasonByID?.season?.players ?? []} />
         <div className="flex content-center justify-start overflow-auto flex-wrap">
           {Object.values(players).map((player, idx) => (

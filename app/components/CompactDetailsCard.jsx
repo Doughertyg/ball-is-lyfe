@@ -1,5 +1,6 @@
 import React from 'react';
 import Icon from './Icon.jsx';
+import { Avatar, DetailsText, SectionHeading, Surface } from './ui/index.js';
 
 /**
  * Component for showing a compact display card of details
@@ -21,24 +22,24 @@ const CompactDetailsCard = ({
   title,
 }) => {
   return (
-    <div className={`max-w-[400px] ${isDisabled ? 'bg-[lightgrey]' : 'bg-white'} border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0`}>
+    <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" isDisabled={isDisabled}>
       <div className="flex justify-between overflow-auto items-center">
         {picture && (
-          <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={picture} />
+          <Avatar src={picture} />
         )}
         <div className="flex justify-center overflow-auto flex-col">
-          <div className="text-xs font-light text-[#696969] overflow-hidden">
-            <div className="text-base font-semibold mt-0 mb-1 mx-0">
+          <DetailsText className="overflow-hidden">
+            <SectionHeading className="mt-0 mb-1 mx-0">
               {title}
-            </div>
-          </div>
-          <div className="text-xs font-light text-[#696969] overflow-hidden">{subTitle}</div>
+            </SectionHeading>
+          </DetailsText>
+          <DetailsText className="overflow-hidden">{subTitle}</DetailsText>
           {details?.length > 0 && (
             <div className="flex justify-start overflow-hidden">
               <ul className="ml-[1em] mt-1 list-[circle]">
                 {details?.map((detail, idx) => {
                   return (
-                    <li key={idx}><div className="text-xs font-light text-[#696969] overflow-hidden" key={idx}>{detail}</div></li>
+                    <li key={idx}><DetailsText className="overflow-hidden" key={idx}>{detail}</DetailsText></li>
                   )
                 })}
               </ul>
@@ -48,7 +49,7 @@ const CompactDetailsCard = ({
         {onClose && !isDisabled && <Icon icon="close" margin="4px 4px 4px 32px" onClick={onClose} />}
         {onEdit && <Icon fill="dimgrey" icon="edit" margin="4px 4px 4px 32px" onClick={onEdit} />}
       </div>
-    </div>
+    </Surface>
   )
 }
 

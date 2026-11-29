@@ -3,6 +3,7 @@ import InputField from './InputField.jsx';
 import Button from './Button.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
+import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 
 const CREATE_STAT_METRIC_MUTATION = gql`
@@ -65,15 +66,15 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
   return (
     <div className={`rounded-lg border border-[rgb(105,105,105)] bg-[rgba(139,139,139,0.2)] p-5 w-full ${className ?? ''}`}>
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
-      <h1 className="font-semibold text-2xl m-0">Create Stat Metric</h1>
-      <div className="text-xs font-light text-[#696969] overflow-hidden py-1 px-0">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</div>
-      <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
-      <div className="text-base font-semibold mt-5 mb-2 mx-0">Name</div>
+      <PageHeader className="m-0">Create Stat Metric</PageHeader>
+      <DetailsText className="overflow-hidden py-1 px-0">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</DetailsText>
+      <Divider />
+      <SectionHeading className="mt-5 mb-2 mx-0">Name</SectionHeading>
       <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={isSubmitting} name="name" onChange={(input) => setName(input)} placeholder="Stat Metric name..." width="100%" value={name} />
-      <div className="text-base font-semibold mt-5 mb-2 mx-0">Abbreviation</div>
-      <div className="text-xs font-light text-[#696969] overflow-hidden py-1 px-0">The abbreviation will be used to identify the stat metric in search, stat operation previews, and in the live stats mode.</div>
+      <SectionHeading className="mt-5 mb-2 mx-0">Abbreviation</SectionHeading>
+      <DetailsText className="overflow-hidden py-1 px-0">The abbreviation will be used to identify the stat metric in search, stat operation previews, and in the live stats mode.</DetailsText>
       <InputField errors={abbreviation === "" ? 'Abbreviation cannot be blank.' : null} loading={isSubmitting} maxLength={5} minLength={1} name="abbreviation" onChange={(input) => setAbbreviation(input)} placeholder="Stat Metric abbreviation..." width="100%" value={abbreviation} />
-      <div className="text-base font-semibold mt-5 mb-2 mx-0">Value</div>
+      <SectionHeading className="mt-5 mb-2 mx-0">Value</SectionHeading>
       <InputField errors={value === "" ? 'Value cannot be blank.' : null} loading={isSubmitting} name="value" onChange={(input) => setValue(input)} placeholder="Stat Metric value..." type="number" width="100%" value={value} />
       <div className="flex justify-center overflow-auto mt-5">
         <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />

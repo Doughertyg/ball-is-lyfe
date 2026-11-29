@@ -1,4 +1,5 @@
 import React from 'react';
+import { DetailsText } from './ui/index.js';
 
 const BANNER_TYPES = {
   INFO: 'info',
@@ -56,9 +57,9 @@ const BannerComponent = ({ backgroundColor: backgroundColorProp, color: colorPro
         <div className="flex justify-center overflow-auto flex-col items-center">
           {title}
           {subtitle && (
-            <div className="text-xs font-light text-[#696969] overflow-hidden">
+            <DetailsText className="overflow-hidden">
               {subtitle}
-            </div>
+            </DetailsText>
           )}
         </div>
       </div>

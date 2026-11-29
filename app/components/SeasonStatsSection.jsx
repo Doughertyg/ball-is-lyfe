@@ -9,6 +9,7 @@ import CreateOperationComponent from './CreateOperationComponent.jsx';
 import CreateSimpleStatComponent from './CreateSimpleStatComponent.jsx';
 import CreateStatComponent from './CreateStatComponent.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
+import { Divider, SectionHeading } from './ui/index.js';
 
 const STAT_TYPES = {
   SIMPLE_STAT:
@@ -106,7 +107,7 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
   return (
     <>
       {isAdmin && (<div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-        <div className="text-base font-semibold my-5 mr-3 ml-0">Stats</div>
+        <SectionHeading className="my-5 mr-3 ml-0">Stats</SectionHeading>
         {seasonID && (
           <CollapsibleSearchField
             filterResults={filterStatsResults}
@@ -135,7 +136,7 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
       </div>
       {Object.keys(statsToAdd).length > 0 && (
         <>
-          <div className="text-base font-semibold my-5 mr-3 ml-0">Stats to add</div>
+          <SectionHeading className="my-5 mr-3 ml-0">Stats to add</SectionHeading>
           <div className="flex content-center justify-start overflow-auto flex-wrap">
             {Object.values(statsToAdd).map((stat, idx) => (
               <CompactDetailsCard
@@ -150,15 +151,15 @@ const SeasonStatsSection = ({ seasonID, isAdmin }) => {
               />
             ))}
           </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <Divider />
       </>)}
       {stats && stats.length > 0 && (
         <>
-          <div className="text-base font-semibold mt-5 mb-3 mr-3 ml-0">Stat Leaders</div>
+          <SectionHeading className="mt-5 mb-3 mr-3 ml-0">Stat Leaders</SectionHeading>
           <div className="flex content-center justify-start overflow-auto flex-wrap">
           {stats.map((stat, idx) => (
             <div className="flex justify-center overflow-auto flex-col pt-4 pb-0 pr-4 pl-0" key={idx}>
-              <div className="text-base font-semibold mt-0 mb-2 mx-0">{stat?.name ?? 'Stat name missing'}</div>
+              <SectionHeading className="mt-0 mb-2 mx-0">{stat?.name ?? 'Stat name missing'}</SectionHeading>
               <CompactDetailsCard
                 details={/* other stat leaders. query on stat or stat records */ ['Shez - 43%', 'Mikey - 42%', 'Tim - 40%']}
                 picture={/* stat leader picture url */null}

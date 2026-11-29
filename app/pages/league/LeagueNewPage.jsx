@@ -8,6 +8,7 @@ import gql from 'graphql-tag';
 import Button from '../../components/Button.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
+import { Divider, PageHeader, SectionHeading } from '../../components/ui/index.js';
 
 const CREATE_LEAGUE = gql`
   mutation createLeague(
@@ -124,24 +125,24 @@ export default function LeagueNewPage() {
   
   return (
     <div className="flex justify-start overflow-auto flex-col h-full max-w-[800px] w-full my-0 mx-auto py-0 px-3">
-      <h1 className="font-semibold text-2xl my-5 mx-auto">New League</h1>
-      <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+      <PageHeader className="mx-auto">New League</PageHeader>
+      <Divider />
       <div className="flex justify-start overflow-auto flex-col h-full py-0 px-2">
-        <div className="text-base font-semibold mt-6 mb-2 mx-0">Name</div>
+        <SectionHeading className="mt-6 mb-2 mx-0">Name</SectionHeading>
         <InputField errors={errors.name ?? null} onChange={setters.setName} width="100%" value={inputs.name} />
-        <div className="text-base font-semibold mt-6 mb-2 mx-0">Description</div>
+        <SectionHeading className="mt-6 mb-2 mx-0">Description</SectionHeading>
         <InputField errors={errors.description ?? null} onChange={setters.setDescription} width="100%" value={inputs.description} />
-        <div className="text-base font-semibold mt-6 mb-2 mx-0">Sport</div>
+        <SectionHeading className="mt-6 mb-2 mx-0">Sport</SectionHeading>
         <InputField errors={errors.sport ?? null} onChange={setters.setSport} width="100%" value={inputs.sport} />
-        <div className="text-base font-semibold mt-6 mb-2 mx-0">Location</div>
+        <SectionHeading className="mt-6 mb-2 mx-0">Location</SectionHeading>
         <InputField errors={errors.location ?? null} onChange={setters.setLocation} width="100%" value={inputs.location} />
-        <div className="text-base font-semibold mt-6 mb-2 mx-0">Players</div>
+        <SectionHeading className="mt-6 mb-2 mx-0">Players</SectionHeading>
         <AddPlayerSection
           isSubmitting={loading}
           onClose={() => setPlayers({})}
           onSelectPlayer={onSelectPlayer}
           selectedPlayers={players}/>
-        <div className="w-full h-0 border-t border-black/10 mt-8" />
+        <Divider className="mt-8" />
         <div className="flex justify-center overflow-auto shrink-0 mt-8">
           <Button label="Cancel" marginTop="4px" onClick={() => {history.goBack()}} />
           <Button label="Create League" marginTop="4px" onClick={onSubmit} />

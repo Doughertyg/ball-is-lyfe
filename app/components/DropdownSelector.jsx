@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import Icon from './Icon.jsx';
+import { Avatar, BodyText, DetailsText, Divider } from './ui/index.js';
 
 /**
  * Dropdown selector component 
@@ -33,7 +34,7 @@ const DropdownSelector = ({
   return (
     <div className="flex justify-center overflow-visible flex-col grow">
       <div className="bg-white rounded-lg box-border border border-black/10 h-auto w-full max-w-[400px] leading-5 p-3" onClick={() => setResultsOpen(true)}>
-        {value != null ? value : <div className="text-xs font-light text-[#696969] overflow-auto">Select...</div>}
+        {value != null ? value : <DetailsText>Select...</DetailsText>}
       </div>
       {options?.length > 0 && resultsOpen && (
         <div className="relative z-[1000]">
@@ -43,19 +44,19 @@ const DropdownSelector = ({
             {options?.map((entry, idx) => {
               return (
                 <div className="cursor-pointer hover:stroke-white hover:fill-black" key={idx} onClick={() => onEntryClick(entry)}> 
-                  {idx !== 0 && <div className="w-full h-0 border-t border-black/10 my-[10px]" />}
+                  {idx !== 0 && <Divider className="my-[10px]" />}
                   <div className="flex justify-between overflow-auto items-center">
                     {getCustomEntryComponent ? getCustomEntryComponent(entry, idx) : (
                       <>
                         {entry?.profilePicture && (
-                          <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={entry.profilePicture} />
+                          <Avatar src={entry.profilePicture} />
                         )}
-                        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+                        <BodyText className="w-fit">
                           {entry?.name ?? 'Name missing'}
-                        </div>
-                        <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1">
+                        </BodyText>
+                        <DetailsText className="grow my-0 mr-0 ml-1">
                           {entry.description}
-                        </div>
+                        </DetailsText>
                       </>)}
                     {selected != null && (selected[entry.value ?? entry.id] ? (
                       <Icon icon="checkFilled" />

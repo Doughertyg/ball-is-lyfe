@@ -19,6 +19,7 @@ import SeasonStatsSection from '../../components/SeasonStatsSection.jsx';
 import BadgeComponent from '../../components/BadgeComponent.jsx';
 import SteppedConfirmationModal from '../../components/SteppedConfirmationModal.jsx';
 import ConfigureGamesComponent from '../../components/ConfigureGamesComponent.jsx';
+import { Avatar, BodyText, DetailsText, Divider, PageHeader, SectionHeading, Surface } from '../../components/ui/index.js';
 
 const SEASON_STATUS_LABELS = {
   CONFIGURATION: 'Configuration',
@@ -426,16 +427,16 @@ const SeasonConfigurationPage = ({match}) => {
   const getTeamResultsComponent = (team) => (
     <div className="flex justify-between overflow-auto items-center w-full">
       {team.profilePicture && (
-        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={team.profilePicture} />
+        <Avatar src={team.profilePicture} />
       )}
       <div className="flex justify-center overflow-auto flex-col">
-        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+        <BodyText className="w-fit">
           {team.name}
-        </div>
+        </BodyText>
         {team?.seasonPlayers?.map((player, idx) => (
-          <div className="text-xs font-light text-[#696969] overflow-auto grow my-0 mr-0 ml-1" key={idx}>
+          <DetailsText className="grow my-0 mr-0 ml-1" key={idx}>
             {player.name ?? player.username ?? player.email}
-          </div>)
+          </DetailsText>)
         )}
       </div>
       {teamsToAdd[team.id] ? (
@@ -568,28 +569,28 @@ const SeasonConfigurationPage = ({match}) => {
           <div className="flex justify-between overflow-auto">
             <div className="flex justify-center overflow-auto flex-col w-full">
               <div className="flex justify-between overflow-auto items-center w-full">
-                <h1 className="font-semibold text-2xl mt-5 mb-2 mx-0">
+                <PageHeader className="mt-5 mb-2 mx-0">
                   {seasonData?.getSeasonByID?.season?.name ?? 'Season name missing'}
-                </h1>
+                </PageHeader>
                 <BadgeComponent label={SEASON_STATUS_LABELS[seasonData?.getSeasonByID?.season?.status]} status="DRAFT" />
               </div>
-              <div className="text-xs font-light text-[#696969] overflow-auto pt-0 pb-1 px-0">
-                <div className="text-base font-semibold m-0">{seasonData?.getSeasonByID?.season?.league?.name ?? 'League missing'}</div>
-              </div>
+              <DetailsText className="pt-0 pb-1 px-0">
+                <SectionHeading>{seasonData?.getSeasonByID?.season?.league?.name ?? 'League missing'}</SectionHeading>
+              </DetailsText>
               <div className="flex justify-start overflow-auto items-center">
-                <div className="text-xs font-light text-[#696969] overflow-hidden">{
+                <DetailsText className="overflow-hidden">{
                   (dayjs(seasonData?.getSeasonByID?.season?.seasonStart).format('MMM YYYY') ?? 'Season start missing') + ' - ' + (dayjs(seasonData?.getSeasonByID?.season?.seasonEnd).format('MMM YYYY') ?? 'season end missing')
-                }</div>
+                }</DetailsText>
               </div>
             </div>
           </div>
           <br />
-          <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full">
+          <BodyText>
             {seasonData?.getSeasonByID?.season?.description}
-          </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[10px] mb-3" />
+          </BodyText>
+          <Divider className="mb-3" />
           <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-            <div className="text-base font-semibold my-5 mr-3 ml-0">Players</div>
+            <SectionHeading className="my-5 mr-3 ml-0">Players</SectionHeading>
             {isLeagueAdmin && leagueID && (
               <AddPlayerSection
                 isCollapsible
@@ -617,14 +618,14 @@ const SeasonConfigurationPage = ({match}) => {
               )
             }) : (
               <div className="flex justify-start overflow-auto w-[800px]">
-                <div className="text-xs font-light text-[#696969] overflow-auto">No players in season</div>
+                <DetailsText>No players in season</DetailsText>
               </div>
             )
           }
           </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <Divider />
           <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-            <div className="text-base font-semibold my-5 mr-3 ml-0">Captains</div>
+            <SectionHeading className="my-5 mr-3 ml-0">Captains</SectionHeading>
             {isLeagueAdmin && leagueID && (
               <CollapsibleSearchField
                 filterResults={filterCaptainResults}
@@ -637,26 +638,26 @@ const SeasonConfigurationPage = ({match}) => {
           </div>
           <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
             {Object.values(captainsToAdd).map((player, idx) => (
-                <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={`captains-${player.id}-${idx}`}>
+                <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={`captains-${player.id}-${idx}`}>
                   <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
-                      <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
+                      <Avatar src={player.profilePicture} />
                     )}
                     <div className="flex justify-center overflow-auto flex-col">
-                      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full mb-1">
+                      <BodyText className="mb-1">
                         {player.name ?? player.username}
-                      </div>
-                      <div className="text-xs font-light text-[#696969] overflow-auto">{player.email}</div>
+                      </BodyText>
+                      <DetailsText>{player.email}</DetailsText>
                     </div>
                     <Icon icon="close" onClick={() => onSelectCaptains(player)} />
                   </div>
-                </div>
+                </Surface>
             ))}
           </div>
           {Object.keys(captainsToAdd).length > 0 && (
             <div className="flex justify-center overflow-auto items-center flex-col mt-2">
               {addCaptainsError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={addCaptainsError} />}
-              <div className="text-xs font-light text-[#696969] overflow-auto">Adding a captain that has not already been added as a player will add them as a player.</div>
+              <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
               <div className="flex justify-center overflow-auto w-full my-3">
                 <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
                 <Button isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
@@ -677,14 +678,14 @@ const SeasonConfigurationPage = ({match}) => {
                 )
               }) : (
                 <div className="flex justify-start overflow-auto w-[800px]">
-                  <div className="text-xs font-light text-[#696969] overflow-auto">No captains assigned</div>
+                  <DetailsText>No captains assigned</DetailsText>
                 </div>
               )
             }
           </div>
-          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+          <Divider className="my-[10px]" />
           <div className="flex justify-start overflow-visible items-center">
-            <div className="text-base font-semibold my-5 mr-3 ml-0">Teams</div>
+            <SectionHeading className="my-5 mr-3 ml-0">Teams</SectionHeading>
             {(isLeagueAdmin || isCaptain) && <CollapsibleSearchField
               filterResults={filterTeamSearchResults}
               getResultComponent={getTeamResultsComponent}
@@ -716,7 +717,7 @@ const SeasonConfigurationPage = ({match}) => {
                 ))}
               </div>
               <div className="flex justify-center overflow-auto items-center flex-col mt-2">
-                <div className="text-xs font-light text-[#696969] overflow-auto">A team added to this season will only include players already in the season.</div>
+                <DetailsText>A team added to this season will only include players already in the season.</DetailsText>
                 <div className="flex justify-center overflow-auto w-full mt-3">
                   <Button isDisabled={isAddingTeamsToSeason} label="Cancel" onClick={() => setTeamsToAdd({})} />
                   <Button isLoading={isAddingTeamsToSeason} label="Add teams to season" onClick={() => addTeamsToSeason()} />
@@ -760,9 +761,9 @@ const SeasonConfigurationPage = ({match}) => {
               })
             )}
           </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <Divider />
           <div className="flex justify-start overflow-auto items-center">
-            <div className="text-base font-semibold my-5 mr-3 ml-0">Games</div>
+            <SectionHeading className="my-5 mr-3 ml-0">Games</SectionHeading>
             {isLeagueAdmin && <Icon borderRadius="50%" icon="plus" onClick={() => setAddGamesExpanded(!addGamesExpanded)} />}
           </div>
           {addGamesExpanded && (
@@ -790,25 +791,25 @@ const SeasonConfigurationPage = ({match}) => {
                 )
             }) : (
             <div className="flex justify-start overflow-auto w-[800px]">
-              <div className="text-xs font-light text-[#696969] overflow-auto">No games added to season</div>
+              <DetailsText>No games added to season</DetailsText>
             </div>
             )}
           </div>
-          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+          <Divider className="my-[10px]" />
           <ConfigureGamesComponent
             configuration={gameConfiguration}
             onCompleted={(res) => setGameConfiguration(res?.gameConfiguration)}
             seasonID={seasonID}
             isLeagueAdmin={isLeagueAdmin}/>
-          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+          <Divider className="my-[10px]" />
           <SeasonStatsSection isAdmin={isLeagueAdmin} onCreateStat={onCreateStat} seasonID={seasonID} />
-          <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+          <Divider />
           {isLeagueAdmin && <><BannerComponent color="dimgrey" marginTop="10px" title="Confirming the season will move it from the Configuration status to Confirmed. Only a confirmed season can be launched and become active." />
           {confirmMutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={confirmMutationError} />}
           <div className="flex justify-end overflow-auto mt-2">
             <Button isDisabled={isConfirmingSeason} label="Confirm season" margin="4px" marginTop="4px" onClick={onSubmitConfirmSeason} />
           </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[10px]" /></>}
+          <Divider /></>}
         </>
       )}
       {validationErrors.length > 0 ? (

@@ -5,6 +5,7 @@ import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 
 import { FETCH_POSTS_QUERY } from '../../graphql/queries/graphql';
+import { Divider, Surface } from './ui/index.js';
 
 const CREATE_POST_MUTATION = gql`
   mutation createPost($body: String!) {
@@ -46,10 +47,10 @@ function PostForm() {
   })
 
   return (
-    <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 m-0 h-[300px]">
+    <Surface className="h-[300px]">
       <div className="bg-white flex flex-col items-start w-[400px]">
         <h2>New Post</h2>
-        <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+        <Divider className="my-[10px]" />
         <InputField
           errors={error?.message}
           height="200px"
@@ -61,12 +62,12 @@ function PostForm() {
           width="400px"
           value={postText}
         />
-        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+        <Divider />
         <div className="text-black no-underline py-3 px-2">
           <button {...getLegacyButtonClasses({})} onClick={createPost}>Post</button>
         </div>
       </div>
-    </div>
+    </Surface>
   )
 }
 

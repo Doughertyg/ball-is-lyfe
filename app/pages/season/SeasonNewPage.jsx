@@ -10,6 +10,7 @@ import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import useNewSeasonFormHook from '../../hooks/useNewSeasonFormHook';
 import SearchField from '../../components/SearchField.jsx';
+import { Avatar, BodyText, DetailsText, Divider, PageHeader, SectionHeading, Surface } from '../../components/ui/index.js';
 
 const CREATE_SEASON = gql`
   mutation createSeason(
@@ -140,47 +141,47 @@ const SeasonNewPage = ({ match }) => {
 
   return (
       <div className="flex justify-start overflow-auto flex-col h-full max-w-[800px] w-full my-0 mx-auto py-0 px-3">
-        <h1 className="font-semibold text-2xl my-5 mx-auto">New Season</h1>
-        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+        <PageHeader className="mx-auto">New Season</PageHeader>
+        <Divider />
         <div className="overflow-scroll rounded-none border-0 h-full max-h-none">
           <div className="flex justify-start overflow-auto flex-col h-full w-full py-0 px-2">
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">Name</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">Name</SectionHeading>
             <InputField errors={errors.name ?? null} name="name" onChange={setters.setName} width="100%" value={inputs.name} />
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">Description</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">Description</SectionHeading>
             <InputField errors={errors.description ?? null} name="description" onChange={setters.setDescription} width="100%" value={inputs.description} />
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">Start date</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">Start date</SectionHeading>
             <InputField errors={errors.start ?? null} onChange={setters.setStart} width="100%" value={inputs.sport} type="date" />
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">End date</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">End date</SectionHeading>
             <InputField errors={errors.end ?? null} onChange={setters.setEnd} width="100%" value={inputs.location} type="date" />
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">Players</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">Players</SectionHeading>
             <AddPlayerSection
               isSubmitting={isSubmitting}
               leagueID={leagueID}
               onClose={() => setPlayers({})}
               onSelectPlayer={onSelectPlayer}
               selectedPlayers={players}/>
-            <div className="text-base font-semibold mt-6 mb-2 mx-0">Captains</div>
-            <div className="text-xs font-light text-[#696969] overflow-auto">Select players to be team captains</div>
+            <SectionHeading className="mt-6 mb-2 mx-0">Captains</SectionHeading>
+            <DetailsText>Select players to be team captains</DetailsText>
             <SearchField filterResults={filterCaptainResults} label="Select a captain..." onClick={onSelectCaptains} selected={captains} source={Object.values(players) ?? []} />
             <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
               {Object.values(captains).map((player, idx) => (
-                  <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
+                  <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
                     <div className="flex justify-between overflow-auto items-center">
                       {player.profilePicture && (
-                        <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
+                        <Avatar src={player.profilePicture} />
                       )}
                       <div className="flex justify-center overflow-auto flex-col">
-                        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full mb-1">
+                        <BodyText className="mb-1">
                           {player.name ?? player.username}
-                        </div>
-                        <div className="text-xs font-light text-[#696969] overflow-auto">{player.email}</div>
+                        </BodyText>
+                        <DetailsText>{player.email}</DetailsText>
                       </div>
                       <Icon icon="close" onClick={() => onSelectCaptains(player)} />
                     </div>
-                  </div>
+                  </Surface>
               ))}
             </div>
-            <div className="w-full h-0 border-t border-black/10 mt-8" />
+            <Divider className="mt-8" />
             <div className="flex justify-center overflow-auto shrink-0 mt-8">
               <Button isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
               <Button isDisabled={isSubmitting} isLoading={isSubmitting}  label="Create season" onClick={onSubmit} />

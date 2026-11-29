@@ -5,6 +5,7 @@ import Button from './Button.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import InputField from './InputField.jsx';
 import SearchField from './SearchField.jsx';
+import { Avatar, BodyText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const ADD_GAMES_TO_SEASON_MUTATION = gql`
   mutation addGamesToSeason(
@@ -90,11 +91,11 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
     return (
       <>
         {teamInstance?.team?.profilePicture && (
-          <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={teamInstance?.team?.profilePicture} />
+          <Avatar src={teamInstance?.team?.profilePicture} />
         )}
-        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+        <BodyText className="w-fit">
           {teamInstance?.team?.name ?? 'Name missing'}
-        </div>
+        </BodyText>
       </>
     )
   }
@@ -102,11 +103,11 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
   return (
     <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
       <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
-        <h1 className="font-semibold text-2xl m-0">Add game</h1>
-        <div className="w-full h-0 border-t border-black/10 mt-[10px]" />
+        <PageHeader className="m-0">Add game</PageHeader>
+        <Divider />
         <div className="flex justify-center overflow-visible items-end">
           <div className="flex justify-center overflow-x-clip overflow-y-visible flex-col">
-            <div className="text-base font-semibold my-2 mx-0">Home Team</div>
+            <SectionHeading className="my-2 mx-0">Home Team</SectionHeading>
             <SearchField
               filterResults={filterTeamResults}
               getResultComponent={getTeamResultsComponent}
@@ -116,9 +117,9 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
               source={homeTeamSource}
             />
           </div>
-          <div className="text-base font-semibold my-2 mx-6">Vs.</div>
+          <SectionHeading className="my-2 mx-6">Vs.</SectionHeading>
           <div className="flex justify-center overflow-x-clip overflow-y-visible flex-col">
-            <div className="text-base font-semibold my-2 mx-0">Away Team</div>
+            <SectionHeading className="my-2 mx-0">Away Team</SectionHeading>
             <SearchField
               filterResults={filterTeamResults}
               getResultComponent={getTeamResultsComponent}
@@ -142,7 +143,7 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
           )}
         </div>
         <div className="flex justify-center overflow-auto items-center mt-5">
-          <div className="text-base font-semibold my-2 mr-3 ml-0">At</div>
+          <SectionHeading className="my-2 mr-3 ml-0">At</SectionHeading>
           <InputField
             onChange={setDate}
             loading={isSubmitting}

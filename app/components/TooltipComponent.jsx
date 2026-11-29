@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import { DetailsText } from './ui/index.js';
 
 /**
  * Tool tip component that shows a modal with the tooltip text
@@ -25,7 +26,7 @@ const TooltipComponent = ({ children, tooltip }) => {
       <div className={`transition-opacity duration-500 ease-in-out ${showTooltip ? 'opacity-100' : 'opacity-0'}`}>
         <div className="rounded-md shadow-[0_0_5px_5px_rgba(0,0,0,0.07)] bg-white z-[1000] fixed w-fit">
           <div className="p-2 w-fit">
-            <div className="text-xs font-light text-[#696969] overflow-auto">{tooltip}</div>
+            <DetailsText>{tooltip}</DetailsText>
           </div>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { concatAST } from 'graphql';
 import Button from './Button.jsx';
 import Icon from './Icon.jsx';
 import BannerComponent from './BannerComponent.jsx';
+import { BodyText, DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const OPTIONS = [
   {
@@ -168,18 +169,18 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
   const getResultsComponent = (entry) => (
     <div className="flex justify-center overflow-auto flex-col">
       <div className="flex justify-start overflow-auto items-center">
-        <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-fit">
+        <BodyText className="w-fit">
           {entry.name ?? entry.username ?? 'Name missing'}
-        </div>
-        {entry.isPerGame && <div className="text-base font-semibold my-0 mr-0 ml-1">
-          <div className="text-xs font-light text-[#696969] overflow-auto">
+        </BodyText>
+        {entry.isPerGame && <SectionHeading className="my-0 mr-0 ml-1">
+          <DetailsText>
             (Per game)
-          </div>
-        </div>}
+          </DetailsText>
+        </SectionHeading>}
       </div>
-      <div className="text-xs font-light text-[#696969] overflow-auto grow mt-1 mb-0 mx-0">
+      <DetailsText className="grow mt-1 mb-0 mx-0">
         {entry?.operation?.expression ?? JSON.stringify(entry.operation)}
-      </div>
+      </DetailsText>
     </div>
   );
 
@@ -190,16 +191,16 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
   return (
     <>
       <div className="flex justify-start overflow-auto items-center mb-2">
-        <div className="text-base font-semibold m-0">Game Configuration</div>
+        <SectionHeading>Game Configuration</SectionHeading>
         {isLeagueAdmin && <Icon borderRadius="50%" icon={configureGames ? "close" : "edit"} onClick={() => setConfigureGames(!configureGames)} />}
       </div>
       {configureGames && (
         <div className="rounded-lg bg-[rgba(139,139,139,0.2)] box-border p-5 w-full">
           {mutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
-          <h1 className="font-semibold text-2xl mt-0 mb-2 mx-0">Configure Games</h1>
-          <div className="w-full h-0 border-t border-black/10 mt-0 mb-[10px]" />
-          <div className="text-base font-semibold mt-0 mb-1 mx-0">Stat for complete team score</div>
-          <div className="text-xs font-light text-[#696969] overflow-auto mb-2">Select the stat for tabulating complete team score</div>
+          <PageHeader className="mt-0 mb-2 mx-0">Configure Games</PageHeader>
+          <Divider className="mt-0 mb-[10px]" />
+          <SectionHeading className="mt-0 mb-1 mx-0">Stat for complete team score</SectionHeading>
+          <DetailsText className="mb-2">Select the stat for tabulating complete team score</DetailsText>
           <SearchField
             filterResults={filterStatsResults}
             getResultComponent={getResultsComponent}
@@ -220,17 +221,17 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
             }
           </div>
           <div className="flex justify-start overflow-visible mt-2">
-            <div className="text-base font-semibold my-0 mr-2 ml-0">Win condition:</div>
+            <SectionHeading className="my-0 mr-2 ml-0">Win condition:</SectionHeading>
             <SimpleSelector grow={1} onClick={(entry) => setOperator(entry)} options={OPTIONS} value={operator?.name} />
           </div>
-          <div className="w-full h-0 border-t border-black/10 mt-[7px] mb-[10px]" />
-          <div className="text-base font-semibold mt-0 mb-1 mx-0">Periods</div>
-          <div className="text-xs font-light text-[#696969] overflow-auto mb-2">Set the number of periods in a game</div>
+          <Divider className="mt-[7px] mb-[10px]" />
+          <SectionHeading className="mt-0 mb-1 mx-0">Periods</SectionHeading>
+          <DetailsText className="mb-2">Set the number of periods in a game</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriods(e)} type="number" value={periods} />
-          <div className="text-base font-semibold mt-2 mb-1 mx-0">Period length</div>
-          <div className="text-xs font-light text-[#696969] overflow-auto mb-2">Set the length of periods in minutes</div>
+          <SectionHeading className="mt-2 mb-1 mx-0">Period length</SectionHeading>
+          <DetailsText className="mb-2">Set the length of periods in minutes</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriodLength(e)} type="number" value={periodLength} />
-          <div className="w-full h-0 border-t border-black/10 my-[10px]" />
+          <Divider className="my-[10px]" />
           <div className="flex justify-center overflow-auto">
             <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
             <Button isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />

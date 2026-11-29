@@ -2,6 +2,7 @@ import React, { useState} from 'react';
 import Icon from './Icon.jsx';
 import PlayerSearchField from './PlayerSearchField.jsx';
 import Button from './Button.jsx';
+import { Avatar, BodyText, DetailsText, SectionHeading, Surface } from './ui/index.js';
 
 
 /**
@@ -33,7 +34,7 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
   return (
     <>
       <div className="flex justify-start overflow-visible items-center">
-        {label && (<div className="text-base font-semibold my-5 mr-3 ml-0">{label}</div>)}
+        {label && (<SectionHeading className="my-5 mr-3 ml-0">{label}</SectionHeading>)}
         <div className={`h-full transition-width duration-[240ms] ease-out ${searchExpanded ? 'w-[400px] overflow-visible' : 'w-0 overflow-hidden'}`}>
           <PlayerSearchField excludeLeague={excludeLeague} leagueID={leagueID} onClick={onSelectPlayer} seasonID={seasonID} selected={selectedPlayers} width={isCollapsible ? getExpandedWidth() : '100%'} />
         </div>
@@ -43,20 +44,20 @@ const AddPlayerSection = ({ excludeLeague, isCollapsible, isSubmitting, label, l
         <>
           <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
             {Object.values(selectedPlayers).map((player, idx) => (
-                <div className="max-w-[400px] bg-white border border-black/10 rounded-lg p-4 shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
+                <Surface className="shadow-[0_0_10px_rgba(0,0,0,0.07)] mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
                   <div className="flex justify-between overflow-auto items-center">
                     {player.profilePicture && (
-                      <img className="rounded-full h-8 w-8 m-1" referrerPolicy="no-referrer" src={player.profilePicture} />
+                      <Avatar src={player.profilePicture} />
                     )}
                     <div className="flex justify-center overflow-auto flex-col">
-                      <div className="text-base text-left text-ellipsis whitespace-pre-line line-clamp-3 max-w-full w-full mb-1">
+                      <BodyText className="mb-1">
                         {player.name ?? player.username}
-                      </div>
-                      <div className="text-xs font-light text-[#696969] overflow-auto">{player.email}</div>
+                      </BodyText>
+                      <DetailsText>{player.email}</DetailsText>
                     </div>
                     <Icon icon="close" onClick={() => onSelectPlayer(player)} />
                   </div>
-                </div>
+                </Surface>
             ))}
           </div>
           {onSubmit && onClose && (<div className="flex justify-center overflow-auto w-full mt-3">
