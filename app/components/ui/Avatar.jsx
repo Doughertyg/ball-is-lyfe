@@ -21,7 +21,7 @@ export const Avatar = ({ alt = '', className, src, ...rest }) => (
 export const InitialsAvatar = ({ children, className, ...rest }) => (
   <div
     className={cn(
-      'flex items-center justify-center bg-brand text-white text-2xl font-semibold rounded-full h-8 w-8 m-1',
+      'flex items-center justify-center bg-brand text-white text-2xl leading-normal font-semibold rounded-full h-8 w-8 m-1',
       className
     )}
     {...rest}>

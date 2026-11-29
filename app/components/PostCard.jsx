@@ -75,7 +75,7 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
           <SectionHeading>{username}</SectionHeading>
           <DetailsText onClick={() => link && link()}>{moment(createdAt).fromNow()}</DetailsText>
           <Divider />
-          <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl text-left">{body}</div></div>
+          <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl leading-normal text-left">{body}</div></div>
           <Divider />
           <div className="flex justify-evenly overflow-auto w-full -mb-4">
             <ButtonTW variant="ghost" className="w-full h-10" onClick={likePost}>

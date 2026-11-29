@@ -167,7 +167,7 @@ function Home(props) {
               onClick={() => history.push(`/league/${league._id}`)}
               subTitle={`${league.location} - ${league.sport}`}
               title={league.name}
-              margin="0 8px 8px 0"
+              className="mr-2 mb-2"
               key={league._id ?? idx}
             />
           )

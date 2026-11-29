@@ -13,7 +13,7 @@ import { cn } from './cn.js';
 
 /** Page title, an <h1>. */
 export const PageHeader = ({ className, ...rest }) => (
-  <h1 className={cn('font-semibold text-2xl my-5', className)} {...rest} />
+  <h1 className={cn('font-semibold text-2xl leading-10 my-5', className)} {...rest} />
 );
 
 /** Bold label above a section or group. */
@@ -33,7 +33,7 @@ export const BodyText = ({ className, ...rest }) => (
 export const DetailsText = ({ className, onClick, ...rest }) => (
   <div
     className={cn(
-      'text-xs font-light text-muted overflow-auto',
+      'text-xs leading-normal font-light text-muted overflow-auto',
       onClick && 'cursor-pointer hover:text-accent',
       className
     )}
