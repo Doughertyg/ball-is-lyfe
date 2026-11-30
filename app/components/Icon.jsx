@@ -46,7 +46,7 @@ function SvgComponent({ icon, ...rest }) {
 function IconSVG({ fill, height, margin, width, children }) {
   return (
     <svg
-      className="h-6 w-6 m-1 fill-black"
+      className="h-5 w-5 m-1.5 fill-slate-700"
       style={{ fill, height, margin, width }}>
       {children}
     </svg>
@@ -57,7 +57,7 @@ function Icon({ borderRadius, fill, height, icon, margin, onClick, width}) {
   return (
     onClick != null ? (
       <div
-        className={`cursor-pointer hover:stroke-white hover:fill-black ${borderRadius === '50%' ? 'rounded-full' : ''}`}
+        className={`cursor-pointer flex items-center justify-center rounded-xl border border-line bg-white shadow-sm transition-all hover:border-brand-ring hover:bg-brand-soft [&_svg]:hover:fill-brand ${borderRadius === '50%' ? 'rounded-full' : ''}`}
         style={borderRadius != null && borderRadius !== '50%' ? { borderRadius } : undefined}
         onClick={onClick}>
         <IconSVG fill={fill} height={height} margin={margin} width={width}>

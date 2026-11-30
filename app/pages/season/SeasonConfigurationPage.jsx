@@ -16,7 +16,9 @@ import PlayerCard from '../../components/PlayerCard.jsx';
 import Card from '../../components/Card.jsx';
 import CompactDetailsCard from '../../components/CompactDetailsCard.jsx';
 import SeasonStatsSection from '../../components/SeasonStatsSection.jsx';
-import BadgeComponent from '../../components/BadgeComponent.jsx';
+import { BadgeTW } from '../../components/BadgeComponent.jsx';
+import PageBanner from '../../components/PageBanner.jsx';
+import BackLink from '../../components/BackLink.jsx';
 import SteppedConfirmationModal from '../../components/SteppedConfirmationModal.jsx';
 import ConfigureGamesComponent from '../../components/ConfigureGamesComponent.jsx';
 import { Avatar, BodyText, DetailsText, Divider, PageHeader, SectionHeading, Surface } from '../../components/ui/index.js';
@@ -551,39 +553,33 @@ const SeasonConfigurationPage = ({match}) => {
   }
 
   return (
-    <div className="flex justify-start overflow-auto flex-col max-w-page my-0 mx-auto py-0 px-3">
+    <div className="mx-auto flex w-full max-w-full flex-col gap-6 px-4 py-6 sm:py-10">
       {loading ? (
-        <div className="flex justify-start overflow-hidden h-row w-page">
-          <LoadingSpinnerBack />
-        </div>
+        <PageBanner loading />
       ) : (
         <>
-          <BannerComponent color="orange" title="Configure your season" subtitle="Only admins can configure a season" />
-          <div className="flex justify-between overflow-auto">
-            <div className="flex justify-center overflow-auto flex-col w-full">
-              <div className="flex justify-between overflow-auto items-center w-full">
-                <PageHeader className="mt-5 mb-2 mx-0">
-                  {seasonData?.getSeasonByID?.season?.name ?? 'Season name missing'}
-                </PageHeader>
-                <BadgeComponent label={SEASON_STATUS_LABELS[seasonData?.getSeasonByID?.season?.status]} status="DRAFT" />
-              </div>
-              <DetailsText className="pt-0 pb-1 px-0">
-                <SectionHeading>{seasonData?.getSeasonByID?.season?.league?.name ?? 'League missing'}</SectionHeading>
-              </DetailsText>
-              <div className="flex justify-start overflow-auto items-center">
-                <DetailsText className="overflow-hidden">{
-                  (dayjs(seasonData?.getSeasonByID?.season?.seasonStart).format('MMM YYYY') ?? 'Season start missing') + ' - ' + (dayjs(seasonData?.getSeasonByID?.season?.seasonEnd).format('MMM YYYY') ?? 'season end missing')
-                }</DetailsText>
-              </div>
-            </div>
-          </div>
-          <br />
-          <BodyText>
-            {seasonData?.getSeasonByID?.season?.description}
-          </BodyText>
-          <Divider className="mb-3" />
+          {leagueID && (
+            <BackLink to={`/league/${leagueID}`}>
+              {`Back to ${seasonData?.getSeasonByID?.season?.league?.name ?? 'league'}`}
+            </BackLink>
+          )}
+          <PageBanner
+            eyebrow={(
+              <>
+                {seasonData?.getSeasonByID?.season?.league?.name && (
+                  <span className="chip bg-brand text-white shadow-brand">{seasonData.getSeasonByID.season.league.name}</span>
+                )}
+                <BadgeTW label={SEASON_STATUS_LABELS[seasonData?.getSeasonByID?.season?.status] ?? 'Configuration'} status="info" />
+              </>
+            )}
+            title={seasonData?.getSeasonByID?.season?.name ?? 'Season name missing'}
+            description={seasonData?.getSeasonByID?.season?.description}
+            subTitle={`${dayjs(seasonData?.getSeasonByID?.season?.seasonStart).format('MMM D, YYYY')} – ${dayjs(seasonData?.getSeasonByID?.season?.seasonEnd).format('MMM D, YYYY')}`}
+          />
+          <BannerComponent marginTop="0" type="warning" title="Configure your season" subtitle="Only admins can configure a season" />
+          <section className="flex w-full flex-col rounded-hero border border-line bg-white p-5 shadow-card sm:p-7">
           <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-            <SectionHeading className="my-5 mr-3 ml-0">Players</SectionHeading>
+            <SectionHeading className="my-5 mr-3 ml-0 text-lg">Players</SectionHeading>
             {isLeagueAdmin && leagueID && (
               <AddPlayerSection
                 isCollapsible
@@ -610,7 +606,7 @@ const SeasonConfigurationPage = ({match}) => {
                 />
               )
             }) : (
-              <div className="flex justify-start overflow-auto w-page">
+              <div className="flex justify-start overflow-auto w-full">
                 <DetailsText>No players in season</DetailsText>
               </div>
             )
@@ -618,7 +614,7 @@ const SeasonConfigurationPage = ({match}) => {
           </div>
           <Divider />
           <div className="flex content-center justify-start overflow-visible items-center flex-wrap">
-            <SectionHeading className="my-5 mr-3 ml-0">Captains</SectionHeading>
+            <SectionHeading className="my-5 mr-3 ml-0 text-lg">Captains</SectionHeading>
             {isLeagueAdmin && leagueID && (
               <CollapsibleSearchField
                 filterResults={filterCaptainResults}
@@ -649,11 +645,11 @@ const SeasonConfigurationPage = ({match}) => {
           </div>
           {Object.keys(captainsToAdd).length > 0 && (
             <div className="flex justify-center overflow-auto items-center flex-col mt-2">
-              {addCaptainsError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={addCaptainsError} />}
+              {addCaptainsError && <BannerComponent type="error" title={addCaptainsError} />}
               <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
               <div className="flex justify-center overflow-auto w-full my-3 gap-2">
                 <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
-                <ButtonTW variant="outline" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
+                <ButtonTW variant="primary" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
               </div>
             </div>)}
           <div className="flex content-center justify-start overflow-auto flex-wrap">
@@ -670,7 +666,7 @@ const SeasonConfigurationPage = ({match}) => {
                   />
                 )
               }) : (
-                <div className="flex justify-start overflow-auto w-page">
+                <div className="flex justify-start overflow-auto w-full">
                   <DetailsText>No captains assigned</DetailsText>
                 </div>
               )
@@ -678,7 +674,7 @@ const SeasonConfigurationPage = ({match}) => {
           </div>
           <Divider className="my-2.5" />
           <div className="flex justify-start overflow-visible items-center">
-            <SectionHeading className="my-5 mr-3 ml-0">Teams</SectionHeading>
+            <SectionHeading className="my-5 mr-3 ml-0 text-lg">Teams</SectionHeading>
             {(isLeagueAdmin || isCaptain) && <CollapsibleSearchField
               filterResults={filterTeamSearchResults}
               getResultComponent={getTeamResultsComponent}
@@ -713,7 +709,7 @@ const SeasonConfigurationPage = ({match}) => {
                 <DetailsText>A team added to this season will only include players already in the season.</DetailsText>
                 <div className="flex justify-center overflow-auto w-full mt-3 gap-2">
                   <ButtonTW variant="outline" isDisabled={isAddingTeamsToSeason} label="Cancel" onClick={() => setTeamsToAdd({})} />
-                  <ButtonTW variant="outline" isLoading={isAddingTeamsToSeason} label="Add teams to season" onClick={() => addTeamsToSeason()} />
+                  <ButtonTW variant="primary" isLoading={isAddingTeamsToSeason} label="Add teams to season" onClick={() => addTeamsToSeason()} />
                 </div>
               </div>
             </>
@@ -756,7 +752,7 @@ const SeasonConfigurationPage = ({match}) => {
           </div>
           <Divider />
           <div className="flex justify-start overflow-auto items-center">
-            <SectionHeading className="my-5 mr-3 ml-0">Games</SectionHeading>
+            <SectionHeading className="my-5 mr-3 ml-0 text-lg">Games</SectionHeading>
             {isLeagueAdmin && <Icon borderRadius="50%" icon="plus" onClick={() => setAddGamesExpanded(!addGamesExpanded)} />}
           </div>
           {addGamesExpanded && (
@@ -783,7 +779,7 @@ const SeasonConfigurationPage = ({match}) => {
                   />
                 )
             }) : (
-            <div className="flex justify-start overflow-auto w-page">
+            <div className="flex justify-start overflow-auto w-full">
               <DetailsText>No games added to season</DetailsText>
             </div>
             )}
@@ -797,12 +793,13 @@ const SeasonConfigurationPage = ({match}) => {
           <Divider className="my-2.5" />
           <SeasonStatsSection isAdmin={isLeagueAdmin} onCreateStat={onCreateStat} seasonID={seasonID} />
           <Divider />
-          {isLeagueAdmin && <><BannerComponent color="dimgrey" marginTop="10px" title="Confirming the season will move it from the Configuration status to Confirmed. Only a confirmed season can be launched and become active." />
-          {confirmMutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title={confirmMutationError} />}
+          {isLeagueAdmin && <><BannerComponent type="info" marginTop="10px" title="Confirming the season will move it from the Configuration status to Confirmed. Only a confirmed season can be launched and become active." />
+          {confirmMutationError && <BannerComponent type="error" title={confirmMutationError} />}
           <div className="flex justify-end overflow-auto mt-2">
-            <ButtonTW variant="outline" isDisabled={isConfirmingSeason} label="Confirm season" onClick={onSubmitConfirmSeason} />
+            <ButtonTW variant="primary" isDisabled={isConfirmingSeason} label="Confirm season" onClick={onSubmitConfirmSeason} />
           </div>
-          <Divider /></>}
+          </>}
+          </section>
         </>
       )}
       {validationErrors.length > 0 ? (
