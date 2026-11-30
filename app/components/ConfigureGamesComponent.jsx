@@ -126,7 +126,7 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
     setOperator(configuration?.winCondition === 'GREATER' ? OPTIONS[0] : OPTIONS[1]);
   }, [configuration?.periods, configuration?.periodLength, configuration?.scoreStat, configuration?.winCondition])
 
-  const [configureSeason, {isSubmitting}] = useMutation(CONFIGURE_SEASON_MUTATION, {
+  const [configureSeason, { loading: isSubmitting }] = useMutation(CONFIGURE_SEASON_MUTATION, {
     onCompleted: res => {
       setConfigureGames(false);
       setScoreStat(null);

@@ -24,7 +24,7 @@ const LAUNCH_SEASON_MUTATION = gql`
  * - allows admin to launch season
  */
 const LaunchSeasonButton = ({ onComplete, onError, seasonEnd, seasonID, seasonStart, variant = 'flat' }) => {
-  const [launchSeason, {isSubmitting}] = useMutation(LAUNCH_SEASON_MUTATION, {
+  const [launchSeason, { loading: isSubmitting }] = useMutation(LAUNCH_SEASON_MUTATION, {
     onCompleted: res => {
       onComplete?.(res.launchSeason);
     },

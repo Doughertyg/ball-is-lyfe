@@ -57,7 +57,7 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
   const [awayTeam, setAwayTeam] = useState();
   const [date, setDate] = useState();
 
-  const [addGamesToSeason, { isSubmitting }] = useMutation(ADD_GAMES_TO_SEASON_MUTATION, {
+  const [addGamesToSeason, { loading: isSubmitting }] = useMutation(ADD_GAMES_TO_SEASON_MUTATION, {
     onCompleted: (res) => {
       console.log('successfully added game to season');
       onComplete?.(res);

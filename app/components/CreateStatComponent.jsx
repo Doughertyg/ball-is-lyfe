@@ -89,7 +89,7 @@ const CreateStatComponent = ({ onCancel, onCompleted, seasonID }) => {
     variables: {seasonID}
   });
 
-  const [createStat, {isSubmitting}] = useMutation(CREATE_STAT_MUTATION, {
+  const [createStat, { loading: isSubmitting }] = useMutation(CREATE_STAT_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       onCompleted?.(res?.createStat);

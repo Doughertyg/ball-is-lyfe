@@ -326,16 +326,18 @@ const SeasonConfigurationPage = ({match}) => {
     }
   }, [seasonData]);
 
-  if (seasonID == null) {
-    console.log('season ID null, redirecting home.');
-    history.push('/');
-  }
+  // Navigate in an effect, never during render.
+  useEffect(() => {
+    if (seasonID == null) {
+      history.replace('/');
+    }
+  }, [seasonID, history]);
 
   const filterTeamSearchResults = (team, searchString) => {
     return team?.name?.toLowerCase().includes(searchString.toLowerCase());
   }
 
-  const [confirmSeason, {isSubmitting: isConfirmingSeason}] = useMutation(CONFIRM_SEASON, {
+  const [confirmSeason, { loading: isConfirmingSeason }] = useMutation(CONFIRM_SEASON, {
     onCompleted: res => {
       location.reload();
     },
@@ -348,7 +350,7 @@ const SeasonConfigurationPage = ({match}) => {
     }
   });
 
-  const [addPlayersToSeason, {isSubmitting}] = useMutation(ADD_PLAYERS_MUTATION, {
+  const [addPlayersToSeason, { loading: isSubmitting }] = useMutation(ADD_PLAYERS_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       location.reload();
@@ -362,7 +364,7 @@ const SeasonConfigurationPage = ({match}) => {
     }
   });
 
-  const [addCaptainsToSeason, {isSubmitting: isSubmittingCaptains}] = useMutation(ADD_CAPTAINS_MUTATION, {
+  const [addCaptainsToSeason, { loading: isSubmittingCaptains }] = useMutation(ADD_CAPTAINS_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       location.reload();
@@ -377,7 +379,7 @@ const SeasonConfigurationPage = ({match}) => {
     }
   });
 
-  const [addTeamsToSeason, {isSubmitting: isAddingTeamsToSeason}] = useMutation(ADD_TEAMS_TO_SEASON_MUTATION, {
+  const [addTeamsToSeason, { loading: isAddingTeamsToSeason }] = useMutation(ADD_TEAMS_TO_SEASON_MUTATION, {
     onCompleted: (res) => {
       console.log('Added teams to season. res: ', res);
       setSeasonTeams(res?.addTeamsToSeason?.teams ?? []);
@@ -648,8 +650,8 @@ const SeasonConfigurationPage = ({match}) => {
               {addCaptainsError && <BannerComponent type="error" title={addCaptainsError} />}
               <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
               <div className="flex justify-center overflow-auto w-full my-3 gap-2">
-                <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
-                <ButtonTW variant="primary" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
+                <ButtonTW variant="outline" isDisabled={isSubmittingCaptains} label="Cancel" onClick={() => setCaptainsToAdd({})} />
+                <ButtonTW variant="primary" isLoading={isSubmittingCaptains} label="Assign captains" onClick={() => addCaptainsToSeason()} />
               </div>
             </div>)}
           <div className="flex content-center justify-start overflow-auto flex-wrap">
@@ -765,7 +767,7 @@ const SeasonConfigurationPage = ({match}) => {
           <div className="flex content-center justify-start overflow-auto flex-wrap w-full">
             {seasonGames.length > 0 ?
               seasonGames.map((game, idx) => {
-                const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:MM')}`;
+                const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:mm A')}`;
                 return (
                   <CompactDetailsCard
                     details={[

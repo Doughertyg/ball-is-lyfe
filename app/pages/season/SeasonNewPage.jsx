@@ -77,7 +77,7 @@ const SeasonNewPage = ({ match }) => {
     history.push('/login');
   }
 
-  const [createSeason, { isSubmitting }] = useMutation(CREATE_SEASON, {
+  const [createSeason, { loading: isSubmitting }] = useMutation(CREATE_SEASON, {
     onCompleted: (res) => {
       console.log('create season mutation complete. res: ', res);
       history.push(`/league/${leagueID}`);

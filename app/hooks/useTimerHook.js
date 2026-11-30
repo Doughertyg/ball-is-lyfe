@@ -1,42 +1,42 @@
-import React, {useState} from 'react'; 
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+const TICK_MS = 100;
 
 /**
- * Hook for handling a timer
+ * Hook for handling a countdown timer.
+ * `timeRemaining` decrements by 1 every TICK_MS while running.
+ * The interval is cleared on stop and on unmount.
  */
 const useTimerHook = (initialValue) => {
-  const [timer, setTimer] = useState(null);
+  const intervalRef = useRef(null);
   const [timeRemaining, setTimeRemaining] = useState(initialValue);
 
   /**
    * Resume/start the timer
    */
-  const startTimer = () => {
-    if (timer == null) {
-      const t = setInterval(() => {
+  const startTimer = useCallback(() => {
+    if (intervalRef.current == null) {
+      intervalRef.current = setInterval(() => {
         setTimeRemaining(t => t - 1);
-      }, 100);
-      setTimer(t);
+      }, TICK_MS);
     }
-  }
+  }, []);
 
   /**
    * Stop the timer
    */
-  const stopTimer = () => {
-    clearInterval(timer);
-    setTimer(null);
-  }
+  const stopTimer = useCallback(() => {
+    if (intervalRef.current != null) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
 
-  /**
-   * set the current time. Time param must be in milliseconds
-   * @param {Number} time 
-   */
-  const setTime = (time) => {
-    setTimeRemaining(time);
-  }
+  // Never leave an interval running after the component unmounts.
+  useEffect(() => stopTimer, [stopTimer]);
 
   return {
-    setTime,
+    setTime: setTimeRemaining,
     setTimeRemaining,
     startTimer,
     stopTimer,

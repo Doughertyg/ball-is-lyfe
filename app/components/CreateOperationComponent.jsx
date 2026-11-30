@@ -258,7 +258,7 @@ const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }
     console.log('error: ', JSON.stringify(error, null, 2));
   }
 
-  const [createOperation, {isSubmitting}] = useMutation(CREATE_OPERATION_MUTATION, {
+  const [createOperation, { loading: isSubmitting }] = useMutation(CREATE_OPERATION_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       onCompleted?.(res);

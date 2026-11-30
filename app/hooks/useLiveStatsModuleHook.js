@@ -1,5 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
-import Date from 'dayjs';
+import { useEffect, useRef, useState } from 'react';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 import useTimerHook from './useTimerHook';
@@ -33,238 +32,168 @@ const ADD_STAT_UNIT_RECORD = gql`
   }
 `;
 
+const getRecordKey = ({ timeCode, statUnit, player }) => `${timeCode}${statUnit}${player}`;
+
+const readGameObject = (gameID) => {
+  try {
+    return JSON.parse(localStorage.getItem(gameID)) ?? {};
+  } catch (err) {
+    console.error('Error loading game from localStorage: ', err);
+    return {};
+  }
+};
+
+const writeGameObject = (gameID, gameObject) => {
+  try {
+    localStorage.setItem(gameID, JSON.stringify(gameObject));
+  } catch (err) {
+    console.error('Error saving game to localStorage: ', err);
+  }
+};
+
 /**
  * Hook for managing the LiveStatModule
- * 
+ *
  * - add statUnitRecords first to a queue
  * - add statUnitRecords to localStorage (for backup)
  * - call mutation to create statUnitRecords in queue
  * - calculate stats live
- * 
+ *
  * in localStorage store the game info:
- * 
+ *
  * gameID: {
- *    statUnitsToSubmit: {
- *      timeCode+statUnitID+playerID: {
- *        statUnitRecord
- *      }
- *    }
+ *    statUnits: { [key]: statUnitRecord },          // master list, never pruned
+ *    statUnitsToSubmit: { [key]: statUnitRecord },  // pending, removed on success
+ *    timeRemaining
  *  }
  */
 const useLiveStatsModuleHook = (gameID = 'gameIDMissing', periodLength, seasonID) => {
-  const [statUnitRecordsToSubmit, setStatUnitRecordsToSubmit] = useState([]);
-  const {setTimeRemaining, startTimer, stopTimer, timeRemaining} = useTimerHook(periodLength);
+  const [queue, setQueue] = useState([]);
+  const { setTimeRemaining, startTimer, stopTimer, timeRemaining } = useTimerHook(periodLength);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [canSubmit, setCanSubmit] = useState(true);
-  const [stats, setStats] = useState([]);
-  const timerRef = useRef(null);
+  const [stats, setStats] = useState({});
+  const throttleRef = useRef(null);
 
-  const [createStatUnitRecord, { isSubmitting: isSubmittingMutation }] = useMutation(ADD_STAT_UNIT_RECORD, {
-    onCompleted: res => {
-      console.log('completed mutation add statUnitRecord. res: ', res);
-    },
-    onError: error => {
-      console.log('stringified error on mutation:  ', JSON.stringify(error, null, 2));
-      throw error;
-    },
-  })
-  
-  // if game info is already saved in local storage, load.
-  useEffect(() => {
-    let gameObject = {};
-    try {
-      gameObject = JSON.parse(localStorage.getItem(gameID)) ?? {};
-    } catch (err) {
-      console.log('error loading from local storage. error: ', err);
+  // No onError/onCompleted: with onError set, Apollo resolves the promise
+  // instead of rejecting it, which would hide failures from the queue below.
+  const [createStatUnitRecord] = useMutation(ADD_STAT_UNIT_RECORD);
+
+  const setRecordStatus = (record, status) => {
+    setStats(current => ({
+      ...current,
+      [getRecordKey(record)]: { status, stat: record }
+    }));
+  };
+
+  const removeFromPending = (record) => {
+    const gameObject = readGameObject(gameID);
+    if (gameObject.statUnitsToSubmit) {
+      delete gameObject.statUnitsToSubmit[getRecordKey(record)];
     }
-    
-    if (Object.keys(gameObject?.statUnitsToSubmit ?? {}).length > 0
-        || Object.keys(gameObject?.statUnits ?? {}).length > 0
-        || gameObject?.timeRemaining > 0) {
-      const statUnitRecordsToSubmitMethods = Object.values(gameObject?.statUnitsToSubmit ?? {}).map(({
-        game,
-        player,
-        season,
-        statUnit,
-        timeCode,
-      }) => {
-        const statUnitRecord = {
-          statUnit,
-          game,
-          player,
-          season,
-          timeCode
-        };
-        const submitMutation = () => {
-          setIsSubmitting(true);
-          createStatUnitRecord({
-            variables: {
-              gameID: game,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
-              playerID: player,
-              seasonID: season,
-              statUnitID: statUnit,
-              timeCode
-            }
-          })
-          .then(res => {
-            setStats(stateStats => ({
-              ...stateStats, 
-              [`${timeCode}${statUnit}${player}`]: {
-                status: STATS_MUTATION_STATUS.CONFIRMED,
-                stat: statUnitRecord
-              }
-            }));
-            setIsSubmitting(false);
-            addOrRemoveFromStorage(true,  player, statUnit, statUnitRecord, timeCode);
-          })
-          .catch(err => {
-            setStats(stateStats => ({
-              ...stateStats, 
-              [`${timeCode}${statUnit}${player}`]: {
-                status: STATS_MUTATION_STATUS.FAILED,
-                stat: statUnitRecord
-              }
-            }));
-            setStatUnitRecordsToSubmit(records => [...records, submitMutation]);
-          });
+    writeGameObject(gameID, gameObject);
+  };
+
+  const addToStorage = (record) => {
+    const gameObject = readGameObject(gameID);
+    const key = getRecordKey(record);
+    gameObject.statUnits = { ...gameObject.statUnits, [key]: record };
+    gameObject.statUnitsToSubmit = { ...gameObject.statUnitsToSubmit, [key]: record };
+    gameObject.timeRemaining = record.timeCode;
+    writeGameObject(gameID, gameObject);
+  };
+
+  /**
+   * Returns a job for the queue that submits one record. On failure the job
+   * re-queues itself; either way it always clears isSubmitting so the queue
+   * keeps moving.
+   */
+  const makeSubmitJob = (record) => {
+    const job = () => {
+      setIsSubmitting(true);
+      createStatUnitRecord({
+        variables: {
+          gameID: record.game,
+          playerID: record.player,
+          seasonID: record.season,
+          statUnitID: record.statUnit,
+          timeCode: record.timeCode
         }
-        return submitMutation;
       })
-      setStatUnitRecordsToSubmit(statUnitRecordsToSubmitMethods);
-      setTimeRemaining(time => gameObject?.timeRemaining ?? time);
+        .then(() => {
+          setRecordStatus(record, STATS_MUTATION_STATUS.CONFIRMED);
+          removeFromPending(record);
+        })
+        .catch(() => {
+          setRecordStatus(record, STATS_MUTATION_STATUS.FAILED);
+          setQueue(current => [...current, job]);
+        })
+        .finally(() => {
+          setIsSubmitting(false);
+        });
+    };
+    return job;
+  };
+
+  // If game info is already saved in local storage, restore the pending queue.
+  useEffect(() => {
+    const gameObject = readGameObject(gameID);
+    const pending = Object.values(gameObject.statUnitsToSubmit ?? {});
+
+    if (pending.length > 0
+        || Object.keys(gameObject.statUnits ?? {}).length > 0
+        || gameObject.timeRemaining > 0) {
+      setQueue(pending.map(makeSubmitJob));
+      setTimeRemaining(time => gameObject.timeRemaining ?? time);
     } else {
-      try {
-        localStorage.setItem(gameID, JSON.stringify({}));
-      } catch (err) {
-        console.log('error setting local storage in onMount useEffect. error: ', err);
-      }
+      writeGameObject(gameID, {});
+    }
+  // Restore once per game.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameID]);
+
+  /**
+   * Drives the queue: when idle, not throttled and work is waiting, take the
+   * first job and run it. canSubmit throttles jobs to one per
+   * MUTATION_MIN_INTERVAL.
+   */
+  useEffect(() => {
+    if (queue.length > 0 && !isSubmitting && canSubmit) {
+      const [next, ...rest] = queue;
+      setQueue(rest);
+      setCanSubmit(false);
+      throttleRef.current = window.setTimeout(() => {
+        setCanSubmit(true);
+      }, MUTATION_MIN_INTERVAL);
+      next();
+    }
+  }, [queue, isSubmitting, canSubmit]);
+
+  // Clear the throttle timeout on unmount.
+  useEffect(() => () => {
+    if (throttleRef.current != null) {
+      clearTimeout(throttleRef.current);
     }
   }, []);
 
   /**
-   * UseEffect controls the queue flow and procesing of mutations.
-   *  - if not submitting and records in queue and canSubmit, remove first from queue and execute
-   *  - canSubmit is used to throttle mutations so that they cannot fire faster than MUTATION_MIN_INTERVAL
-   */
-  useEffect(() => {
-    if (statUnitRecordsToSubmit.length > 0 && !isSubmitting && canSubmit) {
-      const records = [...statUnitRecordsToSubmit];
-      const next = records.shift();
-      setStatUnitRecordsToSubmit(records);
-      setCanSubmit(false);
-      // This ensures we don't send requests too rapidly
-      timerRef.current = window.setTimeout(() => {
-        setCanSubmit(true);
-      }, MUTATION_MIN_INTERVAL);
-      next?.();
-    }
-  }, [statUnitRecordsToSubmit, isSubmitting, canSubmit])
-
-  /**
-   * Clear the timeout if one is still in progress
-   */
-  useEffect(() => {
-    if (timerRef.current != null) {
-      clearTimeout(timerRef.current);
-    }
-  }, [])
-  
-  /**
-   * Add or remove a statUnit from local storage.
-   * If add, add statUnit to stats and statsToSubmit
-   * - never remove from statUnits, only from statsToAdd
-   * - want stats to be a complete master list of all the stats
-   */
-  const addOrRemoveFromStorage = (isRemove, playerID, statUnitID, statUnitRecord, timeStamp) => {
-    let gameObject = {};
-    try {
-      gameObject = JSON.parse(localStorage.getItem(gameID));
-    } catch (err) {
-      console.log('error loading from local storage. error: ', err);
-    }
-
-    if (isRemove) {
-      delete gameObject['statUnitsToSubmit'][`${timeStamp}${statUnitID}${playerID}`];
-    } else {    
-      const statUnits = gameObject?.statUnits ? {...gameObject.statUnits} : {};
-      statUnits[`${timeStamp}${statUnitID}${playerID}`] = statUnitRecord;
-      gameObject.statUnits = statUnits;
-      const statUnitsToBeSubmitted = gameObject?.statUnitsToSubmit ? {...gameObject.statUnitsToSubmit} : {};
-      statUnitsToBeSubmitted[`${timeStamp}${statUnitID}${playerID}`] = statUnitRecord;
-      gameObject.statUnitsToSubmit = statUnitsToBeSubmitted;
-      gameObject.timeRemaining = timeStamp;
-    }
-
-    try {
-      localStorage.setItem(gameID, JSON.stringify(gameObject));
-    } catch (err) {
-      console.log('Error setting local storage in addOrRemoveFromStorage. Error: ', err);
-    }
-  }
-  
-  /**
    * add statUnitRecord
-   *  - save the record to localStorage 
+   *  - save the record to localStorage
    *  - add the record to the queue to be submitted
-   *  - submit mutations in queue
    */
   const addStatUnitRecord = (playerID, statUnitID) => {
-    const statTime = timeRemaining;
-    const statUnitRecord = {
+    const record = {
       statUnit: statUnitID,
       game: gameID,
       player: playerID,
       season: seasonID,
-      timeCode: statTime
+      timeCode: timeRemaining
     };
 
-    const submitMutation = () => {
-      setIsSubmitting(true);
-      createStatUnitRecord({
-        variables: {
-          gameID,
-          playerID,
-          seasonID,
-          statUnitID,
-          timeCode: statTime
-        }
-      })
-      .then(res => {
-        setStats(stateStats => ({
-          ...stateStats, 
-          [`${statTime}${statUnitID}${playerID}`]: {
-            status: STATS_MUTATION_STATUS.CONFIRMED,
-            stat: statUnitRecord
-          }
-        }));
-        setIsSubmitting(false);
-        addOrRemoveFromStorage(true,  playerID, statUnitID, statUnitRecord, statTime);
-      })
-      .catch(err => {
-        setStats(stateStats => ({
-          ...stateStats, 
-          [`${statTime}${statUnitID}${playerID}`]: {
-            status: STATS_MUTATION_STATUS.FAILED,
-            stat: statUnitRecord
-          }
-        }));
-        setIsSubmitting(false);
-        setStatUnitRecordsToSubmit(records => [...records, submitMutation]);
-      });
-    }
-
-    setStats(stateStats => ({
-      ...stateStats, 
-      [`${statTime}${statUnitID}${playerID}`]: {
-        status: STATS_MUTATION_STATUS.PENDING,
-        stat: statUnitRecord
-      }
-    }));
-    addOrRemoveFromStorage(false, playerID, statUnitID, statUnitRecord, statTime);
-    const records = [...statUnitRecordsToSubmit];
-    records.push(submitMutation);
-    setStatUnitRecordsToSubmit(records);
-  }
+    setRecordStatus(record, STATS_MUTATION_STATUS.PENDING);
+    addToStorage(record);
+    setQueue(current => [...current, makeSubmitJob(record)]);
+  };
 
   return {
     addStatUnitRecord,

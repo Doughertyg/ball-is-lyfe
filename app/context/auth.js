@@ -1,4 +1,4 @@
-import React, {createContext, useState, useCallback } from 'react';
+import React, { createContext, useState, useCallback, useMemo } from 'react';
 import jwtDecode from 'jwt-decode';
 import { LOGIN_WITH_GOOGLE_MUTATION, LOGOUT_MUTATION, REFRESH_TOKEN_MUTATION } from '../../graphql/mutations/userMutations';
 import clientConfig from '../config';
@@ -165,8 +165,14 @@ function AuthProvider({ children }) {
     }
   }, [accessToken, refreshAccessToken]);
 
+  // Memoized so consumers only re-render when auth state actually changes.
+  const value = useMemo(
+    () => ({ user, accessToken, checkAndRefreshToken, errors, loading, login, logout, setErrors }),
+    [user, accessToken, checkAndRefreshToken, errors, loading, login, logout]
+  );
+
   return (
-    <AuthContext.Provider value={{user, accessToken, checkAndRefreshToken, errors, loading, login, logout, setErrors }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   )

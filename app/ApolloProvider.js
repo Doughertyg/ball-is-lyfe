@@ -1,32 +1,37 @@
-import React, { useContext } from 'react';
+import React, { useContext, useRef, useState } from 'react';
 import App from './App.jsx';
 import { ApolloClient, ApolloProvider, InMemoryCache, createHttpLink } from '@apollo/client';
-import { setContext } from 'apollo-link-context';
+import { setContext } from '@apollo/client/link/context';
 import { AuthProvider, AuthContext } from './context/auth';
 import clientConfig from './config';
 
-const URI = clientConfig.graphqlUri;
-
 const httpLink = createHttpLink({
-  uri: URI,
+  uri: clientConfig.graphqlUri,
   credentials: 'include'
 });
 
+/**
+ * Creates the Apollo client exactly once. The access token is read from a ref
+ * at request time, so a token refresh does not rebuild the client or wipe
+ * the cache.
+ */
 const ApolloAuthProvider = ({ children }) => {
   const { accessToken } = useContext(AuthContext);
+  const tokenRef = useRef(accessToken);
+  tokenRef.current = accessToken;
 
-  const authLink = setContext((_, { headers }) => {
-    return {
+  const [client] = useState(() => {
+    const authLink = setContext((_, { headers }) => ({
       headers: {
         ...headers,
-        Authorization: accessToken ? `Bearer ${accessToken}` : '',
+        Authorization: tokenRef.current ? `Bearer ${tokenRef.current}` : '',
       },
-    };
-  });
+    }));
 
-  const client = new ApolloClient({
-    link: authLink.concat(httpLink),
-    cache: new InMemoryCache(),
+    return new ApolloClient({
+      link: authLink.concat(httpLink),
+      cache: new InMemoryCache(),
+    });
   });
 
   return (
@@ -36,14 +41,12 @@ const ApolloAuthProvider = ({ children }) => {
   );
 }
 
-const Providers = () => {
-  return (
-    <AuthProvider>
-      <ApolloAuthProvider>
-        <App />
-      </ApolloAuthProvider>
-    </AuthProvider>
-  )
-};
+const Providers = () => (
+  <AuthProvider>
+    <ApolloAuthProvider>
+      <App />
+    </ApolloAuthProvider>
+  </AuthProvider>
+);
 
 export default Providers;

@@ -55,6 +55,14 @@ dayjs.extend(isBetween);
  *     |                                     |
  *      `-----------------------------------"
  */
+// Defined at module scope: a component declared inside another component's
+// body is a new type on every render, so React unmounts and remounts it.
+const EmptyState = ({ children }) => (
+  <div className="flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8">
+    <DetailsText>{children}</DetailsText>
+  </div>
+);
+
 function Home(props) {
   const { accessToken, user } = useContext(AuthContext);
   const history = useHistory();
@@ -241,12 +249,6 @@ function Home(props) {
         }) :
         <EmptyState>No teams</EmptyState>
   )
-
-  const EmptyState = ({ children }) => (
-    <div className="flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8">
-      <DetailsText>{children}</DetailsText>
-    </div>
-  );
 
   const getHeader = () => (
     <section className="relative overflow-hidden rounded-hero border border-line bg-white p-6 shadow-card sm:p-10">
