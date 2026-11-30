@@ -48,7 +48,7 @@ const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
   const [name, setName] = useState('');
   const [value, setValue] = useState('');
 
-  const [createStatMetric, {isSubmitting}] = useMutation(CREATE_STAT_METRIC_MUTATION, {
+  const [createStatMetric, { loading: isSubmitting }] = useMutation(CREATE_STAT_METRIC_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       onComplete?.(res);

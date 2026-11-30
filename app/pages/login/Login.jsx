@@ -31,7 +31,6 @@ function Login({ oldLoginPageFlag = true }) {
   const [googleLoginLoading, setGoogleLoginLoading] = useState(false);
   const history = useHistory();
   const { errors, loading, login, setErrors } = useContext(AuthContext);
-  const isLoginLoading = loading || googleLoginLoading || emailPasswordLoading;
 
   const [loginUser, { loading: emailPasswordLoading }] = useMutation(LOGIN_USER, {
     onCompleted: (res) => {
@@ -44,6 +43,8 @@ function Login({ oldLoginPageFlag = true }) {
       setErrors(errors => ({...errors, ...logAndExtractErrors(err)}));
     }
   });
+
+  const isLoginLoading = loading || googleLoginLoading || emailPasswordLoading;
 
   const validateForm = () => {
     const formErrors = {};

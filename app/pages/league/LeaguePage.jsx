@@ -1,4 +1,4 @@
-import React, {useContext, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import Icon from '../../components/Icon.jsx';
 import { AuthContext } from '../../context/auth';
 import {useHistory} from 'react-router';
@@ -99,12 +99,14 @@ const League = ({match}) => {
   const [selectedPlayers, setSelectedPlayers] = useState({});
   console.log('league page. id: ', leagueID);
 
-  if (leagueID == null) {
-    console.log('leagueID null, redirecting home');
-    history.push('/');
-  }
+  // Navigate in an effect, never during render.
+  useEffect(() => {
+    if (leagueID == null) {
+      history.replace('/');
+    }
+  }, [leagueID, history]);
 
-  const [addPlayersToLeague, {isSubmitting}] = useMutation(ADD_PLAYERS_TO_LEAGUE_MUTATION, {
+  const [addPlayersToLeague, { loading: isSubmitting }] = useMutation(ADD_PLAYERS_TO_LEAGUE_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       location.reload();

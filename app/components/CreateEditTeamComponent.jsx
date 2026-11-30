@@ -142,7 +142,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
   const [mutationError, setMutationError] = useState(null);
   const { user } = useContext(AuthContext);
 
-  const [createTeam, { isSubmitting }] = useMutation(CREATE_TEAM_MUTATION, {
+  const [createTeam, { loading: isSubmitting }] = useMutation(CREATE_TEAM_MUTATION, {
     onCompleted: (res) => {
       onComplete?.(res.createTeam?.teamInstance);
     },
@@ -152,7 +152,7 @@ const CreateEditTeamComponent = ({ defaultCaptain, isEditing, teamName, teamPlay
     },
   });
 
-  const [editTeam, { isSubmitting: isEditingTeam }] = useMutation(EDIT_TEAM_MUTATION, {
+  const [editTeam, { loading: isEditingTeam }] = useMutation(EDIT_TEAM_MUTATION, {
     onCompleted: res => {
       console.log('completed editing team. res: ', res);
       onComplete?.(res.editTeam);

@@ -5,6 +5,7 @@ import {useHistory} from 'react-router';
 import gql from 'graphql-tag';
 import { useMutation, useQuery } from '@apollo/client';
 import dayjs from 'dayjs';
+import { formatDate } from '../../util/dates';
 import LoadingSpinnerBack from '../../components/LoadingSpinnerBack.jsx';
 import AddGamesComponent from '../../components/AddGamesComponent.jsx';
 import CollapsibleSearchField from '../../components/CollapsibleSearchField.jsx';
@@ -261,10 +262,12 @@ const Season = ({match}) => {
     }
   }, [seasonData]);
 
-  if (seasonID == null) {
-    console.log('season ID null, redirecting home.');
-    history.push('/');
-  }
+  // Navigate in an effect, never during render.
+  useEffect(() => {
+    if (seasonID == null) {
+      history.replace('/');
+    }
+  }, [seasonID, history]);
 
   const recentGames = useMemo(() => {
     return seasonGames?.filter(game => {
@@ -282,7 +285,7 @@ const Season = ({match}) => {
     return team?.name?.includes(searchString);
   }
 
-  const [addPlayersToSeason, {isSubmitting}] = useMutation(ADD_PLAYERS_MUTATION, {
+  const [addPlayersToSeason, { loading: isSubmitting }] = useMutation(ADD_PLAYERS_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       location.reload();
@@ -296,7 +299,7 @@ const Season = ({match}) => {
     }
   });
 
-  const [addCaptainsToSeason, {isSubmitting: isSubmittingCaptains}] = useMutation(ADD_CAPTAINS_MUTATION, {
+  const [addCaptainsToSeason, { loading: isSubmittingCaptains }] = useMutation(ADD_CAPTAINS_MUTATION, {
     onCompleted: (res) => {
       console.log('mutation completed!!! res: ', res);
       location.reload();
@@ -311,7 +314,7 @@ const Season = ({match}) => {
     }
   });
 
-  const [addTeamsToSeason, {isSubmitting: isAddingTeamsToSeason}] = useMutation(ADD_TEAMS_TO_SEASON_MUTATION, {
+  const [addTeamsToSeason, { loading: isAddingTeamsToSeason }] = useMutation(ADD_TEAMS_TO_SEASON_MUTATION, {
     onCompleted: (res) => {
       console.log('Added teams to season. res: ', res);
       if (res.addTeamsToSeason != null) {
@@ -433,8 +436,8 @@ const Season = ({match}) => {
   }
 
   const getSeasonDates = () => {
-    return `${(dayjs(seasonData?.getSeasonByID?.season?.seasonStart).format('MMM YYYY') ?? 'Season start missing')} - 
-      ${(dayjs(seasonData?.getSeasonByID?.season?.seasonEnd).format('MMM YYYY') ?? 'season end missing')}`
+    const season = seasonData?.getSeasonByID?.season;
+    return `${formatDate(season?.seasonStart, 'MMM YYYY', 'Season start missing')} - ${formatDate(season?.seasonEnd, 'MMM YYYY', 'Season end missing')}`;
   }
 
   const getPageContent = () => ([
@@ -465,7 +468,7 @@ const Season = ({match}) => {
       title: 'Upcoming Games',
       content: (upcomingGames.length > 0 ?
         upcomingGames.map((game, idx) => {
-          const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:MM')}`;
+          const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:mm A')}`;
           return (
             <CompactDetailsCard
               details={[
@@ -611,7 +614,7 @@ const Season = ({match}) => {
           <div className="flex content-center justify-start overflow-auto flex-wrap w-full">
             {upcomingGames.length > 0 ?
               upcomingGames.map((game, idx) => {
-                const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:MM')}`;
+                const date = `${dayjs(game?.date).format('MMM DD')} at ${dayjs(game?.date).format('h:mm A')}`;
                 return (
                   <CompactDetailsCard
                     details={[
@@ -724,8 +727,8 @@ const Season = ({match}) => {
               {addCaptainsError && <BannerComponent type="error" marginBottom="8px" title={addCaptainsError} />}
               <DetailsText>Adding a captain that has not already been added as a player will add them as a player.</DetailsText>
               <div className="flex justify-center overflow-auto w-full my-3 gap-2">
-                <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setCaptainsToAdd({})} />
-                <ButtonTW variant="primary" isLoading={isSubmitting} label="Assign captains" onClick={() => addCaptainsToSeason()} />
+                <ButtonTW variant="outline" isDisabled={isSubmittingCaptains} label="Cancel" onClick={() => setCaptainsToAdd({})} />
+                <ButtonTW variant="primary" isLoading={isSubmittingCaptains} label="Assign captains" onClick={() => addCaptainsToSeason()} />
               </div>
             </div>)}
           <div className="flex content-center justify-start overflow-auto flex-wrap">
