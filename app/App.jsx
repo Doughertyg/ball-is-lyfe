@@ -32,7 +32,7 @@ function App() {
 
   return (
     <Routes>
-      <div className="flex flex-col w-full h-screen">
+      <div className="flex flex-col w-full h-screen bg-canvas">
         <MenuBar />
         <div className='w-full h-full no-scrollbar overflow-y-scroll'>
           <Switch>

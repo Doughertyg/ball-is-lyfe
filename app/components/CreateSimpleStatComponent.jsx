@@ -1,30 +1,12 @@
 import { useQuery } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, {useState} from 'react';
-import styled from 'styled-components';
-import { DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateStatMetricComponent from './CreateStatMetricComponent.jsx';
 import InputField from './InputField.jsx';
-
-const Wrapper = styled.div`
-  border-radius: 8px;
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  padding: 20px;
-  width: 100%;
-`;
-
-const Bold = styled.div`
-  display: inline-block;
-  font-weight: 600;
-`;
-
-const NoShrink = styled.div`
-  flex-shrink: 0;
-`;
+import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const FETCH_STAT_METRICS_OPERATIONS = gql`
   query($seasonID: ID) {
@@ -79,14 +61,7 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   const getCreateMetricButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Metric / Operation"
-      margin="0"
-      onClick={() => setCreateMetricExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Metric / Operation" onClick={() => setCreateMetricExpanded(true)} />
   );
 
   const onSubmit = () => {
@@ -94,18 +69,18 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   return (
-    <Wrapper>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-        <PageHeader margin="0px">Create Simple Stat</PageHeader>
-        <DetailsText padding="4px 0">
+    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+        <PageHeader className="m-0">Create Simple Stat</PageHeader>
+        <DetailsText className="py-1 px-0">
           Simple stats simply tabulate a player or team's totals for a given stat metric (FGA, Points, etc)
-          over either a season or a game or <Bold>per</Bold> games. To create a simple stat that tracks stats per
-          game, select the <Bold>"per game"</Bold> option.
+          over either a season or a game or <div className="inline-block font-semibold">per</div> games. To create a simple stat that tracks stats per
+          game, select the <div className="inline-block font-semibold">"per game"</div> option.
         </DetailsText>
-        <Divider width="100%" />
-        <SectionHeadingText margin="20px 0 8px 0">Name</SectionHeadingText>
+        <Divider />
+        <SectionHeading className="mt-5 mb-2 mx-0">Name</SectionHeading>
         <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={false/* isSubmitting */} name="name" onChange={(input) => setName(input)} placeholder="Stat name..." width="100%" value={name} />
-        <SectionHeadingText margin="20px 0 8px 0">Stat Metric</SectionHeadingText>
+        <SectionHeading className="mt-5 mb-2 mx-0">Stat Metric</SectionHeading>
         <CollapsibleSearchField
           filterResults={(entry, input) => entry?.name?.toLowerCase().includes(input.toLowerCase())}
           forceExpanded
@@ -117,26 +92,26 @@ const CreateSimpleStatComponent = ({ onCancel, onCompleted, seasonID }) => {
           source={data?.getStatUnits ?? []}
         />
         {createStatMetricExpanded && (
-          <CreateStatMetricComponent margin="4px 0 0 0" onCancel={() => setCreateMetricExpanded(false)} onComplete={() => {/* do something */}} />
+          <CreateStatMetricComponent className="mt-1" onCancel={() => setCreateMetricExpanded(false)} onComplete={() => {/* do something */}} />
         )}
         {metric != null && (
           <CompactDetailsCard
             title={metric?.name ?? 'metric name missing'}
           />
         )}
-        <FlexContainer alignItems="center" marginTop="20px">
-          <NoShrink>
-            <SectionHeadingText margin="0 4px 0 0">Per game?</SectionHeadingText>
-          </NoShrink>
+        <div className="flex justify-center overflow-auto items-center mt-5">
+          <div className="shrink-0">
+            <SectionHeading className="my-0 mr-1 ml-0">Per game?</SectionHeading>
+          </div>
           <InputField name="stat-frequency" onChange={() => setIsPerGame(!isPerGame)} placeholder="Per game" type="checkbox" value={isPerGame} />
-        </FlexContainer>
-        <DetailsText overflow="hidden" padding="4px 0 0 0">This stat will be calculated <Bold>per game</Bold> if the option above is selected. Otherwise the stat will simply show totals.</DetailsText>
-        <FlexContainer justify="center" marginTop="20px">
-          <Button isDisabled={false} label="Cancel" loading={false /* isSubmitting */} onClick={onCancel} />
-          <Button isLoading={false} label="Create Simple Stat" loading={false /* isSubmitting */} onClick={onSubmit} />
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+        <DetailsText className="overflow-hidden pt-1 pb-0 px-0">This stat will be calculated <div className="inline-block font-semibold">per game</div> if the option above is selected. Otherwise the stat will simply show totals.</DetailsText>
+        <div className="flex justify-center overflow-auto mt-5 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="primary" isLoading={false} label="Create Simple Stat" onClick={onSubmit} />
+        </div>
+      </div>
+    </div>
   )
 }
 

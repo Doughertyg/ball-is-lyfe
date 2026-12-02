@@ -5,7 +5,6 @@ import { useHistory } from 'react-router';
 import PostCard from '../../components/PostCard.jsx';
 import Card from '../../components/Card.jsx';
 import { AuthContext } from '../../context/auth';
-import {BodyText, DetailsText, Divider, FlexContainer, PageHeader, ProfilePictureThumb} from '../../styled-components/common';
 import Icon from '../../components/Icon.jsx';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
@@ -13,11 +12,13 @@ import LoadingSpinnerBack from '../../components/LoadingSpinnerBack.jsx';
 import LoadingSpinnerSpin from '../../components/LoadingSpinnerSpin.jsx';
 import LoadingSpinnerBounce from '../../components/LoadingSpinnerBounce.jsx';
 import CollapsibleSearchField from '../../components/CollapsibleSearchField.jsx';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import CommonPageLayout from '../../components/layout/CommonPageLayout.jsx';
 import { FETCH_USER_LEAGUES_QUERY } from '../../../graphql/queries/leagueQueries.js';
 import { FETCH_USER_SEASONS_QUERY } from '../../../graphql/queries/seasonQueries.js';
 import { FETCH_USER_TEAMS_QUERY } from '../../../graphql/queries/teamQueries.js';
+import { Avatar, BodyText, DetailsText } from '../../components/ui/index.js';
+import StatTile from '../../components/StatTile.jsx';
 dayjs.extend(isBetween);
 
 /**
@@ -108,39 +109,28 @@ function Home(props) {
   const getLeagueResultsComponent = (league) => (
     <>
       {league.profilePicture && (
-        <ProfilePictureThumb
-          height="32px"
-          referrerPolicy="no-referrer"
-          src={league.profilePicture}
-          width="32px" />
+        <Avatar src={league.profilePicture} />
       )}
-      <BodyText width="fit-content">
+      <BodyText className="w-fit">
         {league.name}
       </BodyText>
-      <DetailsText flexGrow="1" margin="0 0 0 4px" onClick={() => onClickLeagueEntry(league)}>
+      <DetailsText className="grow my-0 mr-0 ml-1" onClick={() => onClickLeagueEntry(league)}>
         {`${league.location} - ${league.sport}`}
       </DetailsText>
     </>
   );
 
   const getRightButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create League"
-      margin="0"
-      onClick={() => history.push('/league/new')}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create League" onClick={() => history.push('/league/new')} />
   )
 
   const getSeasonsContent = () => (
     (
       loadingSeasons
     ) ? (
-      <FlexContainer height="45px" justify="flex-start" width="800px">
+      <div className="flex h-row w-full items-center justify-start">
         <LoadingSpinnerBack />
-      </FlexContainer>
+      </div>
     ) : (
       activeSeasons?.length > 0 ?
       activeSeasons?.map((season, idx) => {
@@ -150,25 +140,23 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) : (
-        <FlexContainer justify="flex-start" width="800px">
-          <DetailsText>No active seasons</DetailsText>
-        </FlexContainer>
+        <EmptyState>No active seasons</EmptyState>
       )
     )
   )
 
   const getLeaguesContent = () => (
     loadingLeagues ? (
-      <FlexContainer height="45px" justify="flex-start" width="800px">
+      <div className="flex h-row w-full items-center justify-start">
         <LoadingSpinnerSpin />
-      </FlexContainer>
+      </div>
     ) : (
       leagueData?.getLeaguesByUser?.length > 0 ?
         leagueData?.getLeaguesByUser?.map((league, idx) => {
@@ -178,14 +166,12 @@ function Home(props) {
               onClick={() => history.push(`/league/${league._id}`)}
               subTitle={`${league.location} - ${league.sport}`}
               title={league.name}
-              margin="0 8px 8px 0"
+              
               key={league._id ?? idx}
             />
           )
         }) : (
-          <FlexContainer justify="flex-start" width="800px">
-            <DetailsText>No Leagues</DetailsText>
-          </FlexContainer>
+          <EmptyState>No Leagues</EmptyState>
         )
     )
   )
@@ -193,9 +179,9 @@ function Home(props) {
   const getPastSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex h-row w-full items-center justify-start">
           <LoadingSpinnerBounce />
-        </FlexContainer>
+        </div>
       ) :
       pastSeasons?.length > 0 ?
       pastSeasons?.map((season, idx) => {
@@ -205,24 +191,22 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) :
-      <FlexContainer justify="flex-start" width="800px">
-        <DetailsText>No past seasons</DetailsText>
-      </FlexContainer>
+      <EmptyState>No past seasons</EmptyState>
   )
 
   const getUpcomingSeasonsContent = () => (
     loadingSeasons ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex h-row w-full items-center justify-start">
           <LoadingSpinnerSpin />
-        </FlexContainer>
+        </div>
       ) :
       futureSeasons?.length > 0 ?
       futureSeasons?.map((season, idx) => {
@@ -232,24 +216,22 @@ function Home(props) {
             bodyTitle={season?.league?.name?.toUpperCase()}
             bodySubTitle={`(${season?.league?.sport})`}
             key={season.id ?? idx}
-            margin="0 8px 8px 0"
+            
             onClick={() => history.push(`/season/${season.id}`)}
             subTitle={`${dayjs(season.seasonStart).format('MMM YYYY')} - ${dayjs(season.seasonEnd).format('MMM YYYY')}`}
             title={season.name}
           />
         )
       }) :
-      <FlexContainer justify="flex-start" width="800px">
-        <DetailsText>No upcoming seasons</DetailsText>
-      </FlexContainer>
+      <EmptyState>No upcoming seasons</EmptyState>
   )
 
   const getTeamsContent = () => (
     loadingTeams ? 
       (
-        <FlexContainer height="45px" justify="flex-start" width="800px">
+        <div className="flex h-row w-full items-center justify-start">
           <LoadingSpinnerSpin />
-        </FlexContainer>
+        </div>
       ) :
       teamData?.getTeamsByUser?.length > 0 ?
         teamData?.getTeamsByUser.map((post, idx) => {
@@ -257,10 +239,37 @@ function Home(props) {
             <PostCard key={post.id ?? idx} post={post} link={() => props.history.push(`/posts/${post.id}`)} />
           )
         }) :
-        <FlexContainer justify="flex-start" width="800px">
-          <DetailsText>No teams</DetailsText>
-        </FlexContainer>
+        <EmptyState>No teams</EmptyState>
   )
+
+  const EmptyState = ({ children }) => (
+    <div className="flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8">
+      <DetailsText>{children}</DetailsText>
+    </div>
+  );
+
+  const getHeader = () => (
+    <section className="relative overflow-hidden rounded-hero border border-line bg-white p-6 shadow-card sm:p-10">
+      <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
+      <div className="relative">
+        <span className="chip bg-brand-soft text-brand">Rec League Nation · RLN</span>
+        <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+          {`Welcome back${user?.name ? `, ${user.name.split(' ')[0]}` : ''}`}
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Follow your active seasons, jump into your leagues and keep up with your teams.
+        </p>
+        <div className="mt-6">
+          <ButtonTW variant="primary" label="+ Create league" onClick={() => history.push('/league/new')} />
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatTile label="Active leagues" loading={loadingLeagues} value={leagueData?.getLeaguesByUser?.length ?? 0} />
+          <StatTile accent="blue" label="Active seasons" loading={loadingSeasons} value={activeSeasons.length} />
+          <StatTile accent="slate" label="Teams" loading={loadingTeams} value={teamData?.getTeamsByUser?.length ?? 0} />
+        </div>
+      </div>
+    </section>
+  );
 
   const getContent = () => (
     [
@@ -288,7 +297,7 @@ function Home(props) {
         content: getPastSeasonsContent()
       },
       {
-        title: 'Upcoming season',
+        title: 'Upcoming seasons',
         content: getUpcomingSeasonsContent()
       },
       {
@@ -302,7 +311,7 @@ function Home(props) {
   )
   
   return (
-    <CommonPageLayout content={getContent()} />
+    <CommonPageLayout header={getHeader()} content={getContent()} />
   )
 };
 

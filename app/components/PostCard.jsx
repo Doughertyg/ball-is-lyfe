@@ -1,35 +1,16 @@
 import React, { useContext, useEffect, useState } from 'react';
 import moment from 'moment';
-import styled from 'styled-components';
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
 
-import {DetailsText, Divider, FlexContainer, SectionHeadingText, VerticalDivider} from '../styled-components/common';
-import {CardBody, CardContentWrapper, CardWrapper} from '../styled-components/card.js';
 import FadeInTransition from './transitions/FadeInTransition.jsx';
 import Icon from './Icon.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 
 import { AuthContext } from '../context/auth';
 import DeleteButton from './DeleteButton.jsx';
 import InputField from './InputField.jsx';
-
-const BodyText = styled.div`
-  font-size: 20px;
-  text-align: left;
-`;
-
-const CommentInputWrapper = styled.div`
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-  margin-top: 20px;
-  width: 100%;
-`;
-
-const CommentWrapper = styled.div`
-  width: 100%;
-`;
+import { DetailsText, Divider, SectionHeading, Surface, VerticalDivider } from './ui/index.js';
 
 const LIKE_POST_MUTATION = gql`
   mutation likePost($postId: ID!) {
@@ -89,59 +70,59 @@ function PostCard({ post: { body, createdAt, id, username, likeCount, comments, 
 
   return (
     <FadeInTransition>
-      <CardWrapper>
-        <CardContentWrapper>
-          <SectionHeadingText>{username}</SectionHeadingText>
+      <Surface>
+        <div className="bg-surface flex flex-col items-start">
+          <SectionHeading>{username}</SectionHeading>
           <DetailsText onClick={() => link && link()}>{moment(createdAt).fromNow()}</DetailsText>
           <Divider />
-          <CardBody><BodyText>{body}</BodyText></CardBody>
+          <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start"><div className="text-xl leading-normal text-left">{body}</div></div>
           <Divider />
-          <FlexContainer justify="space-evenly" marginBottom="-16px" width="100%">
-            <Button border="none" margin="0" onClick={likePost} width="100%">
+          <div className="flex justify-evenly overflow-auto w-full -mb-4">
+            <ButtonTW variant="ghost" className="w-full h-10" onClick={likePost}>
               {likeCount}
               <Icon fill={liked ? 'red' : 'black'} icon="heart" />
-            </Button>
-            <VerticalDivider height="40px" margin="auto 0" />
-            <Button border="none" margin="0" onClick={() => setShowComments(!showComments)} width="100%">
+            </ButtonTW>
+            <VerticalDivider className="h-10 my-auto mx-0" />
+            <ButtonTW variant="ghost" className="w-full h-10" onClick={() => setShowComments(!showComments)}>
               {commentCount}
               <Icon icon="comment" />
-            </Button>
+            </ButtonTW>
             {user && user.username === username && (
               <>
-                <VerticalDivider height="40px" margin="auto 0" />
+                <VerticalDivider className="h-10 my-auto mx-0" />
                   <DeleteButton postId={id} navigateBackCallback={navigateBackCallback} />
               </>)}
-          </FlexContainer>
+          </div>
           {user && showComments && (
             <>
               <Divider />
-              <CommentInputWrapper>
-                <SectionHeadingText>Post a Comment</SectionHeadingText>
+              <div className="items-start flex flex-col mt-5 w-full">
+                <SectionHeading>Post a Comment</SectionHeading>
                 <InputField name="comment" maxLength={250} onChange={setComment} placeholder="Add a comment..." value={comment} width="400px" />
-                <Button label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} marginTop="10px" onClick={submitComment} />
-              </CommentInputWrapper>
+                <ButtonTW variant="primary" className="mt-2.5" label="Submit" isDisabled={comment.trim() === ''} isLoading={isSubmittingComment} onClick={submitComment} />
+              </div>
             </>
           )}
           {comments && showComments && comments.map(comment => {
             return (
-              <CommentWrapper key={comment.id}>
-                <Divider marginBottom="10px" />
-                <CardWrapper>
-                  <CardContentWrapper>
-                    <SectionHeadingText>{comment.username}</SectionHeadingText>
+              <div className="w-full" key={comment.id}>
+                <Divider className="my-2.5" />
+                <Surface>
+                  <div className="bg-surface flex flex-col items-start">
+                    <SectionHeading>{comment.username}</SectionHeading>
                     <DetailsText>{moment(comment.createdAt).fromNow()}</DetailsText>
                     <Divider />
-                    <CardBody>{comment.body}</CardBody>
+                    <div className="flex flex-col bg-surface rounded-md h-full w-full overflow-hidden pt-2 text-ellipsis whitespace-nowrap items-start">{comment.body}</div>
                     {user && user.username === comment.username && (
                       <DeleteButton commentId={comment.id} postId={id} />
                     )}
-                  </CardContentWrapper>
-                </CardWrapper>
-              </CommentWrapper>  
+                  </div>
+                </Surface>
+              </div>  
             )
           })}
-        </CardContentWrapper>
-      </CardWrapper>
+        </div>
+      </Surface>
     </FadeInTransition>
   )
 }

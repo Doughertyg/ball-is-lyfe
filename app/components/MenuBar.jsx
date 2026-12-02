@@ -1,57 +1,58 @@
-import React, { useContext, useEffect, useMemo } from 'react';
-import { useState } from 'react';
-import { NavLink, useRouteMatch, useLocation } from 'react-router-dom';
-import styled from 'styled-components';
+import React, { useContext } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 
 import { AuthContext } from '../context/auth';
 import Navbar from './Navbar.jsx';
-import {ButtonContainer, FlexContainer, ProfilePictureThumb} from '../styled-components/common';
 
-const Wrapper = styled.div`
-  border-bottom: 1px solid lightgrey;
-`;
+/** Square brand tile used in the header and footer. */
+export const BrandMark = ({ className = '' }) => (
+  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-[11px] font-black tracking-tight text-white shadow-brand ${className}`}>
+    RLN
+  </div>
+);
 
-const FlexComponent = styled.div`
-  flex-grow: 1;
-`;
-
-const Offset = styled.div`
-  width: 72px;
-`;
-
-function MenuBar({ match }) {
-  const path = useLocation()?.pathname;
-  const [ active, setActive ] = useState(path === '/' ? 'home' : path.split('/')[1]);
+function MenuBar() {
+  const path = useLocation()?.pathname || '/';
   const { user, logout } = useContext(AuthContext);
-  const [innerWidth, setInnerWidth] = useState(window.innerWidth);
 
-  useEffect(() => {
-    const onResize = () => {
-      setInnerWidth(window.innerWidth);
-    }
+  const authLink = path === '/register'
+    ? { to: '/login', label: 'Log in' }
+    : path === '/login'
+      ? { to: '/register', label: 'Register' }
+      : null;
 
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+  const linkClass = 'rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink';
+  const ctaClass = 'rounded-xl bg-brand px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-brand transition-colors hover:bg-brand-hover';
 
   return (
-    <div className='shadow-lg z-10 h-16 shrink-0 w-full flex items-center justify-between px-1'>
-      <NavLink className='flex items-center mx-3' to={user ? '/home' : '/'}>
-        <span className='text-indigo-500 font-extrabold font-sans text-5xl tracking-wide italic'>RLN</span>
-      </NavLink>
-      {user ?
-        (
+    <header className='sticky top-0 z-40 h-16 shrink-0 w-full border-b border-line/80 bg-white'>
+      <div className='mx-auto flex h-full max-w-full items-center justify-between px-4'>
+        <NavLink className='flex items-center gap-3' to={user ? '/home' : '/'}>
+          <BrandMark />
+          <div className='hidden flex-col leading-none sm:flex'>
+            <span className='font-display text-lg font-extrabold uppercase tracking-tight text-ink'>Rec League Nation</span>
+            <span className='mt-1 text-[11px] font-medium text-muted'>recleaguenation.com</span>
+          </div>
+        </NavLink>
+        {user ? (
           <Navbar user={user} logoutCallback={logout} />
         ) : (
-          <div className='text-slate-700 flex items-center px-1 h-full font-bold font-sans px-3 hover:text-indigo-500'>
-            <NavLink  onClick={() => setActive('login')} exact to="/login">
-              Login
-            </NavLink>
-          </div>
-        )
-      }
-    </div>
-  )
+          <nav className='flex items-center gap-2'>
+            {authLink ? (
+              <NavLink className={authLink.to === '/register' ? ctaClass : linkClass} exact to={authLink.to}>
+                {authLink.label}
+              </NavLink>
+            ) : (
+              <>
+                <NavLink className={linkClass} exact to='/login'>Log in</NavLink>
+                <NavLink className={ctaClass} exact to='/register'>Register</NavLink>
+              </>
+            )}
+          </nav>
+        )}
+      </div>
+    </header>
+  );
 }
 
 export default MenuBar;

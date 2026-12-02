@@ -1,30 +1,12 @@
 import gql from 'graphql-tag';
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { useMutation, useQuery } from '@apollo/client';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateOperationComponent from './CreateOperationComponent.jsx';
 import InputField from './InputField.jsx';
-
-const Bold = styled.div`
-  display: inline-block;
-  font-weight: 600;
-`;
-
-const Wrapper = styled.div`
-  border-radius: 8px;
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  padding: 20px;
-  width: 100%;
-`;
-
-const NoShrink = styled.div`
-  flex-shrink: 0;
-`;
+import { BodyText, DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const FETCH_STAT_OPERATIONS = gql`
   query($seasonID: ID) {
@@ -139,14 +121,7 @@ const CreateStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   const getCreateOperationButton = () => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      height='46px'
-      label="Create Operation"
-      margin="0"
-      onClick={() => setCreateOperationExpanded(true)}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" label="Create Operation" onClick={() => setCreateOperationExpanded(true)} />
   );
   
   const onCreateOperationCompleted = (res) => {
@@ -158,34 +133,34 @@ const CreateStatComponent = ({ onCancel, onCompleted, seasonID }) => {
   }
 
   const getResultsComponent = entry => (
-    <FlexContainer alignItems="start" direction="column">
-      <FlexContainer alignItems="center">
-        <BodyText width="fit-content">
+    <div className="flex justify-center overflow-auto items-start flex-col">
+      <div className="flex justify-center overflow-auto items-center">
+        <BodyText className="w-fit">
           {entry.name}
         </BodyText>
-      </FlexContainer>
+      </div>
       {entry.expression && (
-        <DetailsText flexGrow="1">
+        <DetailsText className="grow">
           {entry.expression}
         </DetailsText>
       )}
-    </FlexContainer>
+    </div>
   )
 
   return (
-    <Wrapper>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-        <PageHeader margin="0px">Create Stat</PageHeader>
-        <DetailsText padding="4px 0">
+    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+        <PageHeader className="m-0">Create Stat</PageHeader>
+        <DetailsText className="py-1 px-0">
           Stats are the result of an operation. An operation can be be composed of multiple child operations. E.x.: Field Goal Percentage: FGM / (FGM + FGA). 
-          Stats are computed per player and per team for a season or game. If <Bold>"per game"</Bold> is selected the stat is only computed for a season and is computed <Bold>per game.</Bold>
+          Stats are computed per player and per team for a season or game. If <div className="inline-block font-semibold">"per game"</div> is selected the stat is only computed for a season and is computed <div className="inline-block font-semibold">per game.</div>
         </DetailsText>
-        <Divider width="100%" />
-        <SectionHeadingText margin="20px 0 8px 0">Name</SectionHeadingText>
+        <Divider />
+        <SectionHeading className="mt-5 mb-2 mx-0">Name</SectionHeading>
         <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={false/* isSubmitting */} name="name" onChange={(input) => setName(input)} placeholder="Stat name..." width="100%" value={name} />
-        <SectionHeadingText margin="20px 0 8px 0">Description</SectionHeadingText>
+        <SectionHeading className="mt-5 mb-2 mx-0">Description</SectionHeading>
         <InputField loading={false/* isSubmitting */} name="description" maxLength={150} onChange={(input) => setDescription(input)} placeholder="Stat description..." width="100%" value={description} />
-        <SectionHeadingText margin="20px 0 8px 0">Operations</SectionHeadingText>
+        <SectionHeading className="mt-5 mb-2 mx-0">Operations</SectionHeading>
         <CollapsibleSearchField
           filterResults={(entry, input) => entry?.name?.toLowerCase().includes(input.toLowerCase())}
           forceExpanded
@@ -198,7 +173,7 @@ const CreateStatComponent = ({ onCancel, onCompleted, seasonID }) => {
           source={data?.getStatOperations ?? []}
         />
         {createOperationExpanded && (
-          <CreateOperationComponent margin="8px 0 0 0" onCancel={() => setCreateOperationExpanded(false)} onCompleted={onCreateOperationCompleted} seasonID={seasonID} />
+          <CreateOperationComponent className="mt-2" onCancel={() => setCreateOperationExpanded(false)} onCompleted={onCreateOperationCompleted} seasonID={seasonID} />
         )}
         {operations != null && (
           <CompactDetailsCard
@@ -206,19 +181,19 @@ const CreateStatComponent = ({ onCancel, onCompleted, seasonID }) => {
             subTitle={`${operations?.metricA?.name ?? 'term 1'} ${operations?.operation} ${operations?.metricB?.name ?? 'term 2'}`}
           />
         )}
-        <FlexContainer alignItems="center" marginTop="20px">
-          <NoShrink>
-            <SectionHeadingText margin="0 4px 0 0">Per game?</SectionHeadingText>
-          </NoShrink>
+        <div className="flex justify-center overflow-auto items-center mt-5">
+          <div className="shrink-0">
+            <SectionHeading className="my-0 mr-1 ml-0">Per game?</SectionHeading>
+          </div>
           <InputField name="stat-frequency" onChange={() => setIsPerGame(!isPerGame)} placeholder="Per game" type="checkbox" value={isPerGame} />
-        </FlexContainer>
-        <DetailsText overflow="hidden" padding="4px 0 0 0">This stat will be calculated <Bold>per game</Bold> if the option above is selected. Note that some stats will not make sense on a per game basis (such as percentages).</DetailsText>
-        <FlexContainer justify="center" marginTop="20px">
-          <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-          <Button isLoading={false} label="Create Stat" loading={isSubmitting} onClick={onSubmit} />
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+        <DetailsText className="overflow-hidden pt-1 pb-0 px-0">This stat will be calculated <div className="inline-block font-semibold">per game</div> if the option above is selected. Note that some stats will not make sense on a per game basis (such as percentages).</DetailsText>
+        <div className="flex justify-center overflow-auto mt-5 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="primary" isLoading={false} label="Create Stat" onClick={onSubmit} />
+        </div>
+      </div>
+    </div>
   );
 }
 

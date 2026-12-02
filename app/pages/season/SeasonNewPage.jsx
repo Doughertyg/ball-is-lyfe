@@ -4,32 +4,13 @@ import {useHistory} from 'react-router';
 import { AuthContext } from '../../context/auth';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
-import {
-  BodyText,
-  DetailsText,
-  Divider,
-  FlexContainer,
-  PageHeader,
-  ProfilePictureThumb,
-  SectionHeadingText,
-  ScrollableContainer
-} from '../../styled-components/common';
 import Icon from '../../components/Icon.jsx';
-import Button from '../../components/Button.jsx';
+import { ButtonTW } from '../../components/Button.jsx';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import useNewSeasonFormHook from '../../hooks/useNewSeasonFormHook';
-import styled from 'styled-components';
-import { CardWrapper } from '../../styled-components/card.js';
 import SearchField from '../../components/SearchField.jsx';
-
-const Wrapper = styled.div`
-  height: auto;
-`;
-
-const RowWrapper = styled.div`
-  padding: 8px;
-`;
+import { Avatar, BodyText, DetailsText, Divider, PageHeader, SectionHeading, Surface } from '../../components/ui/index.js';
 
 const CREATE_SEASON = gql`
   mutation createSeason(
@@ -159,62 +140,58 @@ const SeasonNewPage = ({ match }) => {
   }
 
   return (
-      <FlexContainer direction="column" height="100%" justify="flex-start" margin="0 auto" maxWidth="800px" padding="0 12px 0 12px" width="100%">
-        <PageHeader margin="20px auto">New Season</PageHeader>
-        <Divider width="100%" />
-        <ScrollableContainer border="none" borderRadius="0" height="100%" maxHeight="none">
-          <FlexContainer direction="column" height="100%" justify="flex-start" padding="0 8px" width="100%">
-            <SectionHeadingText margin="24px 0 8px 0">Name</SectionHeadingText>
+      <div className="mx-auto flex w-full max-w-2xl flex-col px-4 py-6 sm:py-10">
+      <div className="mb-6">
+        <span className="chip bg-brand-soft text-brand">Create</span>
+        <PageHeader className="mb-1 mt-3 text-3xl sm:text-4xl">New Season</PageHeader>
+        <p className="text-sm text-muted">Pick the dates and players for this season. You can configure teams and stats next.</p>
+      </div>
+        <div className="rounded-hero border border-line bg-white p-6 shadow-card sm:p-8">
+          <div className="flex w-full flex-col [&>*:first-child]:mt-0">
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Name</SectionHeading>
             <InputField errors={errors.name ?? null} name="name" onChange={setters.setName} width="100%" value={inputs.name} />
-            <SectionHeadingText margin="24px 0 8px 0">Description</SectionHeadingText>
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Description</SectionHeading>
             <InputField errors={errors.description ?? null} name="description" onChange={setters.setDescription} width="100%" value={inputs.description} />
-            <SectionHeadingText margin="24px 0 8px 0">Start date</SectionHeadingText>
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Start date</SectionHeading>
             <InputField errors={errors.start ?? null} onChange={setters.setStart} width="100%" value={inputs.sport} type="date" />
-            <SectionHeadingText margin="24px 0 8px 0">End date</SectionHeadingText>
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">End date</SectionHeading>
             <InputField errors={errors.end ?? null} onChange={setters.setEnd} width="100%" value={inputs.location} type="date" />
-            <SectionHeadingText margin="24px 0 8px 0">Players</SectionHeadingText>
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Players</SectionHeading>
             <AddPlayerSection
               isSubmitting={isSubmitting}
               leagueID={leagueID}
               onClose={() => setPlayers({})}
               onSelectPlayer={onSelectPlayer}
               selectedPlayers={players}/>
-            <SectionHeadingText margin="24px 0 8px 0">Captains</SectionHeadingText>
+            <SectionHeading className="mt-5 mb-2 mx-0 text-sm">Captains</SectionHeading>
             <DetailsText>Select players to be team captains</DetailsText>
             <SearchField filterResults={filterCaptainResults} label="Select a captain..." onClick={onSelectCaptains} selected={captains} source={Object.values(players) ?? []} />
-            <FlexContainer flexWrap="wrap" justify="start" overflow="initial" shrink="0" width="100%">
+            <div className="flex content-center justify-start overflow-visible flex-wrap shrink-0 w-full">
               {Object.values(captains).map((player, idx) => (
-                  <CardWrapper
-                    boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-                    key={player.id ?? idx}
-                    margin='4px 4px 0 0'>
-                    <FlexContainer alignItems="center" justify="space-between">
+                  <Surface className="shadow-card mt-1 mb-0 mr-1 ml-0" key={player.id ?? idx}>
+                    <div className="flex justify-between overflow-auto items-center">
                       {player.profilePicture && (
-                        <ProfilePictureThumb
-                          referrerPolicy="no-referrer"
-                          height="32px"
-                          src={player.profilePicture}
-                          width="32px" />
+                        <Avatar src={player.profilePicture} />
                       )}
-                      <FlexContainer direction="column">
-                        <BodyText marginBottom="4px">
+                      <div className="flex justify-center overflow-auto flex-col">
+                        <BodyText className="mb-1">
                           {player.name ?? player.username}
                         </BodyText>
                         <DetailsText>{player.email}</DetailsText>
-                      </FlexContainer>
+                      </div>
                       <Icon icon="close" onClick={() => onSelectCaptains(player)} />
-                    </FlexContainer>
-                  </CardWrapper>
+                    </div>
+                  </Surface>
               ))}
-            </FlexContainer>
-            <Divider marginTop="32px" width="100%" />
-            <FlexContainer shrink="0" marginTop="32px">
-              <Button isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
-              <Button isDisabled={isSubmitting} isLoading={isSubmitting}  label="Create season" onClick={onSubmit} />
-            </FlexContainer>
-          </FlexContainer>
-        </ScrollableContainer>
-      </FlexContainer>
+            </div>
+            <Divider className="mt-8" />
+            <div className="flex justify-end overflow-auto shrink-0 mt-8 gap-2">
+              <ButtonTW variant="outline" isDisabled={isSubmitting} isLoading={isSubmitting} label="Cancel" onClick={() => {history.goBack()}} />
+              <ButtonTW variant="primary" isDisabled={isSubmitting} isLoading={isSubmitting} label="Create season" onClick={onSubmit} />
+            </div>
+          </div>
+        </div>
+      </div>
   )
 }
 

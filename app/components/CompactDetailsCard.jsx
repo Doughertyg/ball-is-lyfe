@@ -1,14 +1,6 @@
 import React from 'react';
-import { CardWrapper } from '../styled-components/card';
-import { BodyText, DetailsText, FlexContainer, ProfilePictureThumb, SectionHeadingText } from '../styled-components/common';
 import Icon from './Icon.jsx';
-import styled from 'styled-components';
-
-const List = styled.ul`
-  margin-left: 1em;
-  margin-top: 4px;
-  list-style-type: circle;
-`;
+import { Avatar, DetailsText, SectionHeading, Surface } from './ui/index.js';
 
 /**
  * Component for showing a compact display card of details
@@ -30,41 +22,32 @@ const CompactDetailsCard = ({
   title,
 }) => {
   return (
-    <CardWrapper
-      boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-      isDisabled={isDisabled}
-      margin='4px 4px 0 0'>
-      <FlexContainer alignItems="center" justify="space-between">
+    <Surface className="mt-1 mb-2 mr-2 ml-0 min-w-[220px] p-4" isDisabled={isDisabled}>
+      <div className="flex justify-between overflow-auto items-center gap-3">
         {picture && (
-          <ProfilePictureThumb
-            referrerPolicy="no-referrer"
-            height="32px"
-            src={picture}
-            width="32px" />
+          <Avatar src={picture} />
         )}
-        <FlexContainer direction="column">
-          <DetailsText overflow="hidden">
-            <SectionHeadingText margin="0 0 4px 0">
-              {title}
-            </SectionHeadingText>
-          </DetailsText>
-          <DetailsText overflow="hidden">{subTitle}</DetailsText>
+        <div className="flex justify-center overflow-auto flex-col">
+          <SectionHeading className="mt-0 mb-0.5 mx-0">
+            {title}
+          </SectionHeading>
+          <DetailsText className="overflow-hidden">{subTitle}</DetailsText>
           {details?.length > 0 && (
-            <FlexContainer justify="flex-start" overflow="hidden">
-              <List>
+            <div className="flex justify-start overflow-hidden">
+              <ul className="mt-2 space-y-0.5">
                 {details?.map((detail, idx) => {
                   return (
-                    <li key={idx}><DetailsText key={idx} overflow="hidden">{detail}</DetailsText></li>
+                    <li className="flex items-center gap-2" key={idx}><span className="h-1.5 w-1.5 rounded-full bg-brand/60" /><DetailsText className="overflow-hidden text-slate-600">{detail}</DetailsText></li>
                   )
                 })}
-              </List>
-            </FlexContainer>
+              </ul>
+            </div>
           )}
-        </FlexContainer>
-        {onClose && !isDisabled && <Icon icon="close" margin="4px 4px 4px 32px" onClick={onClose} />}
-        {onEdit && <Icon fill="dimgrey" icon="edit" margin="4px 4px 4px 32px" onClick={onEdit} />}
-      </FlexContainer>
-    </CardWrapper>
+        </div>
+        {onClose && !isDisabled && <Icon icon="close" onClick={onClose} />}
+        {onEdit && <Icon fill="dimgrey" icon="edit" onClick={onEdit} />}
+      </div>
+    </Surface>
   )
 }
 

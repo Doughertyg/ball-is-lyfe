@@ -1,29 +1,17 @@
 import React from 'react';
 import {useState, useContext} from 'react';
-import styled from 'styled-components';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
-import { useHistory } from 'react-router';
+import { useHistory, Link } from 'react-router-dom';
 import { GoogleLogin } from 'react-google-login';
 
 import InputField from '../../components/InputField.jsx';
 import { AuthContext } from '../../context/auth';
-import {ButtonContainer, Divider, FlexContainer, PageHeader, SectionHeadingText} from '../../styled-components/common';
-import {CardWrapper, CardContentWrapper, CardBody} from '../../styled-components/card';
-import {Button, ErrorList, ErrorListItem, ErrorListWrapper, InputError} from '../../styled-components/interactive';
 import LoadingSpinnerBack from '../../components/LoadingSpinnerBack.jsx';
+import { logAndExtractErrors } from '../../util/errorHandling';
+import { PASSWORD_REQUIREMENTS_MESSAGE, meetsPasswordRequirements } from '../../../util/validators';
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-
-const CenteredContainer = styled.div`
-  margin: 0 auto;
-  text-align: center;
-  vertical-align: middle;
-`;
-
-const ErrorWrapper = styled.div`
-  margin-top: 8px;
-`;
 
 const REGISTER_USER = gql`
   mutation register(
@@ -67,7 +55,7 @@ const REGISTER_GOOGLE_USER = gql`
   }
 `;
 
-function Register({ oldRegisterFlow }) {
+function Register({ oldRegisterFlow = true }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -75,6 +63,7 @@ function Register({ oldRegisterFlow }) {
   const [errors, setErrors] = useState({});
   const history = useHistory();
   const { login } = useContext(AuthContext);
+  const showLegacyRegister = oldRegisterFlow !== false;
 
   const [addUser, { loading }] = useMutation(REGISTER_USER, {
     onCompleted: (res) => {
@@ -82,8 +71,7 @@ function Register({ oldRegisterFlow }) {
       history.push('/');
     },
     onError: (err) => {
-      console.log('err: ', err.graphQLErrors);
-      setErrors({...errors, ...err.graphQLErrors[0]?.extensions.exception.errors})
+      setErrors({...errors, ...logAndExtractErrors(err)})
     },
     update(proxy, { data: { register: userData }}) {
       console.log('results: ', userData);
@@ -103,8 +91,7 @@ function Register({ oldRegisterFlow }) {
       history.push('/');
     },
     onError: (err) => {
-      console.log('error registering new user. err: ', err);
-      setErrors({...errors, ...{err: err.message ?? 'Error registering new user, please try again.'}});
+      setErrors({...errors, ...logAndExtractErrors(err)});
     },
     update(proxy, { data: { registerUser: userData }}) {
       login(userData);
@@ -123,6 +110,8 @@ function Register({ oldRegisterFlow }) {
 
     if (password === '') {
       formErrors.password = 'Must type a password';
+    } else if (!meetsPasswordRequirements(password)) {
+      formErrors.password = PASSWORD_REQUIREMENTS_MESSAGE;
     }
 
     if (confirmPassword === '') {
@@ -154,101 +143,134 @@ function Register({ oldRegisterFlow }) {
   }
 
   const onGoogleAuthError = (err) => {
-    const graphQLErrors = err.message ? {err: err.message} : err?.graphQLErrors[0]?.extensions?.exception?.errors ?? {'graphQLError': 'Server error has ocurred, please try again'};
-    setErrors({...errors, ...graphQLErrors});
+    setErrors({...errors, ...logAndExtractErrors(err)});
   }
-  
+
+  // Field-level errors render inline under their input; clear them as soon as
+  // the user edits that field so corrections don't leave a stale message.
+  const clearFieldError = (field) => {
+    setErrors(errors => {
+      if (!errors[field]) return errors;
+      const { [field]: _removed, ...rest } = errors;
+      return rest;
+    });
+  };
+
+  const handleUsernameChange = (value) => { setUsername(value); clearFieldError('username'); };
+  const handleEmailChange = (value) => { setEmail(value); clearFieldError('email'); };
+  const handlePasswordChange = (value) => { setPassword(value); clearFieldError('password'); };
+  const handleConfirmPasswordChange = (value) => { setConfirmPassword(value); clearFieldError('confirmPassword'); };
+
+  const FIELD_ERROR_KEYS = ['username', 'email', 'password', 'confirmPassword'];
+  const generalErrors = Object.entries(errors ?? {}).filter(([key]) => !FIELD_ERROR_KEYS.includes(key));
+
   return (
-    <CenteredContainer>
+    <div className="relative w-full min-h-full box-border flex items-center justify-center overflow-hidden px-4 py-12">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
+      <div className="relative w-full max-w-[420px] flex flex-col items-stretch box-border rounded-hero border border-line bg-white p-8 shadow-card">
         {registeringGoogleUser ? (
-          <FlexContainer  height="45px" justify="flex-start" marginTop="20px" width="800px">
-            <h1>Registering user...</h1>
+          <div className="flex flex-col items-center justify-center gap-3 py-5">
+            <h1 className="text-lg font-semibold">Registering user...</h1>
             <LoadingSpinnerBack />
-          </FlexContainer>) : (
+          </div>
+        ) : (
           <>
-            <PageHeader>
-              REGISTER
-            </PageHeader>
-            <GoogleLogin
-              clientId={CLIENT_ID}
-              onSuccess={onGoogleAuthSuccess}
-              onFailure={onGoogleAuthError}
-              cookiePolicy='single_host_origin'
-              prompt='consent'
-            />
+            <h1 className="mb-1 text-center font-display text-3xl font-extrabold tracking-tight text-ink">Create an account</h1>
+            <p className="mb-6 text-center text-sm text-muted">Join Rec League Nation and start playing.</p>
+            <div className="mb-5 flex justify-center">
+              <GoogleLogin
+                clientId={CLIENT_ID}
+                onSuccess={onGoogleAuthSuccess}
+                onFailure={onGoogleAuthError}
+                cookiePolicy='single_host_origin'
+                prompt='consent'
+              />
+            </div>
           </>
         )}
-        {oldRegisterFlow && (
-          <CardWrapper>
-            <CardContentWrapper>
-              <CardBody>
-                <SectionHeadingText>Username</SectionHeadingText>
-                <InputField 
-                  type="text"
-                  errors={errors.username}
-                  disabled={loading}
-                  name="username"
-                  onChange={setUsername}
-                  placeholder="Type a username..."
-                  value={username}
-                />
-                <Divider />
-                <SectionHeadingText marginTop="20px">Email</SectionHeadingText>
-                <InputField 
-                  type="email"
-                  errors={errors.email}
-                  disabled={loading}
-                  name="email"
-                  onChange={setEmail}
-                  placeholder="Email..."
-                  value={email}
-                />
-                <Divider />
-                <SectionHeadingText marginTop="20px">Password</SectionHeadingText>
-                <InputField 
-                  type="password"
-                  errors={errors.password}
-                  disabled={loading}
-                  name="password"
-                  onChange={setPassword}
-                  placeholder="Password..."
-                  value={password}
-                />
-                <SectionHeadingText marginTop="20px">Confirm Password</SectionHeadingText>
-                <InputField 
-                  type="password"
-                  errors={errors.confirmPassword}
-                  disabled={loading}
-                  name="confirm-password"
-                  onChange={setConfirmPassword}
-                  placeholder="Retype your password..."
-                  value={confirmPassword}
-                />
-                <Divider />
-                  <Button 
-                    aria-label="Submit"
-                    disabled={loading}
-                    marginTop="20px"
-                    onClick={submitForm}
-                  >Submit</Button>
-              </CardBody>
-            </CardContentWrapper>
-          </CardWrapper>
+        {showLegacyRegister && (
+          <>
+            <div className="my-5 flex items-center text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
+              <span className="mr-3 flex-1 border-t border-line" />
+              or
+              <span className="ml-3 flex-1 border-t border-line" />
+            </div>
+            <div className="mb-4">
+              <div className="eyebrow mb-1.5">Username</div>
+              <InputField 
+                type="text"
+                errors={errors.username}
+                disabled={loading}
+                name="username"
+                onChange={handleUsernameChange}
+                placeholder="Type a username..."
+                value={username}
+              />
+            </div>
+            <div className="mb-4">
+              <div className="eyebrow mb-1.5">Email</div>
+              <InputField 
+                type="email"
+                errors={errors.email}
+                disabled={loading}
+                name="email"
+                onChange={handleEmailChange}
+                placeholder="Email..."
+                value={email}
+              />
+            </div>
+            <div className="mb-4">
+              <div className="eyebrow mb-1.5">Password</div>
+              <InputField 
+                type="password"
+                errors={errors.password}
+                disabled={loading}
+                name="password"
+                onChange={handlePasswordChange}
+                placeholder="Password..."
+                value={password}
+              />
+              {!errors.password && <p className="mt-1 text-left text-xs text-muted">{PASSWORD_REQUIREMENTS_MESSAGE}</p>}
+            </div>
+            <div className="mb-4">
+              <div className="eyebrow mb-1.5">Confirm Password</div>
+              <InputField 
+                type="password"
+                errors={errors.confirmPassword}
+                disabled={loading}
+                name="confirm-password"
+                onChange={handleConfirmPasswordChange}
+                placeholder="Retype your password..."
+                value={confirmPassword}
+              />
+            </div>
+            <button
+              type="button"
+              aria-label="Submit"
+              disabled={loading}
+              onClick={submitForm}
+              className={`mt-2 w-full rounded-xl px-5 py-3 text-xs font-bold uppercase tracking-wider shadow-sm transition-all duration-200 ${
+                loading
+                  ? 'cursor-default bg-slate-200 text-slate-500'
+                  : 'bg-brand text-white shadow-brand hover:bg-brand-hover active:translate-y-px'
+              }`}
+            >
+              Submit
+            </button>
+          </>
         )}
-        {errors != null && Object.keys(errors).length > 0 && 
-          (
-            <ErrorWrapper>
-              <FlexContainer>
-                <ErrorListWrapper>
-                  <ErrorList>
-                    {Object.values(errors).map(error => (<li>{error}</li>))}
-                  </ErrorList>
-                </ErrorListWrapper>
-              </FlexContainer>
-            </ErrorWrapper>
-          )
-        }
-    </CenteredContainer>
+        {generalErrors.length > 0 && (
+          <div className="mt-4 w-full rounded-2xl border border-red-200 bg-red-50 p-4 box-border text-sm">
+            <ul className="list-disc text-left text-red-600">
+              {generalErrors.map(([key, error]) => (<li key={key}>{error}</li>))}
+            </ul>
+          </div>
+        )}
+        <div className="mt-6 w-full text-center text-sm text-muted">
+          Already have an account? <Link to="/login" className="font-semibold text-brand hover:underline">Sign in</Link>
+        </div>
+      </div>
+    </div>
   )
 };
 

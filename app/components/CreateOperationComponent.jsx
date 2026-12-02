@@ -1,7 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import styled from 'styled-components';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import DropdownSelector from './DropdownSelector.jsx';
@@ -10,21 +8,8 @@ import CreateStatMetricComponent from './CreateStatMetricComponent.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
 import gql from 'graphql-tag';
 import { useMutation, useQuery } from '@apollo/client';
+import { BodyText, DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
-const Wrapper = styled.div`
-  border-radius: 8px;
-  border: 1px solid rgb(105, 105, 105);
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  margin: ${props => props.margin ?? '0'};
-  padding: 20px;
-  width: 100%;
-`;
-
-const NoShrink = styled.div`
-  flex-shrink: 0;
-  display: inline-block;
-`;
 
 const OPERATIONS = [
   {
@@ -250,7 +235,7 @@ const CREATE_OPERATION_MUTATION = gql`
  *  |              '--------'    '------------------'         |
  *  `---------------------------------------------------------`
  */
-const CreateOperationComponent = ({ margin, onCancel, onCompleted, seasonID }) => {
+const CreateOperationComponent = ({ className, onCancel, onCompleted, seasonID }) => {
   const [name, setName] = useState('');
   const [termA, setTermA] = useState(null);
   const [termB, setTermB] = useState(null);
@@ -293,15 +278,7 @@ const CreateOperationComponent = ({ margin, onCancel, onCompleted, seasonID }) =
   });
 
   const getCreateMetricButton = (onClick, isDisabled) => (
-    <Button
-      borderRadius="0 8px 8px 0"
-      boxShadow="none"
-      isDisabled={isDisabled}
-      height='46px'
-      label="Create Metric / Operation"
-      margin="0"
-      onClick={onClick}
-    />
+    <ButtonTW variant="outline" className="h-control rounded-l-none rounded-r-lg shadow-none" isDisabled={isDisabled} label="Create Metric / Operation" onClick={onClick} />
   )
 
   const createOperationCompleted = (setTerm, setExpanded) => (res) => {
@@ -325,37 +302,37 @@ const CreateOperationComponent = ({ margin, onCancel, onCompleted, seasonID }) =
   }, [data?.getStatUnits, data?.getStatOperations]);
 
   const getResultsComponent = (entry /* either an operation or a stat unit */) => (
-    <FlexContainer alignItems="start" direction="column">
-      <FlexContainer alignItems="center">
-        <BodyText width="fit-content">
+    <div className="flex justify-center overflow-auto items-start flex-col">
+      <div className="flex justify-center overflow-auto items-center">
+        <BodyText className="w-fit">
           {entry.abbreviation ?? entry.name}
         </BodyText>
         {entry.abbreviation && (
-          <DetailsText flexGrow="1" margin="0 0 0 4px">
+          <DetailsText className="grow my-0 mr-0 ml-1">
             {entry?.name}
           </DetailsText>
         )}
-      </FlexContainer>
+      </div>
       {entry.expression && (
-        <DetailsText flexGrow="1">
+        <DetailsText className="grow">
           {entry.expression}
         </DetailsText>
       )}
-    </FlexContainer>
+    </div>
   )
 
   return (
-    <Wrapper margin={margin}>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-        <PageHeader margin="0px">Create Operation</PageHeader>
-        <DetailsText padding="4px 0">
+    <div className={`rounded-card border border-line bg-surface-muted p-5 sm:p-6 w-full ${className ?? ''}`}>
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+        <PageHeader className="m-0">Create Operation</PageHeader>
+        <DetailsText className="py-1 px-0">
           Operations create a mathematical result from two Stat Metrics or operations. The operation value dictates what mathematical operation should be completed. Operations can be nested to create more complicated results.
         </DetailsText>
-        <Divider width="100%" />
-        <SectionHeadingText margin="20px 0 8px 0">Name</SectionHeadingText>
+        <Divider />
+        <SectionHeading className="mt-5 mb-2 mx-0">Name</SectionHeading>
         <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={false/* isSubmitting */} name="name" onChange={(input) => setName(input)} placeholder="Operation name..." width="100%" value={name} />
-        <SectionHeadingText margin="20px 0 8px 0">Term 1</SectionHeadingText>
-        <DetailsText padding="0 0 4px 0">
+        <SectionHeading className="mt-5 mb-2 mx-0">Term 1</SectionHeading>
+        <DetailsText className="pt-0 pb-1 px-0">
           A term can either be a Stat Metric (FGM, 3PA, etc.), the result of another operation (FGM + FGA), or a constant value (2, 0.5, etc.).
         </DetailsText>
         <CollapsibleSearchField
@@ -371,30 +348,30 @@ const CreateOperationComponent = ({ margin, onCancel, onCompleted, seasonID }) =
           source={statMetricsOperationsSource}
         />
         {createMetricAExpanded && (
-          <FlexContainer direction="column" marginTop="8px" overflow="visible">
+          <div className="flex justify-center overflow-visible flex-col mt-2">
             <SimpleSelector options={CREATE_TYPES} value={createMetricAType} onClick={(option) => setCreateMetricAType(option?.value)} />
             {createMetricAType != null ?
               createMetricAType === "metric" ?
                 <CreateStatMetricComponent onCancel={() => setCreateMetricAExpanded(false)} onComplete={createStatUnitCompleted(setTermA, setCreateMetricAExpanded)} />
                 : <CreateOperationComponent onCancel={() => setCreateMetricAExpanded(false)} onCompleted={createOperationCompleted(setTermA, setCreateMetricAExpanded)} seasonID={seasonID} />
               : null}
-          </FlexContainer>
+          </div>
         )}
         {termA != null && (
           <CompactDetailsCard isDisabled={isTerm1Constant} subTitle={[termA?.__typename]} title={termA?.name ?? 'term 1 name missing'} onClose={() => setTermA(null)} />
         )}
-        <FlexContainer alignItems="center" marginTop="20px">
-          <NoShrink>
-            <SectionHeadingText margin="0 4px 0 0">Constant value:</SectionHeadingText>
-          </NoShrink>
+        <div className="flex justify-center overflow-auto items-center mt-5">
+          <div className="shrink-0 inline-block">
+            <SectionHeading className="my-0 mr-1 ml-0">Constant value:</SectionHeading>
+          </div>
           <InputField margin="0 4px 0 0" name="term1 constant" onChange={() => setIsTerm1Constant(!isTerm1Constant)} type="checkbox" value={isTerm1Constant} width="24px" wrapperWidth="24px" />
           <InputField disabled={!isTerm1Constant} name="term1 constant value" onChange={(num) => setTerm1Constant(num)} placeholder="Type a number" type="number" value={term1Constant || 1} />
-        </FlexContainer>
-        <DetailsText margin="4px 0 0 0">If a constant value is set above, no Stat metric or operation will be attached for term 1.</DetailsText>
-        <SectionHeadingText margin="20px 0 8px 0">Operation</SectionHeadingText>
+        </div>
+        <DetailsText className="mt-1 mb-0 mx-0">If a constant value is set above, no Stat metric or operation will be attached for term 1.</DetailsText>
+        <SectionHeading className="mt-5 mb-2 mx-0">Operation</SectionHeading>
         <DropdownSelector onClick={(entry) => setOperation(entry)} options={OPERATIONS} value={operation?.name} />
-        <SectionHeadingText margin="20px 0 8px 0">Term 2</SectionHeadingText>
-        <DetailsText padding="0 0 4px 0">
+        <SectionHeading className="mt-5 mb-2 mx-0">Term 2</SectionHeading>
+        <DetailsText className="pt-0 pb-1 px-0">
           A term can either be a Stat Metric (FGM, 3PA, etc.), the result of another operation (FGM + FGA), or a constant value (2, 0.5, etc.).
         </DetailsText>
         <CollapsibleSearchField
@@ -410,32 +387,32 @@ const CreateOperationComponent = ({ margin, onCancel, onCompleted, seasonID }) =
           source={statMetricsOperationsSource}
         />
         {createMetricBExpanded && (
-          <FlexContainer direction="column" marginTop="8px" overflow="visible">
+          <div className="flex justify-center overflow-visible flex-col mt-2">
             <SimpleSelector options={CREATE_TYPES} value={createMetricBType} onClick={(option) => setCreateMetricBType(option?.value)} />
             {createMetricBType != null ?
               createMetricBType === "metric" ?
                 <CreateStatMetricComponent onCancel={() => setCreateMetricBExpanded(false)} onComplete={createStatUnitCompleted(setTermB, setCreateMetricBExpanded)} />
                 : <CreateOperationComponent onCancel={() => setCreateMetricBExpanded(false)} onCompleted={createOperationCompleted(setTermB, setCreateMetricBExpanded)} seasonID={seasonID} />
               : null}
-          </FlexContainer>
+          </div>
         )}
         {termB != null && (
           <CompactDetailsCard isDisabled={isTerm2Constant} subTitle={[termB?.__typename]} title={termB?.name ?? 'term 2 name missing'} onClose={() => setTermB(null)} />
         )}
-        <FlexContainer alignItems="center" marginTop="20px">
-          <NoShrink>
-            <SectionHeadingText margin="0 4px 0 0">Constant value:</SectionHeadingText>
-          </NoShrink>
+        <div className="flex justify-center overflow-auto items-center mt-5">
+          <div className="shrink-0 inline-block">
+            <SectionHeading className="my-0 mr-1 ml-0">Constant value:</SectionHeading>
+          </div>
           <InputField margin="0 4px 0 0" name="term2 constant" onChange={() => setIsTerm2Constant(!isTerm2Constant)} type="checkbox" value={isTerm2Constant} width="24px" wrapperWidth="24px" />
           <InputField disabled={!isTerm2Constant} onChange={(num) => setTerm2Constant(num)} placeholder="Type a number" type="number" value={term2Constant || 1} />
-        </FlexContainer>
-        <DetailsText margin="4px 0 0 0">If a constant value is set above, no Stat metric or operation will be attached for term 2.</DetailsText>
-        <FlexContainer justify="center" marginTop="20px">
-          <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-          <Button isLoading={false} label="Create Operation" loading={isSubmitting} onClick={createOperation} />
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+        <DetailsText className="mt-1 mb-0 mx-0">If a constant value is set above, no Stat metric or operation will be attached for term 2.</DetailsText>
+        <div className="flex justify-center overflow-auto mt-5 gap-2">
+          <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="primary" isLoading={false} label="Create Operation" onClick={createOperation} />
+        </div>
+      </div>
+    </div>
   )
 }
 

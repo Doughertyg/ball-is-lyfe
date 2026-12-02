@@ -1,20 +1,11 @@
 import { useMutation } from '@apollo/client';
 import gql from 'graphql-tag';
 import React, {useMemo, useState} from 'react';
-import styled from 'styled-components';
-import { BodyText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import InputField from './InputField.jsx';
 import SearchField from './SearchField.jsx';
-
-const Wrapper = styled.div`
-  border-radius: 8px;
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  padding: 20px;
-  width: 100%;
-`;
+import { Avatar, BodyText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const ADD_GAMES_TO_SEASON_MUTATION = gql`
   mutation addGamesToSeason(
@@ -100,13 +91,9 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
     return (
       <>
         {teamInstance?.team?.profilePicture && (
-          <ProfilePictureThumb
-            height="32px"
-            referrerPolicy="no-referrer"
-            src={teamInstance?.tea?.profilePicture}
-            width="32px" />
+          <Avatar src={teamInstance?.team?.profilePicture} />
         )}
-        <BodyText width="fit-content">
+        <BodyText className="w-fit">
           {teamInstance?.team?.name ?? 'Name missing'}
         </BodyText>
       </>
@@ -114,13 +101,13 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
   }
 
   return (
-    <Wrapper>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-        <PageHeader margin="0px">Add game</PageHeader>
-        <Divider width="100%" />
-        <FlexContainer alignItems="flex-end" overflow="visible">
-          <FlexContainer direction="column" overflow="clip visible">
-            <SectionHeadingText margin="8px 0 8px 0">Home Team</SectionHeadingText>
+    <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+        <PageHeader className="m-0">Add game</PageHeader>
+        <Divider />
+        <div className="flex justify-center overflow-visible items-end">
+          <div className="flex justify-center overflow-x-clip overflow-y-visible flex-col">
+            <SectionHeading className="my-2 mx-0">Home Team</SectionHeading>
             <SearchField
               filterResults={filterTeamResults}
               getResultComponent={getTeamResultsComponent}
@@ -129,10 +116,10 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
               onClick={(team) => setHomeTeam(team)}
               source={homeTeamSource}
             />
-          </FlexContainer>
-          <SectionHeadingText margin="8px 24px">Vs.</SectionHeadingText>
-          <FlexContainer direction="column" overflow="clip visible">
-            <SectionHeadingText margin="8px 0 8px 0">Away Team</SectionHeadingText>
+          </div>
+          <SectionHeading className="my-2 mx-6">Vs.</SectionHeading>
+          <div className="flex justify-center overflow-x-clip overflow-y-visible flex-col">
+            <SectionHeading className="my-2 mx-0">Away Team</SectionHeading>
             <SearchField
               filterResults={filterTeamResults}
               getResultComponent={getTeamResultsComponent}
@@ -141,9 +128,9 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
               onClick={(team) => setAwayTeam(team)}
               source={awayTeamSource}
             />
-          </FlexContainer>
-        </FlexContainer>
-        <FlexContainer alignItems="center" justify="space-between">
+          </div>
+        </div>
+        <div className="flex justify-between overflow-auto items-center">
           {homeTeam != null && (
             <CompactDetailsCard
               title={homeTeam?.team?.name ?? 'Team name missing'}
@@ -154,9 +141,9 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
               title={awayTeam?.team?.name ?? 'Team name missing'}
               onClose={() => setAwayTeam(null)} />
           )}
-        </FlexContainer>
-        <FlexContainer alignItems="center" marginTop="20px">
-          <SectionHeadingText margin="8px 12px 8px 0">At</SectionHeadingText>
+        </div>
+        <div className="flex justify-center overflow-auto items-center mt-5">
+          <SectionHeading className="my-2 mr-3 ml-0">At</SectionHeading>
           <InputField
             onChange={setDate}
             loading={isSubmitting}
@@ -164,13 +151,13 @@ const AddGamesComponent = ({ onCancel, onComplete, seasonID, teamsSource }) => {
             value={date}
             type="datetime-local"
           />
-        </FlexContainer>
-        <FlexContainer justify="center" marginTop="12px">
-          <Button isDisabled={isSubmitting} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-          <Button isLoading={isSubmitting} label="Add Game" loading={isSubmitting} onClick={addGamesToSeason} />
-        </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+        </div>
+        <div className="flex justify-center overflow-auto mt-3 gap-2">
+          <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={onCancel} />
+          <ButtonTW variant="primary" isLoading={isSubmitting} label="Add Game" onClick={addGamesToSeason} />
+        </div>
+      </div>
+    </div>
   )
 }
 

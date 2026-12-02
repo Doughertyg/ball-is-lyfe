@@ -2,29 +2,8 @@ import { useMutation, useQuery } from '@apollo/client';
 import React, {useEffect, useMemo, useState} from 'react';
 import gql from 'graphql-tag';
 import InputField from './InputField.jsx';
-import styled from 'styled-components';
-import { BodyText, DetailsText, Divider, FlexContainer, ModalStyle, ProfilePictureThumb } from '../styled-components/common.js';
-import Icon from './Icon.jsx';
 import LoadingSpinnerSpin from './LoadingSpinnerSpin.jsx';
-
-const ModalContainer = styled.div`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10:
-`;
-
-const ModalWrapper = styled.div`
-  position: relative;
-  z-index: 1000;
-`;
-
-const ContentWrapper = styled.div`
-  padding: 10px;
-  box-sizing: border-box;
-`;
+import { DropdownEmpty, DropdownItem, DropdownMenu, DropdownOption } from './ui/index.js';
 
 const FETCH_LEAGUE_PLAYERS_QUERY = gql`
   query($leagueID: ID, $seasonID: ID) {
@@ -128,50 +107,26 @@ export default function PlayerSearchField({
         width={width ?? "700px"}
       />
       {results.length > 0 && resultsOpen && (
-        <ModalWrapper>
-          <ModalContainer onClick={() => setResultsOpen(false)} />
-          <ModalStyle>
-            <ContentWrapper>
-            {results?.map((player, idx) => {
-              return (
-                <div key={idx} onClick={() => onRowClick(player)}>
-                  {idx !== 0 && <Divider marginBottom="10px" />}
-                  <FlexContainer alignItems="center" justify="space-between">
-                    {player.profilePicture && (
-                      <ProfilePictureThumb
-                        height="32px"
-                        referrerPolicy="no-referrer"
-                        src={player.profilePicture}
-                        width="32px" />
-                    )}
-                    <BodyText width="fit-content">
-                      {player.name ?? player.username}
-                    </BodyText>
-                    <DetailsText flexGrow="1" margin="0 0 0 4px">
-                      {player.email}
-                    </DetailsText>
-                    {selected[player.id] ? (
-                      <Icon icon="checkFilled" />
-                    ) :
-                    (
-                      <Icon icon="circle" />
-                    )}
-                  </FlexContainer>
-                </div>
-              );
-            })}
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+        <DropdownMenu onClose={() => setResultsOpen(false)}>
+          {results?.map((player, idx) => (
+            <DropdownItem
+              isSelected={Boolean(selected[player.id])}
+              key={idx}
+              onClick={() => onRowClick(player)}
+              showDivider={idx !== 0}>
+              <DropdownOption
+                description={player.email}
+                name={player.name ?? player.username}
+                picture={player.profilePicture}
+              />
+            </DropdownItem>
+          ))}
+        </DropdownMenu>
       )}
       {source?.length === 0 || source == null ? (
-        <ModalWrapper>
-          <ModalStyle>
-            <ContentWrapper>
-              <DetailsText>No players to add.</DetailsText>
-            </ContentWrapper> 
-          </ModalStyle>
-        </ModalWrapper>
+        <DropdownMenu>
+          <DropdownEmpty>No players to add.</DropdownEmpty>
+        </DropdownMenu>
       ) : null}
     </>
   )

@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
 
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import Icon from './Icon.jsx';
 import ConfirmationModal from './ConfirmationModal.jsx';
 import { FETCH_POSTS_QUERY } from '../../graphql/queries/graphql.js';
@@ -56,12 +56,9 @@ function DeleteButton({ commentId, postId, navigateBackCallback }) {
 
   return (
     <>
-      <Button
-        border="none"
-        margin="0"
-        onClick={() => setConfirmModalOpen(true)} width="100%">
+      <ButtonTW variant="ghost" className="w-full h-10" onClick={() => setConfirmModalOpen(true)}>
         <Icon icon="trash" />
-      </Button>
+      </ButtonTW>
       {confirmModalOpen && (
         <ConfirmationModal
           isLoading={loading}

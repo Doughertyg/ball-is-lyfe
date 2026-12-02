@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
 import gql from 'graphql-tag';
-import { BodyText, DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
 import CollapsibleSearchField from './CollapsibleSearchField.jsx';
 import CompactDetailsCard from './CompactDetailsCard.jsx';
 import CreateStatComponent from './CreateStatComponent.jsx';
@@ -10,9 +8,10 @@ import SearchField from './SearchField.jsx';
 import SimpleSelector from './SimpleSelector.jsx';
 import { useMutation, useQuery } from '@apollo/client';
 import { concatAST } from 'graphql';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import Icon from './Icon.jsx';
 import BannerComponent from './BannerComponent.jsx';
+import { BodyText, DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
 const OPTIONS = [
   {
@@ -33,14 +32,6 @@ const getWinConditionLabel = (option) => {
 
   return option === 'GREATER' ? OPTIONS[0].name : OPTIONS[1].name;
 }
-
-const Wrapper = styled.div`
-  border-radius: 8px;
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  padding: 20px;
-  width: 100%;
-`;
 
 const SEASON_STATS_QUERY = gql`
   query($seasonID: ID!) {
@@ -176,21 +167,21 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
   ];
 
   const getResultsComponent = (entry) => (
-    <FlexContainer direction="column">
-      <FlexContainer alignItems="center" justify="flex-start">
-        <BodyText width="fit-content">
+    <div className="flex justify-center overflow-auto flex-col">
+      <div className="flex justify-start overflow-auto items-center">
+        <BodyText className="w-fit">
           {entry.name ?? entry.username ?? 'Name missing'}
         </BodyText>
-        {entry.isPerGame && <SectionHeadingText margin="0 0 0 4px">
+        {entry.isPerGame && <SectionHeading className="my-0 mr-0 ml-1">
           <DetailsText>
             (Per game)
           </DetailsText>
-        </SectionHeadingText>}
-      </FlexContainer>
-      <DetailsText flexGrow="1" margin="4px 0 0 0">
+        </SectionHeading>}
+      </div>
+      <DetailsText className="grow mt-1 mb-0 mx-0">
         {entry?.operation?.expression ?? JSON.stringify(entry.operation)}
       </DetailsText>
-    </FlexContainer>
+    </div>
   );
 
   if (error != null) {
@@ -199,17 +190,17 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
 
   return (
     <>
-      <FlexContainer alignItems="center" justify="flex-start" marginBottom="8px">
-        <SectionHeadingText>Game Configuration</SectionHeadingText>
+      <div className="flex justify-start overflow-auto items-center mb-2">
+        <SectionHeading>Game Configuration</SectionHeading>
         {isLeagueAdmin && <Icon borderRadius="50%" icon={configureGames ? "close" : "edit"} onClick={() => setConfigureGames(!configureGames)} />}
-      </FlexContainer>
+      </div>
       {configureGames && (
-        <Wrapper>
-          {mutationError && <BannerComponent backgroundColor="rgba(255, 0, 0, 0.2)" color="red" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
-          <PageHeader margin="0 0 8px 0">Configure Games</PageHeader>
-          <Divider marginBottom="10px" marginTop="0" />
-          <SectionHeadingText margin="0 0 4px 0">Stat for complete team score</SectionHeadingText>
-          <DetailsText marginBottom="8px">Select the stat for tabulating complete team score</DetailsText>
+        <div className="rounded-card border border-line bg-surface-muted box-border p-5 sm:p-6 w-full">
+          {mutationError && <BannerComponent type="error" title="There has been an error" subtitle={mutationError} marginTop="0" marginBottom="8px" />}
+          <PageHeader className="mt-0 mb-2 mx-0">Configure Games</PageHeader>
+          <Divider className="mt-0 mb-2.5" />
+          <SectionHeading className="mt-0 mb-1 mx-0">Stat for complete team score</SectionHeading>
+          <DetailsText className="mb-2">Select the stat for tabulating complete team score</DetailsText>
           <SearchField
             filterResults={filterStatsResults}
             getResultComponent={getResultsComponent}
@@ -219,7 +210,7 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
             onClick={(stat) => setScoreStat(stat)}
             source={data?.getStats ?? []}
           />
-          <FlexContainer flexWrap="wrap" justify="flex-start">
+          <div className="flex content-center justify-start overflow-auto flex-wrap">
             {scoreStat != null && 
               <CompactDetailsCard
                 details={scoreStat.isPerGame ? ['Per game'] : null}
@@ -228,24 +219,24 @@ const ConfigureGamesComponent = ({ configuration, isLeagueAdmin, onCompleted, se
                 onClose={() => setScoreStat(null)}
               />
             }
-          </FlexContainer>
-          <FlexContainer marginTop="8px" justify="flex-start" overflow="visible">
-            <SectionHeadingText margin="0 8px 0 0">Win condition:</SectionHeadingText>
+          </div>
+          <div className="flex justify-start overflow-visible mt-2">
+            <SectionHeading className="my-0 mr-2 ml-0">Win condition:</SectionHeading>
             <SimpleSelector grow={1} onClick={(entry) => setOperator(entry)} options={OPTIONS} value={operator?.name} />
-          </FlexContainer>
-          <Divider marginTop="7px" marginBottom="10px" />
-          <SectionHeadingText margin="0 0 4px 0">Periods</SectionHeadingText>
-          <DetailsText marginBottom="8px">Set the number of periods in a game</DetailsText>
+          </div>
+          <Divider className="mt-[7px] mb-2.5" />
+          <SectionHeading className="mt-0 mb-1 mx-0">Periods</SectionHeading>
+          <DetailsText className="mb-2">Set the number of periods in a game</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriods(e)} type="number" value={periods} />
-          <SectionHeadingText margin="8px 0 4px 0">Period length</SectionHeadingText>
-          <DetailsText marginBottom="8px">Set the length of periods in minutes</DetailsText>
+          <SectionHeading className="mt-2 mb-1 mx-0">Period length</SectionHeading>
+          <DetailsText className="mb-2">Set the length of periods in minutes</DetailsText>
           <InputField isDisabled={isSubmitting} onChange={(e) => setPeriodLength(e)} type="number" value={periodLength} />
-          <Divider marginTop="10px" marginBottom="10px" />
-          <FlexContainer>
-            <Button isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
-            <Button isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
-          </FlexContainer>
-        </Wrapper>
+          <Divider className="my-2.5" />
+          <div className="flex justify-center overflow-auto gap-2">
+            <ButtonTW variant="outline" isDisabled={isSubmitting} label="Cancel" onClick={() => setConfigureGames(false)} />
+            <ButtonTW variant="primary" isDisabled={scoreStat == null || isSubmitting} label="Submit" onClick={onSubmit} />
+          </div>
+        </div>
       )}
       {!configureGames && (
         <CompactDetailsCard title="Configuration" details={configurationDetails} />

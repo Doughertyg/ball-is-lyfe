@@ -3,11 +3,28 @@ const Dotenv = require("dotenv-webpack");
 const webpack = require("webpack");
 const TerserPlugin = require("terser-webpack-plugin");
 
-var SRC_DIR = path.join(__dirname, "/app");
-var DEST_DIR = path.join(__dirname, "/public");
+const SRC_DIR = path.join(__dirname, "/app");
+const DEST_DIR = path.join(__dirname, "/public");
 
+/**
+ * Webpack Configuration
+ * 
+ * Supports different environments: local, development, production
+ * Environment variables are loaded from .env.{NODE_ENV} files
+ */
 module.exports = (env, argv) => {
   const isProduction = argv.mode === "production";
+  const nodeEnv = process.env.NODE_ENV || (isProduction ? "production" : "development");
+
+  // Determine which .env file to use
+  let envPath = path.join(__dirname, ".env");
+  if (nodeEnv !== "production") {
+    // Try environment-specific file first
+    const specificEnvPath = path.join(__dirname, `.env.${nodeEnv}`);
+    if (require("fs").existsSync(specificEnvPath)) {
+      envPath = specificEnvPath;
+    }
+  }
 
   return {
     mode: isProduction ? "production" : "development",
@@ -23,8 +40,8 @@ module.exports = (env, argv) => {
       path: DEST_DIR,
       publicPath: "/",
     },
-    target: "web", // Make sure Webpack knows this is a browser build
-    devtool: "eval-source-map",
+    target: "web",
+    devtool: isProduction ? "source-map" : "eval-source-map",
     module: {
       rules: [
         {
@@ -39,6 +56,17 @@ module.exports = (env, argv) => {
                 "@babel/preset-typescript",
               ],
             },
+          },
+        },
+        {
+          // clsx / tailwind-merge ship modern (ES2020+) .mjs bundles that
+          // webpack 4's parser can't read, so transpile just those two.
+          test: /\.m?js$/,
+          include: /node_modules[\\/](clsx|tailwind-merge)[\\/]/,
+          type: "javascript/auto",
+          use: {
+            loader: "babel-loader",
+            options: { presets: ["@babel/preset-env"] },
           },
         },
         {
@@ -68,15 +96,17 @@ module.exports = (env, argv) => {
       ],
     },
     plugins: [
-      ...(!isProduction ? [new Dotenv({
-        path: "./.env",
+      // Load environment variables from .env file
+      new Dotenv({
+        path: envPath,
         systemvars: true,
         allowEmptyValues: true,
-      })] : []),
+        safe: !isProduction, // Use .env.example in non-production
+      }),
+      // NODE_ENV drives webpack's own build mode, so define it explicitly
+      // here rather than relying on the .env file (which may not set it).
       new webpack.DefinePlugin({
-        "process.env.NODE_ENV": JSON.stringify(argv.mode),
-        "process.env.GRAPHQL_ADDRESS": JSON.stringify(process.env.GRAPHQL_ADDRESS),
-        "process.env.GOOGLE_CLIENT_ID": JSON.stringify(process.env.GOOGLE_CLIENT_ID),
+        "process.env.NODE_ENV": JSON.stringify(nodeEnv),
       }),
     ],
     devServer: {
@@ -84,6 +114,7 @@ module.exports = (env, argv) => {
       compress: true,
       historyApiFallback: true,
       port: 3000,
+      hot: true,
     },
     node: {
       __dirname: false,
@@ -95,5 +126,5 @@ module.exports = (env, argv) => {
       inspector: "empty",
       child_process: "empty",
     },
-  }
+  };
 };

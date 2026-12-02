@@ -1,20 +1,10 @@
 import React, {useState} from 'react';
-import styled from 'styled-components';
-import { DetailsText, Divider, FlexContainer, PageHeader, SectionHeadingText } from '../styled-components/common';
 import InputField from './InputField.jsx';
-import Button from './Button.jsx';
+import { ButtonTW } from './Button.jsx';
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
+import { DetailsText, Divider, PageHeader, SectionHeading } from './ui/index.js';
 
-const Wrapper = styled.div`
-  border-radius: 8px;
-  border: 1px solid rgb(105, 105, 105);
-  background-color: rgba(139, 139, 139, 0.2);
-  box-sizing: border-box;
-  margin: ${props => props.margin ?? '0'};
-  padding: 20px;
-  width: 100%;
-`;
 
 const CREATE_STAT_METRIC_MUTATION = gql`
   mutation createStatUnit(
@@ -53,7 +43,7 @@ const CREATE_STAT_METRIC_MUTATION = gql`
  *  |              '--------'    '------------------'         |
  *  `---------------------------------------------------------`
  */
-const CreateStatMetricComponent = ({ margin, onCancel, onComplete }) => {
+const CreateStatMetricComponent = ({ className, onCancel, onComplete }) => {
   const [abbreviation, setAbbreviation] = useState('');
   const [name, setName] = useState('');
   const [value, setValue] = useState('');
@@ -74,24 +64,24 @@ const CreateStatMetricComponent = ({ margin, onCancel, onComplete }) => {
   });
 
   return (
-    <Wrapper margin={margin}>
-      <FlexContainer direction="column" height="100%" justify="flex-start" overflow="visible" padding="0 8px" width="100%">
-      <PageHeader margin="0px">Create Stat Metric</PageHeader>
-      <DetailsText padding="4px 0" overflow="hidden">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</DetailsText>
-      <Divider width="100%" />
-      <SectionHeadingText margin="20px 0 8px 0">Name</SectionHeadingText>
+    <div className={`rounded-card border border-line bg-surface-muted p-5 sm:p-6 w-full ${className ?? ''}`}>
+      <div className="flex justify-start overflow-visible flex-col h-full w-full py-0 px-2">
+      <PageHeader className="m-0">Create Stat Metric</PageHeader>
+      <DetailsText className="overflow-hidden py-1 px-0">A Stat Metric is the most fundamental unit of a stat and meant purely for tracking/counting (FGA, Assists, etc.). All stats and operations will be built from your stat metrics.</DetailsText>
+      <Divider />
+      <SectionHeading className="mt-5 mb-2 mx-0">Name</SectionHeading>
       <InputField errors={name === "" ? 'Name cannot be blank.' : null} loading={isSubmitting} name="name" onChange={(input) => setName(input)} placeholder="Stat Metric name..." width="100%" value={name} />
-      <SectionHeadingText margin="20px 0 8px 0">Abbreviation</SectionHeadingText>
-      <DetailsText padding="4px 0" overflow="hidden">The abbreviation will be used to identify the stat metric in search, stat operation previews, and in the live stats mode.</DetailsText>
+      <SectionHeading className="mt-5 mb-2 mx-0">Abbreviation</SectionHeading>
+      <DetailsText className="overflow-hidden py-1 px-0">The abbreviation will be used to identify the stat metric in search, stat operation previews, and in the live stats mode.</DetailsText>
       <InputField errors={abbreviation === "" ? 'Abbreviation cannot be blank.' : null} loading={isSubmitting} maxLength={5} minLength={1} name="abbreviation" onChange={(input) => setAbbreviation(input)} placeholder="Stat Metric abbreviation..." width="100%" value={abbreviation} />
-      <SectionHeadingText margin="20px 0 8px 0">Value</SectionHeadingText>
+      <SectionHeading className="mt-5 mb-2 mx-0">Value</SectionHeading>
       <InputField errors={value === "" ? 'Value cannot be blank.' : null} loading={isSubmitting} name="value" onChange={(input) => setValue(input)} placeholder="Stat Metric value..." type="number" width="100%" value={value} />
-      <FlexContainer justify="center" marginTop="20px">
-        <Button isDisabled={false} label="Cancel" loading={isSubmitting} onClick={onCancel} />
-        <Button isLoading={false} label="Create Metric" loading={isSubmitting} onClick={createStatMetric} />
-      </FlexContainer>
-      </FlexContainer>
-    </Wrapper>
+      <div className="flex justify-center overflow-auto mt-5 gap-2">
+        <ButtonTW variant="outline" isDisabled={false} label="Cancel" onClick={onCancel} />
+        <ButtonTW variant="primary" isLoading={false} label="Create Metric" onClick={createStatMetric} />
+      </div>
+      </div>
+    </div>
   )
 }
 

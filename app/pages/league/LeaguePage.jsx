@@ -6,12 +6,12 @@ import gql from 'graphql-tag';
 import { useMutation, useQuery } from '@apollo/client';
 import Card from '../../components/Card.jsx';
 import dayjs from 'dayjs';
-import styled from 'styled-components';
 import PlayerSearchField from '../../components/PlayerSearchField.jsx';
 import PlayerCard from '../../components/PlayerCard.jsx';
 import AddPlayerSection from '../../components/AddPlayerSection.jsx';
 import CommonPageLayout from '../../components/layout/CommonPageLayout.jsx';
 import { ButtonTW } from '../../components/Button.jsx';
+import BackLink from '../../components/BackLink.jsx';
 
 const FETCH_LEAGUE_QUERY = gql`
   query($leagueID: ID!, $userID: ID!) {
@@ -123,6 +123,7 @@ const League = ({match}) => {
   });
   const isLeagueAdmin = leagueData?.getLeagueByID?.isAdmin;
   const isLeagueMemeber = leagueData?.getLeagueByID?.isLeagueMember;
+  const league = leagueData?.getLeagueByID?.league;
 
   const onSelectPlayer = (player) => {
     if (!selectedPlayers[player.id]) {
@@ -150,10 +151,10 @@ const League = ({match}) => {
 
   const getJoinLeagueButton = () => (
     <ButtonTW
+      label="Join league"
       onClick={() => {console.log('join league click')}}
-    >
-      Join league
-    </ButtonTW>
+      variant="primary"
+    />
   )
 
   const getSeasonsContent = () => (
@@ -169,14 +170,13 @@ const League = ({match}) => {
             key={idx}
             subTitle={start + ' - ' + end}
             title={season?.name}
-            margin="0 8px 0 0"
             onClick={() => {history.push(`/season/${season.id}`)}}
           />
         )
       })
     ) : (
-      <div className='w-full flex items-center justify-items-start'>
-        <div className='text-slate-300'>No Seasons</div>
+      <div className='flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8 text-xs font-medium text-muted'>
+        No seasons yet
       </div>
     )
   )
@@ -187,11 +187,9 @@ const League = ({match}) => {
     ) ? (
       leagueData.getPlayersInLeague.map((player, idx) => {
         return (
-          <div className='snap-start snap-always'>
+          <div className='snap-start snap-always' key={player.id ?? idx}>
             <PlayerCard
               email={player.email}
-              key={player.id ?? idx}
-              margin="0 8px 8px 0"
               name={player.name}
               picture={player.profilePicture}
               username={player.username}
@@ -200,20 +198,24 @@ const League = ({match}) => {
         )
       })
     ) : (
-      <div className="flex items-center justify-items-start">
-        <div className='text-slate-300'>No players in league</div>
+      <div className='flex w-full items-center justify-center rounded-card border border-dashed border-line bg-surface-muted px-4 py-8 text-xs font-medium text-muted'>
+        No players in league
       </div>
     )
   )
 
   const getPageContent = () => ([
     {
-      title: 'Recent Seasons',
-      rightContent: isLeagueAdmin && <Icon borderRadius="50%" icon="plus" onClick={() => history.push(`/league/${leagueID}/season/new`)} />,
+      title: 'Seasons & Competitions',
+      subTitle: 'Current standings, schedules and stats for every season',
+      rightContent: isLeagueAdmin && (
+        <ButtonTW variant="primary" label="+ Add season" onClick={() => history.push(`/league/${leagueID}/season/new`)} />
+      ),
       content: getSeasonsContent()
     },
     {
-      title: 'Players',
+      title: `Members (${leagueData?.getPlayersInLeague?.length ?? 0})`,
+      subTitle: 'Players registered in this league',
       rightContent: isLeagueAdmin && (
         <AddPlayerSection
           excludeLeague
@@ -233,11 +235,26 @@ const League = ({match}) => {
 
   return (
     <CommonPageLayout
-      title={leagueData?.getLeagueByID?.league?.name ?? 'League name missing'}
-      subTitle={`${leagueData?.getLeagueByID?.league?.location ?? 'League location missing'} - ${leagueData?.getLeagueByID?.league?.sport ?? 'League sport missing'}`}
+      backLink={<BackLink to="/home">Back to all leagues</BackLink>}
+      eyebrow={league && (
+        <>
+          {league.sport && <span className='chip bg-brand text-white shadow-brand'>{league.sport}</span>}
+          {league.location && <span className='chip bg-white/10 text-slate-200 ring-1 ring-inset ring-white/15'>{league.location}</span>}
+          {isLeagueAdmin && <span className='chip bg-amber-400/10 text-amber-300 ring-1 ring-inset ring-amber-400/30'>Admin</span>}
+        </>
+      )}
+      title={league?.name ?? 'League name missing'}
+      subTitle={league?.location ?? 'League location missing'}
       description={leagueData?.getLeagueByID?.league?.description}
       loading={loading || !leagueData?.getLeagueByID?.league?.name}
-      rightContent={isLeagueMemeber && getJoinLeagueButton()}
+      rightContent={(isLeagueMemeber || isLeagueAdmin) && (
+        <>
+          {isLeagueMemeber && getJoinLeagueButton()}
+          {isLeagueAdmin && (
+            <ButtonTW label="+ Create season" onClick={() => history.push(`/league/${leagueID}/season/new`)} variant="flat" />
+          )}
+        </>
+      )}
       content={getPageContent()}
     />
   )

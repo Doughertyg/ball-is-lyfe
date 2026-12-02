@@ -1,45 +1,11 @@
 import React from 'react';
 
-import {BodyText, DetailsText, Divider, EmptyProfilePicture, PageHeader, ProfilePictureThumb, SectionHeadingText} from '../styled-components/common';
-import {CardBody, CardContentWrapper, CardWrapper} from '../styled-components/card.js';
 import FadeInTransition from './transitions/FadeInTransition.jsx';
-import styled from 'styled-components';
+import { Avatar, cn, DetailsText, InitialsAvatar, SectionHeading, Surface } from './ui/index.js';
 
-const NameWrapper = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: pre-line;
-  margin-top: ${props => props.marginTop ?? '0'};
-  margin-bottom: ${props => props.marginBottom ?? '0'};
-  display: -webkit-box;
-  -webkit-line-clamp: ${props => props.lineClamp ?? '2'};
-  -webkit-box-orient: vertical; 
-  max-width: 100%;
-  width: 100%;
-`;
 
-const PictureWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 100%;
-`;
 
-const PositionWrapper = styled.div`
-  height: 200px;
-  position: relative;
-  width: 165px;
-`;
-
-const Wrapper = styled.div`
-  width: 165px;
-  &:hover {
-    z-index: 1000;
-    position: absolute;
-    width: auto;
-  }
-`;
-
-function PlayerCard({email, margin, onClick, name, picture, username}) {
+function PlayerCard({className, email, onClick, name, picture, username}) {
   const getPlayerInitials = (name, username) => {
     const nameInitials = name != null ? name.slice(0, 1) + name.split(' ')[1]?.slice(0, 1) : null;
     const usernameInitials = username != null ? username.slice(0, 1) + username.slice(1,2) : null;
@@ -49,34 +15,29 @@ function PlayerCard({email, margin, onClick, name, picture, username}) {
 
   return (
     <FadeInTransition>
-      <PositionWrapper>
-        <Wrapper>
-          <CardWrapper
-            boxShadow="0 0 10px rgba(0, 0, 0, 0.07)"
-            height={'200px'}
-            margin={margin}
-            padding="16px 16px 0 16px"
-            onClick={onClick}>
-            <CardContentWrapper height="100%">
-              {picture != null ? (
-                <PictureWrapper>
-                  <ProfilePictureThumb borderRadius="4px" height="65px" referrerPolicy='no-referrer' src={picture} width="65px" />
-                </PictureWrapper>) :
-                (
-                  <PictureWrapper>
-                    <EmptyProfilePicture  borderRadius="4px" height="65px" src={picture} width="65px">{getPlayerInitials(name, username).toUpperCase()}
-                    </EmptyProfilePicture>
-                  </PictureWrapper>
-                )
-              }
-              <Divider marginBottom="8px" />
-              <NameWrapper><PageHeader margin="0">{name ?? username}</PageHeader></NameWrapper>
-              {email && <NameWrapper lineClamp="1"><DetailsText marginBottom="4px" width="100%" overflow="hidden"><SectionHeadingText>{email}</SectionHeadingText></DetailsText></NameWrapper>}
-              {username && <DetailsText width="100%" overflow="hidden" marginBottom="4px">{username}</DetailsText>}
-            </CardContentWrapper>
-          </CardWrapper>
-        </Wrapper>
-      </PositionWrapper>
+      <div className="h-tile-h relative w-tile-w shrink-0 snap-start">
+        <div className="w-tile-w">
+          <Surface className={cn('h-tile-h overflow-hidden p-0', className)} onClick={onClick}>
+            <div className="flex h-full flex-col items-center">
+              <div className="h-14 w-full bg-gradient-to-br from-ink via-indigo-950 to-brand" />
+              <div className="-mt-9">
+                {picture != null ? (
+                  <Avatar className="m-0 h-avatar-lg w-avatar-lg ring-4" src={picture} />
+                ) : (
+                  <InitialsAvatar className="m-0 h-avatar-lg w-avatar-lg ring-4">
+                    {getPlayerInitials(name, username)?.toUpperCase()}
+                  </InitialsAvatar>
+                )}
+              </div>
+              <div className="flex w-full flex-col items-center px-4 pb-4 pt-2 text-center">
+                <div className="line-clamp-2 w-full"><SectionHeading className="text-[15px]">{name ?? username}</SectionHeading></div>
+                {username && <span className="eyebrow mt-0.5 line-clamp-1 text-brand">@{username}</span>}
+                {email && <DetailsText className="mt-1 line-clamp-1 w-full overflow-hidden">{email}</DetailsText>}
+              </div>
+            </div>
+          </Surface>
+        </div>
+      </div>
     </FadeInTransition>
   )
 }
